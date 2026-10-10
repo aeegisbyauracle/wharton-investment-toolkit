@@ -1,0 +1,45 @@
+# Decimal rates, USD nominal amounts. Beginning-of-year cash flows.
+case:
+  contributions: {2027: 300000, 2028: 150000}
+  valuation_year: 2033
+  payment_start: 2033
+  payment_count: 10
+  annual_payment: 50000
+model:
+  stock_return: 0.08
+  stock_volatility: 0.16
+  bond_return: 0.04
+  bond_volatility: 0.06
+  correlation: 0.2
+  risk_free_rate: 0.035
+  reserve_yield: 0.04
+  reserve_yields: [0.03, 0.04, 0.05]
+  cushion: 50000
+  simulations: 30000
+  seed: 2026
+  distribution: normal
+  funding_certainty_target: 0.95 # Proposed team threshold; not an official numeric rule.
+  facility_thresholds: [0, 50000, 100000, 125000, 150000, 200000]
+  inflation_rates: [0.025, 0.04]
+  pledge_rounding: 25000
+  pledge_low_quantile: 0.05
+  pledge_high_quantile: 0.5
+strategies:
+  glide: {2027: 0.6, 2028: 0.6, 2029: 0.6, 2030: 0.6, 2031: 0.4, 2032: 0.2}
+  constant_60_40: {2027: 0.6, 2028: 0.6, 2029: 0.6, 2030: 0.6, 2031: 0.6, 2032: 0.6}
+  high_equity: {2027: 0.9, 2028: 0.9, 2029: 0.9, 2030: 0.9, 2031: 0.9, 2032: 0.9}
+stress:
+  # Draft stylized shocks, NOT independently verified historical total returns.
+  late_years: [2031, 2032]
+  scenarios:
+    dot_com_style: {stock: -0.22, bond: 0.08}
+    financial_crisis_style: {stock: -0.37, bond: 0.05}
+    covid_style: {stock: -0.34, bond: 0.03}
+research:
+  benchmark: VT
+  lookback_years: 5
+  cache_hours: 24
+  correlation_threshold: 0.9
+  candidate_weight: 0.05
+  min_observations: 60
+  var_confidence: 0.95

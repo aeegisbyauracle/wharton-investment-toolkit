@@ -1,0 +1,9 @@
+# Verified overrides only; all rates are DECIMALS (0.0025 = 0.25%).
+# Every override requires value, source, as_of. Empty by design.
+# Example (replace with your verified observations):
+# EWT:
+#   expense_ratio: {value: 0.0059, source: "provider URL", as_of: "YYYY-MM-DD"}
+#   client_alignment: {value: 3, source: "Team assessment", as_of: "YYYY-MM-DD"}
+# Mapping values supported: holdings, sectors, geography; holdings_complete: true
+# marks a VERIFIED full holdings list. Partial holdings only give a lower bound.
+{}

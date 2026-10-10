@@ -1,0 +1,34 @@
+# Dated provider observations, manually verified during project setup. Refresh separately from price cache.
+EWT:
+  expense_ratio:
+    value: 0.0059
+    source: https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf
+    as_of: '2026-10-10'
+    note: Manually verified public product page; prospectus fee, observation date
+  holdings_count:
+    value: 77
+    source: https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf
+    as_of: '2026-10-08'
+    note: Provider holdings date; retrieved 2026-10-10
+AAXJ:
+  expense_ratio:
+    value: 0.0072
+    source: https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf
+    as_of: '2026-10-10'
+    note: Manually verified public product page; prospectus fee, observation date
+  holdings_count:
+    value: 950
+    source: https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf
+    as_of: '2026-10-08'
+    note: Provider holdings date; retrieved 2026-10-10
+ACWI:
+  expense_ratio:
+    value: 0.0032
+    source: https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf
+    as_of: '2026-10-10'
+    note: Manually verified public product page; prospectus fee, observation date
+  holdings_count:
+    value: 2196
+    source: https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf
+    as_of: '2026-10-08'
+    note: Provider holdings date; retrieved 2026-10-10

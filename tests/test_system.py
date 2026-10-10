@@ -1,0 +1,180 @@
+import hashlib
+import json
+from datetime import UTC, datetime
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from src import config
+from src.cli import main
+from src.data_provider import (
+    DemoProvider,
+    YahooProvider,
+    read_overrides,
+    ticker_name,
+    with_overrides,
+)
+from src.scoring import rules, score
+from src.stress_testing import stress
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_scoring_missing_is_not_zero_or_full_score():
+    c = {
+        "cost": {"metric": "expense_ratio", "weight": 0.5, "good": 0, "bad": 0.01},
+        "risk": {"metric": "volatility", "weight": 0.5, "good": 0.05, "bad": 0.4},
+    }
+    r = score({"expense_ratio": 0}, c)
+    assert r["coverage"] == 0.5 and r["observed_score"] == 100 and r["total"] is None
+    assert r["categories"]["risk"]["score"] is None
+
+
+def test_strict_fee_rule_and_unknown():
+    r = rules(
+        {"expense_ratio": 0.0025},
+        {"expense_ratio_lt": 0.0025, "aum_gte": None, "history_years_gte": 5},
+    )
+    assert [x["status"] for x in r] == ["FAIL", "UNDEFINED", "UNKNOWN"]
+
+
+def test_override_provenance(tmp_path):
+    path = tmp_path / "overrides.yaml"
+    path.write_text(
+        'EWT: {expense_ratio: {value: 0.006, source: "verified test source", as_of: "2026-10-01"}}'
+    )
+    data = with_overrides(DemoProvider().get("EWT"), read_overrides(path))
+    assert data.facts["expense_ratio"] == 0.006
+    assert data.provenance["manual_values"]["expense_ratio"]["source"] == "verified test source"
+    path.write_text("EWT: {expense_ratio: 0.006}")
+    with pytest.raises(ValueError):
+        read_overrides(path)
+
+
+def test_csv_override(tmp_path):
+    path = tmp_path / "override.csv"
+    path.write_text(
+        "ticker,metric,value,source,as_of\nEWT,expense_ratio,0.0059,Provider,2026-10-01\n"
+    )
+    assert read_overrides(path)["EWT"]["expense_ratio"]["value"] == 0.0059
+
+
+def test_cached_provider_offline(tmp_path):
+    key = hashlib.sha256(b"v2:VT:5").hexdigest()[:20]
+    data = DemoProvider().get("VT")
+    data.prices.to_csv(tmp_path / (key + ".csv"))
+    (tmp_path / (key + ".json")).write_text(
+        json.dumps(
+            {
+                "facts": data.facts,
+                "warnings": [],
+                "provenance": {
+                    "retrieved_at": datetime.now(UTC).isoformat(),
+                    "source": "test cache",
+                },
+            }
+        )
+    )
+    provider = YahooProvider(tmp_path)
+    got = provider.get("VT")
+    assert got.provenance["cache_hit"] is True
+    assert got.provenance["source"] == "test cache"
+    assert provider.get("VT") is got
+
+
+def test_invalid_weights_and_tickers(tmp_path):
+    f = tmp_path / "portfolio.csv"
+    f.write_text("ticker,weight,kind,role\nVT,0.8,etf,core\nGOVT,0.8,etf,bond\n")
+    with pytest.raises(ValueError):
+        config.portfolio(f)
+    with pytest.raises(ValueError):
+        ticker_name("../../secret")
+
+
+def test_stress_worst_and_floor():
+    s, _ = config.load(ROOT)
+    rows = stress(s)
+    assert len(rows) == 18
+    assert (rows.facility >= 0).all()
+    assert rows.groupby(["strategy", "scenario"]).worst_tested_year.sum().min() >= 1
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        ["model"],
+        ["monte-carlo", "--simulations", "200"],
+        ["stress"],
+        ["frontier"],
+        ["pledge", "--value", "560000", "--simulations", "200"],
+        ["stock", "AAPL", "--demo"],
+        ["etf", "EWT", "--role", "satellite", "--demo"],
+        ["portfolio", "--candidate", "VT", "--demo"],
+        ["compare", "VT", "ACWI", "--demo"],
+        ["correlations", "--demo"],
+        ["screen", "config/tickers.csv", "--demo"],
+    ],
+)
+def test_cli_reports(command, tmp_path):
+    assert main(command + ["--root", str(ROOT), "--output", str(tmp_path)]) == 0
+    manifests = list(tmp_path.glob("manifest_*.json"))
+    assert len(manifests) == 1
+    manifest = json.loads(manifests[0].read_text())
+    assert manifest["configs"] and manifest["outputs"]
+    for file, digest in manifest["outputs"].items():
+        assert hashlib.sha256((tmp_path / file).read_bytes()).hexdigest() == digest
+    if command[0] == "screen":
+        df = pd.read_csv(tmp_path / "screening_results.csv")
+        assert (df.status == "OK").all()
+        assert df.loc[df.ticker == "EWT", "expense_ratio_lt"].iloc[0] == "FAIL"
+        assert df.loc[df.kind == "etf", "total_score"].isna().all()
+        assert df.loc[df.kind == "stock", "total_score"].notna().all()
+
+
+def test_refresh_and_expired_cache_fetch_new_data(tmp_path, monkeypatch):
+    import yfinance
+
+    calls = []
+    sample = DemoProvider().get("AAPL")
+
+    class FakeTicker:
+        def __init__(self, ticker):
+            self.ticker = ticker
+
+        def history(self, **kwargs):
+            calls.append(kwargs)
+            return sample.prices.rename(columns={"adjusted": "Adj Close", "close": "Close"})
+
+        def get_info(self):
+            return {"quoteType": "EQUITY", "currency": "USD", "marketCap": 1000}
+
+    monkeypatch.setattr(yfinance, "Ticker", FakeTicker)
+    first = YahooProvider(tmp_path).get("AAPL")
+    assert len(calls) == 1
+    cached = YahooProvider(tmp_path).get("AAPL")
+    assert len(calls) == 1 and cached.provenance["cache_hit"]
+    fresh = YahooProvider(tmp_path).get("AAPL", refresh=True)
+    assert len(calls) == 2 and not fresh.provenance["cache_hit"]
+    key = hashlib.sha256(b"v2:AAPL:5").hexdigest()[:20]
+    path = tmp_path / (key + ".json")
+    meta = json.loads(path.read_text())
+    meta["provenance"]["retrieved_at"] = "2000-01-01T00:00:00+00:00"
+    path.write_text(json.dumps(meta))
+    YahooProvider(tmp_path).get("AAPL")
+    assert len(calls) == 3
+    assert first.facts["expense_ratio"] is None
+
+
+def test_verified_live_overrides_are_excluded_in_demo(tmp_path):
+    from argparse import Namespace
+    from src.cli import Research
+    from src.reporting import Reporter
+
+    s, sc = config.load(ROOT)
+    args = Namespace(root=ROOT, demo=True, overrides=None, refresh=False)
+    research = Research(args, s, sc, Reporter(tmp_path, ROOT, "test", {}))
+    assert research.overrides == {}
+    args.demo = False
+    research = Research(args, s, sc, Reporter(tmp_path, ROOT, "test", {}))
+    assert research.overrides["EWT"]["expense_ratio"]["value"] == 0.0059

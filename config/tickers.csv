@@ -1,0 +1,10 @@
+ticker,kind,role
+VT,etf,core
+VOO,etf,core
+ACWI,etf,core
+AAXJ,etf,satellite
+XLC,etf,satellite
+ESGV,etf,satellite
+EWT,etf,satellite
+GOVT,etf,bond
+AAPL,stock,core

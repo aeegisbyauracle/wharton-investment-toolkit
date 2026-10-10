@@ -1,0 +1,25 @@
+sources:
+- filename: 2026_WGY_Competition Guide-FINAL (1).pdf
+  sha256: 3638e84692ed0d826660a65e89cad0ce7eea8c1907b6a8f00ce02c0d51fb7add
+  role: official supplied requirement
+  reviewed: '2026-10-10'
+- filename: 2026_WGY_Investment Policy-FINAL (1).pdf
+  sha256: d4aeaca75c2875fb7c6b59833f94606b729404ad0d983e34e7fe13188800df6a
+  role: official supplied requirement
+  reviewed: '2026-10-10'
+- filename: 2026_WGY_Competition Inforgraphic-FINAL (1).pdf
+  sha256: 2827f92a989d6d72fbc253d80d975eb06bd00c86f631e83850ae17eec544ed10
+  role: official supplied requirement
+  reviewed: '2026-10-10'
+- filename: 2026_WGY_Gao Case Study-FINAL (1).pdf
+  sha256: bfb653cb9d530322b41d5290748e552d30e2db97798fa6dfb78fb80e2e1fead7
+  role: official supplied requirement
+  reviewed: '2026-10-10'
+- filename: 2026_WGY_Trading Notes Analysis-FINAL (1).pdf
+  sha256: 72bbc4a90ba02dd17dcacc0bea4339fb261f6aa33483784a275d7b3083d05d52
+  role: official supplied requirement
+  reviewed: '2026-10-10'
+- filename: Laura Gao Investment Strategy (1).docx
+  sha256: 5754da58ed7f93e7c093d29566343f5eea496dfe15eb19ac298107dedf9710e3
+  role: team draft
+  reviewed: '2026-10-10'

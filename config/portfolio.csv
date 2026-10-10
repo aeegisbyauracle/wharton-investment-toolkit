@@ -1,0 +1,9 @@
+ticker,weight,kind,role
+VT,0.24,etf,core
+VOO,0.15,etf,core
+ACWI,0.072,etf,core
+AAXJ,0.048,etf,satellite
+XLC,0.036,etf,satellite
+ESGV,0.030,etf,satellite
+EWT,0.024,etf,satellite
+GOVT,0.40,etf,bond

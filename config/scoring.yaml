@@ -1,0 +1,22 @@
+# Illustrative editable weights and anchors; NOT validated predictors of returns.
+# Score = clip(100*(x-bad)/(good-bad),0,100).
+# Missing categories stay missing. Total is withheld unless every weighted input exists.
+# observed_score renormalizes AVAILABLE weights and always shows coverage.
+etf_rules:
+  core: {expense_ratio_lt: 0.0025, history_years_gte: 5, top10_concentration_lt: 0.4, aum_gte: null}
+  satellite: {expense_ratio_lt: 0.0025, history_years_gte: 5, aum_gte: null, client_alignment_gte: 1}
+  bond: {expense_ratio_lt: 0.0025, history_years_gte: 5, aum_gte: null}
+# 'Large assets' has no numerical threshold in the draft; null means UNDEFINED.
+stock:
+  risk: {metric: volatility, weight: 0.25, good: 0.1, bad: 0.5}
+  quality: {metric: return_on_equity, weight: 0.25, good: 0.25, bad: 0}
+  valuation: {metric: fcf_yield, weight: 0.25, good: 0.08, bad: 0}
+  portfolio_fit: {metric: volatility_change, weight: 0.20, good: -0.02, bad: 0.02}
+  technical_conditions: {metric: price_to_sma200, weight: 0.05, good: -0.1, bad: 0.3}
+etf:
+  cost: {metric: expense_ratio, weight: 0.25, good: 0, bad: 0.01}
+  diversification: {metric: top10_concentration, weight: 0.20, good: 0.1, bad: 0.7}
+  risk: {metric: volatility, weight: 0.20, good: 0.05, bad: 0.35}
+  liquidity_stability: {metric: aum, weight: 0.15, good: 10000000000, bad: 0}
+  portfolio_fit: {metric: volatility_change, weight: 0.15, good: -0.02, bad: 0.02}
+  client_alignment: {metric: client_alignment, weight: 0.05, good: 5, bad: 1}
