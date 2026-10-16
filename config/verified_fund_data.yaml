@@ -32,3 +32,14 @@ ACWI:
     source: https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf
     as_of: '2026-10-08'
     note: Provider holdings date; retrieved 2026-10-10
+GOVT:
+  effective_duration:
+    value: 5.69
+    source: https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf
+    as_of: '2026-06-30'
+    note: iShares fact sheet "Effective Duration" field; fact sheet quarter-end date; retrieved 2026-10-16
+  weighted_avg_maturity:
+    value: 7.62
+    source: https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf
+    as_of: '2026-06-30'
+    note: iShares fact sheet "Weighted Avg Maturity" field; fact sheet quarter-end date; retrieved 2026-10-16

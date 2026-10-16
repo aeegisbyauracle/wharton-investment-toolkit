@@ -177,6 +177,17 @@ def distribution_chart(paths, required, cushion):
     return fig
 
 
+def equity_curve_chart(equity, rebalance_dates):
+    fig, ax = plt.subplots()
+    for col in equity.columns:
+        ax.plot(equity.index, equity[col], linewidth=1.6, label=col.replace("_", " "))
+    for d in rebalance_dates:
+        ax.axvline(pd.Timestamp(d), color="#94a3b8", linestyle=":", linewidth=0.6, zorder=0)
+    ax.set(xlabel="Date", ylabel="Portfolio value", title="Walk-forward equity curve")
+    ax.legend()
+    return fig
+
+
 def heatmap(matrix):
     fig, ax = plt.subplots(figsize=(9, 8))
     im = ax.imshow(matrix, vmin=-1, vmax=1, cmap="RdBu_r")

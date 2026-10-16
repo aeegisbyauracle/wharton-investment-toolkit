@@ -114,6 +114,18 @@ def test_stress_worst_and_floor():
         ["compare", "VT", "ACWI", "--demo"],
         ["correlations", "--demo"],
         ["screen", "config/tickers.csv", "--demo"],
+        ["walk-forward", "--demo", "--rebalance", "Q", "--start-value", "5000"],
+        [
+            "walk-forward",
+            "--demo",
+            "--refit",
+            "--formation-years",
+            "2",
+            "--test-months",
+            "6",
+            "--start-value",
+            "5000",
+        ],
     ],
 )
 def test_cli_reports(command, tmp_path):
@@ -130,6 +142,44 @@ def test_cli_reports(command, tmp_path):
         assert df.loc[df.ticker == "EWT", "expense_ratio_lt"].iloc[0] == "FAIL"
         assert df.loc[df.kind == "etf", "total_score"].isna().all()
         assert df.loc[df.kind == "stock", "total_score"].notna().all()
+
+
+def test_wins_analytics_cli_report(tmp_path):
+    holdings = tmp_path / "holdings.csv"
+    holdings.write_text(
+        "ticker,quantity,price\n"
+        "VT,300,100\n"
+        "VOO,60,100\n"
+        "ACWI,30,100\n"
+        "AAXJ,20,100\n"
+        "XLC,15,100\n"
+        "ESGV,12,100\n"
+        "EWT,10,100\n"
+    )
+    out = tmp_path / "out"
+    assert (
+        main(
+            [
+                "wins-analytics",
+                "--demo",
+                "--skip-factors",
+                "--holdings",
+                str(holdings),
+                "--root",
+                str(ROOT),
+                "--output",
+                str(out),
+            ]
+        )
+        == 0
+    )
+    manifests = list(out.glob("manifest_*.json"))
+    assert len(manifests) == 1
+    trades = pd.read_csv(out / "wins_trades.csv")
+    assert {"ticker", "current_weight", "target_weight", "drift", "action"}.issubset(trades.columns)
+    notes = pd.read_csv(out / "wins_strategic_notes.csv")
+    if len(notes):
+        assert notes.note.str.contains("DRAFT").all()
 
 
 def test_refresh_and_expired_cache_fetch_new_data(tmp_path, monkeypatch):

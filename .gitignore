@@ -13,6 +13,8 @@ private/
 
 .ruff_cache/
 
+graphify-out/
+
 /assumptions.md
 
 /discrepancies.md

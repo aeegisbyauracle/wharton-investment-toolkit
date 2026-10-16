@@ -1,0 +1,40 @@
+# Assumptions for src/wins_analytics.py. Decimal rates. Every number below is
+# either a fixed modeling choice (commented why) or a cited external source.
+#
+# ASSUMED WInS EXPORT SCHEMA (not yet verified against a real WInS download —
+# no sample was available when this was written; update parse_wins_export()
+# and this comment together once a real export is on hand):
+#   holdings.csv:     ticker, quantity, price, as_of_date
+#   transactions.csv: date, ticker, action (BUY/SELL), quantity, price
+wins_csv:
+  drift_threshold: 0.01 # 1pp absolute drift before a rebalancing trade is flagged; team convention, not WInS-specified
+
+risk:
+  lookback_weeks: 156 # 3 calendar years of weekly observations, per the brief's "3y weekly returns"
+  min_observations: 104 # >=2y of weekly data required before trusting a shrunk covariance estimate
+  shrinkage_target: scaled_identity # Ledoit & Wolf (2004) "A Well-Conditioned Estimator for Large-Dimensional
+  # Covariance Matrices" (J. Multivariate Analysis), shrinkage toward mu*I, mu = trace(S)/N — the same
+  # formulation implemented by sklearn.covariance.LedoitWolf. NOT the constant-correlation variant
+  # from Ledoit & Wolf (2003); that target was not implemented here.
+
+factors:
+  # Kenneth R. French Data Library (Dartmouth Tuck), https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+  # Monthly frequency used for BOTH files: the 5-factor set publishes Daily/Monthly/Annual (no Weekly),
+  # and the momentum factor publishes Daily/Monthly only (no Weekly) — so monthly is the finest frequency
+  # common to both, and is used for the whole factor regression. This is a DIFFERENT frequency from the
+  # weekly return series used for Ledoit-Wolf risk (separate job, separate data).
+  five_factor_url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip
+  momentum_url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_CSV.zip
+  retrieved_at: '2026-10-16' # date these URLs were confirmed live by the team
+  cache_hours: 168 # 1 week; factor files update monthly, no need to refetch more often
+  lookback_months: 36 # 3y monthly regression window; team convention, matches the 3y used for risk
+  min_observations: 24 # >=2y of monthly data required before trusting factor betas
+
+bonds:
+  # Portfolio currently holds GOVT (iShares U.S. Treasury Bond ETF) as its only bond-role position, a fund —
+  # fund-level effective duration is a published characteristic, not something computable from price history,
+  # so it is stored as a verified override in config/verified_fund_data.yaml (effective_duration,
+  # weighted_avg_maturity), same pattern as expense_ratio. The liability-side duration is NOT a separate
+  # assumption here — it is computed directly from config/strategy.yaml's reserve ladder via
+  # reserve_model.reserve_schedule(), reusing the existing model rather than re-specifying it.
+  reserve_yield_source: config/strategy.yaml#model.reserve_yield # liability-duration discount rate comes from here, not duplicated

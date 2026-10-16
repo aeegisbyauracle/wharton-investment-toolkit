@@ -17,10 +17,25 @@ from .data_provider import (
     with_overrides,
 )
 from .monte_carlo import pledge, simulate
-from .reporting import Reporter, distribution_chart, heatmap
+from .reporting import Reporter, distribution_chart, equity_curve_chart, heatmap
 from .reserve_model import model_tables, reserve, reserve_schedule
 from .risk_metrics import allocation
 from .stress_testing import stress
+from .walk_forward import refit_walk_forward, simulate as walk_forward_simulate
+from .wins_analytics import (
+    bond_sleeve_profile,
+    current_weights,
+    drift_and_trades,
+    euler_risk_contributions,
+    factor_regression,
+    fetch_fama_french_factors,
+    ledoit_wolf_shrinkage,
+    load_wins_config,
+    monthly_portfolio_returns,
+    parse_wins_export,
+    strategic_role_notes,
+    weekly_returns,
+)
 
 
 def parser():
@@ -40,6 +55,8 @@ def parser():
         "stress",
         "frontier",
         "pledge",
+        "walk-forward",
+        "wins-analytics",
     ):
         s = sub.add_parser(name)
         s.add_argument(
@@ -77,11 +94,55 @@ def parser():
                 required=True,
                 help="Observed portfolio at beginning of 2031",
             )
+        if name == "walk-forward":
+            s.add_argument(
+                "--rebalance",
+                choices=["M", "Q", "Y"],
+                default="Q",
+                help="Calendar rebalance frequency: monthly, quarterly, or annual",
+            )
+            s.add_argument(
+                "--start-value",
+                type=float,
+                default=10000.0,
+                help="Dollar amount allocated to target weights at the start of the window",
+            )
+            s.add_argument(
+                "--refit",
+                action="store_true",
+                help="Re-optimize minimum-variance weights on a rolling formation "
+                "window and hold out-of-sample through each test fold, instead of "
+                "rebalancing to fixed configured weights",
+            )
+            s.add_argument(
+                "--formation-years",
+                type=int,
+                default=2,
+                help="--refit only: trailing formation window length in years",
+            )
+            s.add_argument(
+                "--test-months",
+                type=int,
+                default=6,
+                help="--refit only: out-of-sample test window length in months",
+            )
         if name == "model":
             s.add_argument(
                 "--ladder-yields",
                 type=Path,
                 help="CSV with year,yield for every payment year; assumed spot yields",
+            )
+        if name == "wins-analytics":
+            s.add_argument(
+                "--holdings", type=Path, required=True, help="WInS holdings CSV export"
+            )
+            s.add_argument(
+                "--transactions", type=Path, help="WInS transactions CSV export (optional)"
+            )
+            s.add_argument(
+                "--skip-factors",
+                action="store_true",
+                help="Skip the Fama-French factor regression (no network download)",
             )
     return p
 
@@ -144,6 +205,117 @@ class Research:
             self.s["research"]["candidate_weight"] if weight is None else weight,
             self.s["research"]["min_observations"],
         )
+
+    def walk_forward(self, rebalance, start_value):
+        tickers = list(self.pf.ticker)
+        data = {t: self.get(t) for t in tickers}
+        from dataclasses import replace
+
+        end = min(d.prices.index.max() for d in data.values())
+        start = end - pd.DateOffset(years=self.s["research"]["lookback_years"])
+        data = {t: replace(d, prices=d.prices.loc[start:end]) for t, d in data.items()}
+        return walk_forward_simulate(
+            data,
+            dict(zip(self.pf.ticker, self.pf.weight, strict=True)),
+            self.s["model"]["risk_free_rate"],
+            rebalance,
+            start_value,
+            self.s["research"]["min_observations"],
+        )
+
+    def refit_walk_forward(self, formation_years, test_months, start_value):
+        tickers = list(self.pf.ticker)
+        data = {t: self.get(t) for t in tickers}
+        from dataclasses import replace
+
+        end = min(d.prices.index.max() for d in data.values())
+        start = end - pd.DateOffset(years=self.s["research"]["lookback_years"])
+        data = {t: replace(d, prices=d.prices.loc[start:end]) for t, d in data.items()}
+        return refit_walk_forward(
+            data,
+            tickers,
+            self.s["model"]["risk_free_rate"],
+            formation_years,
+            test_months,
+            start_value,
+            self.s["research"]["min_observations"],
+        )
+
+    def wins_analytics(self, holdings_path, transactions_path, skip_factors):
+        wc = load_wins_config(self.args.root)
+        holdings, transactions = parse_wins_export(holdings_path, transactions_path)
+        cur_w, total_value = current_weights(holdings)
+        target_w = pd.Series(dict(zip(self.pf.ticker, self.pf.weight, strict=True)))
+
+        trades = drift_and_trades(
+            cur_w, target_w, total_value, wc["wins_csv"]["drift_threshold"]
+        )
+
+        tickers = list(dict.fromkeys(list(cur_w.index) + list(self.pf.ticker)))
+        data = {t: self.get(t) for t in tickers}
+
+        warnings = []
+        risk_df, portfolio_vol, shrinkage_delta = None, None, None
+        try:
+            weekly = weekly_returns(data, tickers, wc["risk"]["lookback_weeks"])
+            if len(weekly) < wc["risk"]["min_observations"]:
+                raise ValueError(f"Only {len(weekly)} weekly observations; need {wc['risk']['min_observations']}")
+            shrunk, shrinkage_delta, _ = ledoit_wolf_shrinkage(weekly)
+            risk_df, portfolio_vol = euler_risk_contributions(cur_w, shrunk)
+        except Exception as exc:
+            warnings.append("Risk contribution unavailable: " + str(exc))
+
+        factor_result = None
+        if skip_factors:
+            warnings.append("Factor regression skipped (--skip-factors)")
+        else:
+            try:
+                factors = fetch_fama_french_factors(
+                    self.args.root / "data_cache",
+                    wc["factors"]["five_factor_url"],
+                    wc["factors"]["momentum_url"],
+                    wc["factors"]["cache_hours"],
+                )
+                lookback = factors.index.max() - wc["factors"]["lookback_months"] + 1
+                factors = factors[factors.index >= lookback]
+                portfolio_monthly = monthly_portfolio_returns(data, target_w.to_dict())
+                factor_result = factor_regression(
+                    portfolio_monthly, factors, wc["factors"]["min_observations"]
+                )
+            except Exception as exc:
+                warnings.append("Factor regression unavailable: " + str(exc))
+
+        bond_tickers = list(self.pf.loc[self.pf.role == "bond", "ticker"])
+        bond_profile = None
+        if bond_tickers:
+            try:
+                bond_profile = bond_sleeve_profile(holdings, bond_tickers, data, self.s)
+            except Exception as exc:
+                warnings.append("Bond sleeve profile unavailable: " + str(exc))
+
+        notes = strategic_role_notes(
+            trades,
+            risk_df if risk_df is not None else pd.DataFrame(columns=["ticker", "pct_of_risk"]),
+            bond_tickers,
+            factor_result,
+            bond_profile,
+        )
+
+        return {
+            "config": wc,
+            "holdings": holdings,
+            "transactions": transactions,
+            "total_value": total_value,
+            "current_weights": cur_w,
+            "trades": trades,
+            "risk_contributions": risk_df,
+            "portfolio_vol": portfolio_vol,
+            "shrinkage_delta": shrinkage_delta,
+            "factor_result": factor_result,
+            "bond_profile": bond_profile,
+            "notes": notes,
+            "warnings": warnings,
+        }
 
     def security(self, ticker, kind, role="core"):
         if kind not in ("stock", "etf"):
@@ -259,6 +431,8 @@ def main(argv=None):
             "portfolio",
             "correlations",
             "compare",
+            "walk-forward",
+            "wins-analytics",
         )
         out = args.output or args.root / "reports" / (
             "demo" if args.demo else "live" if research_command else "models"
@@ -324,6 +498,152 @@ def main(argv=None):
                         },
                         "TEAM DECISION": {"configured_portfolio": research.pf.to_dict("records")},
                     },
+                )
+            elif args.command == "wins-analytics":
+                result = research.wins_analytics(
+                    args.holdings, args.transactions, args.skip_factors
+                )
+                report.table(
+                    "wins_current_weights",
+                    result["current_weights"].rename("weight").rename_axis("ticker").reset_index(),
+                )
+                report.table("wins_trades", result["trades"])
+                report.table("wins_strategic_notes", result["notes"])
+                if result["risk_contributions"] is not None:
+                    report.table("wins_risk_contributions", result["risk_contributions"])
+                if result["bond_profile"] is not None:
+                    report.table("wins_bond_sleeve", result["bond_profile"]["holdings"])
+                report.report(
+                    "wins_analytics_report",
+                    "WInS holdings analytics",
+                    {
+                        "FACT": {
+                            "sources": report.sources,
+                            "total_value": result["total_value"],
+                            "holding_count": len(result["holdings"]),
+                        },
+                        "CALCULATION": {
+                            "trades": result["trades"].to_dict("records"),
+                            "portfolio_volatility": result["portfolio_vol"],
+                            "ledoit_wolf_shrinkage_delta": result["shrinkage_delta"],
+                            "factor_regression": result["factor_result"],
+                            "bond_sleeve": {
+                                k: v
+                                for k, v in (result["bond_profile"] or {}).items()
+                                if k != "holdings"
+                            },
+                            "strategic_role_notes": result["notes"].to_dict("records"),
+                        },
+                        "ASSUMPTION": {
+                            "config": result["config"],
+                            "target_portfolio": research.pf.to_dict("records"),
+                            "methodology": "Current weights from the WInS export at its own prices; target weights "
+                            "from config/portfolio.csv; risk from a Ledoit-Wolf shrunk weekly covariance (not a "
+                            "forecast); factor regression is monthly, separate data from the weekly risk series; "
+                            "strategic-role notes are DRAFT text, not Trading Notes language.",
+                        },
+                        "TEAM DECISION": {"decision": "Pending team judgment"},
+                        "DATA QUALITY": {"warnings": result["warnings"]},
+                    },
+                )
+                print(
+                    f"WInS analytics: {len(result['trades'])} ticker rows, "
+                    f"{(result['trades'].action != 'HOLD').sum()} trades flagged, "
+                    f"portfolio vol={result['portfolio_vol']}"
+                )
+            elif args.command == "walk-forward" and args.refit:
+                result = research.refit_walk_forward(
+                    args.formation_years, args.test_months, args.start_value
+                )
+                equity = result["equity_curve"].rename("equity").to_frame()
+                report.table(
+                    "walk_forward_refit_equity_curve", equity.rename_axis("date").reset_index()
+                )
+                report.table("walk_forward_refit_folds", pd.DataFrame(result["folds"]))
+                report.savefig(
+                    "walk_forward_refit_equity_curve",
+                    equity_curve_chart(equity, result["fold_test_dates"]),
+                )
+                report.report(
+                    "walk_forward_refit_report",
+                    "Walk-forward re-fit portfolio simulation",
+                    {
+                        "FACT": {
+                            "sources": report.sources,
+                            "period_start": result["period_start"],
+                            "period_end": result["period_end"],
+                            "fold_count": len(result["folds"]),
+                        },
+                        "CALCULATION": {
+                            "summary": result["summary"],
+                            "folds": result["folds"],
+                            "weight_turnover": result["weight_turnover"],
+                            "average_weight_turnover": result["average_weight_turnover"],
+                        },
+                        "ASSUMPTION": {
+                            "formation_years": result["formation_years"],
+                            "test_months": result["test_months"],
+                            "methodology": "Each fold re-optimizes minimum-variance weights on a trailing formation window using only data strictly before that fold's test window, holds those weights through the test window with no mid-window rebalancing, then rolls forward; capital compounds across folds. Out-of-sample by construction — the optimizer never sees the data it is tested on.",
+                            "risk_free_rate": s["model"]["risk_free_rate"],
+                        },
+                        "TEAM DECISION": {
+                            "configured_portfolio": research.pf.to_dict("records"),
+                            "decision": "Pending team judgment",
+                        },
+                    },
+                )
+                summ = result["summary"]
+                print(
+                    f"Walk-forward refit {result['period_start']}..{result['period_end']} "
+                    f"({len(result['folds'])} folds): CAGR={summ['cagr']:.2%} "
+                    f"final=${summ['final_value']:,.0f} avg turnover="
+                    f"{result['average_weight_turnover']:.0%}"
+                    if result["average_weight_turnover"] is not None
+                    else ""
+                )
+            elif args.command == "walk-forward":
+                result = research.walk_forward(args.rebalance, args.start_value)
+                equity = result["equity_curve"]
+                report.table(
+                    "walk_forward_equity_curve", equity.rename_axis("date").reset_index()
+                )
+                report.savefig(
+                    "walk_forward_equity_curve",
+                    equity_curve_chart(equity, result["rebalance_dates"]),
+                )
+                report.report(
+                    "walk_forward_report",
+                    "Walk-forward portfolio simulation",
+                    {
+                        "FACT": {
+                            "sources": report.sources,
+                            "period_start": result["period_start"],
+                            "period_end": result["period_end"],
+                            "observations": result["observations"],
+                        },
+                        "CALCULATION": {
+                            "summary": result["summary"],
+                            "rebalance_frequency": result["rebalance_frequency"],
+                            "rebalance_count": len(result["rebalance_dates"]),
+                            "rebalance_dates": result["rebalance_dates"],
+                        },
+                        "ASSUMPTION": {
+                            "weights": result["weights"],
+                            "methodology": "Target weights allocated at window start; portfolio drifts with realized daily returns and resets to target weights at each calendar rebalance date. No forecast, no automatic buy/sell signal — mechanical calendar rebalancing against historical market data only.",
+                            "risk_free_rate": s["model"]["risk_free_rate"],
+                        },
+                        "TEAM DECISION": {
+                            "configured_portfolio": research.pf.to_dict("records"),
+                            "decision": "Pending team judgment",
+                        },
+                    },
+                )
+                reb = result["summary"]["rebalanced"]
+                bh = result["summary"]["buy_and_hold"]
+                print(
+                    f"Walk-forward {result['period_start']}..{result['period_end']}: "
+                    f"rebalanced CAGR={reb['cagr']:.2%} final=${reb['final_value']:,.0f}; "
+                    f"buy-and-hold CAGR={bh['cagr']:.2%} final=${bh['final_value']:,.0f}"
                 )
             else:
                 tickers = (
