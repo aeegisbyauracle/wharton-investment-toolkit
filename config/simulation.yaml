@@ -1,0 +1,67 @@
+# Monte Carlo / nested / stress settings for the Gao funding engine. Rates are DECIMALS.
+# Every random draw uses a fixed seed. Dates below are as-of dates for the assumptions.
+as_of: '2026-10-17'
+seed: 2026
+simulations: 20000
+start_year: 2027
+end_year: 2033 # reserve is bought / defeased at the START of this year
+
+history:
+  # Monthly total returns are bootstrapped jointly (rows resampled together) so asset
+  # correlation and the bond/yield link survive. Live data needs yfinance; --demo is synthetic.
+  tickers: {equity: VT, bond: GOVT, yield10: '^TNX'} # ^TNX is quoted in percent
+  lookback_years: 10
+  block_months: 6 # circular block bootstrap
+  demo:
+    as_of: '2026-10-09'
+    months: 120
+    equity: {mean: 0.0065, vol: 0.045}
+    bond: {mean: 0.0030, vol: 0.015}
+    equity_bond_corr: 0.15
+    dy10: {vol: 0.0020} # monthly 10y yield change; bond return = carry - duration*dy10
+    bond_duration: 6.0
+
+curve_dynamics:
+  slope_sigma_annual: 0.004 # random-walk slope (long minus short) shock per year, ASSUMPTION
+  # level shifts come from bootstrapped monthly 10y yield changes, cumulated to each year start
+
+policies:
+  # equity weight for growth assets in the year starting at the key (glide down toward 2033)
+  equity_weight: {2027: 0.6, 2028: 0.6, 2029: 0.6, 2030: 0.6, 2031: 0.4, 2032: 0.2}
+  lock_order: earliest # Treasury ladder rungs are bought earliest-payment-first
+
+risk:
+  tail: 0.05 # expected shortfall tail for surplus (mean of worst 5% outcomes)
+  funding_certainty_target: 0.95 # proposed team threshold, not an official rule
+
+nested:
+  from_year: 2031
+  outer_paths: 400
+  inner_paths: 1000
+  seed: 20310
+  floor_instrument_years: 2 # announced floor moves into 2-year Treasuries
+  floor_step: 25000
+  floor_max: 400000
+  confidence: 0.95
+  facility_fractions: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+  chosen_fraction: 0.5 # fraction of surplus (above floor) contributed; rest = flexibility buffer
+  range_quantiles: [0.05, 0.95]
+  cushion: 50000
+
+stress:
+  # STYLIZED shocks, not verified historical total returns. as_of = when the team chose them.
+  as_of: '2026-10-17'
+  baseline: {equity_return: 0.07, bond_return: 0.035} # deterministic baseline path, ASSUMPTION
+  scenarios:
+    crash_2008_style_2032:
+      year: 2032
+      equity: -0.37
+      bond: 0.05
+      level_shift: -0.015 # yields fell in a flight to quality
+    yields_2pct_2033:
+      curve_flat_2033: 0.02
+    drawdown_2022_style_2032:
+      year: 2032
+      equity: -0.18
+      bond: -0.13
+      level_shift: 0.025 # stocks AND bonds fall as yields rise
