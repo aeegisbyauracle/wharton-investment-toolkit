@@ -71,6 +71,7 @@ class Reporter:
         self.settings = settings
         self.files = []
         self.sources = []
+        self.sections = {}
 
     def table(self, name, frame):
         path = self.out / (name + ".csv")
@@ -79,6 +80,7 @@ class Reporter:
 
     def report(self, name, title, sections):
         sections = clean(sections)
+        self.sections[name] = sections
         path = self.out / (name + ".json")
         path.write_text(json.dumps(sections, indent=2, allow_nan=False))
         self.files.append(path)

@@ -98,6 +98,63 @@ def kind_frames(frame, rule_columns=False):
     return out
 
 
+RESULT_COLUMNS = ["analysis", "scope", "section", "metric", "value", "status", "detail", "source"]
+RESULT_STATES = {"PASS", "FAIL", "UNKNOWN", "UNDEFINED", "INCOMPLETE", "NOT_APPLICABLE", "ERROR", "SKIPPED"}
+
+
+def result_rows(name, sections, source, scope=None):
+    """Lossless scalar calculation view. Do not infer a pass/fail from a number."""
+    facts = sections.get("FACT", {})
+    scope = (facts.get("ticker") if isinstance(facts, dict) else None) or scope or name
+    rows = []
+
+    def walk(value, path, section, status=None, detail="", subject=scope):
+        if isinstance(value, dict):
+            subject = str(value.get("ticker", value.get("strategy", subject)))
+            state = value.get("status", value.get("overall"))
+            if isinstance(state, str) and state in RESULT_STATES:
+                status = state
+            detail = str(value.get("reason", value.get("detail", detail)))
+            if not value:
+                add(path, "{}", section, "EMPTY", detail, subject)
+            for key, item in value.items():
+                walk(item, f"{path}.{key}" if path else str(key), section, status, detail, subject)
+        elif isinstance(value, list):
+            if not value:
+                add(path, "[]", section, "EMPTY", detail, subject)
+            for i, item in enumerate(value):
+                walk(item, f"{path}[{i}]", section, status, detail, subject)
+        else:
+            state = status or (value if isinstance(value, str) and value in RESULT_STATES else None)
+            state = state or ("UNAVAILABLE" if value is None else "REPORTED")
+            why = detail
+            if value is None and not why:
+                why = "No value returned; consult DATA QUALITY, coverage and assumptions in the source report."
+            add(path, value, section, state, why, subject)
+
+    def add(metric, value, section, status, detail, subject):
+        rows.append(dict(zip(RESULT_COLUMNS,
+            [name, subject, section, metric, value, status, detail, source], strict=True)))
+
+    for section in ("CALCULATION", "DATA QUALITY"):
+        if section in sections:
+            walk(clean(sections[section]), "", section)
+    return rows
+
+
+def status_row(analysis, status, detail, scope="run"):
+    return dict(zip(RESULT_COLUMNS,
+        [analysis, scope, "DATA QUALITY", "execution", None, status, detail, "run"], strict=True))
+
+
+def results_frame(reports, executions=()):
+    rows = []
+    for name, sections, source, scope in reports:
+        rows.extend(result_rows(name, sections, source, scope))
+    rows.extend(executions)
+    return pd.DataFrame(rows, columns=RESULT_COLUMNS)
+
+
 DISCLAIMER = (
     "Evidence only. This document contains no buy/sell recommendation; scores are an "
     "illustrative team preference, not a validated return predictor. Every decision "
@@ -125,7 +182,7 @@ def section_table(content):
     return out + "\n"
 
 
-def build_markdown(rows, sections, correlation, components, meta):
+def build_markdown(rows, sections, correlation, components, meta, results=None):
     """rows: list of per-ticker dicts; sections: {ticker: FACT/... dict}; correlation:
     dict from cli.correlation_outputs or None; components: [(title, markdown)]."""
     frame = pd.DataFrame(rows)
@@ -139,13 +196,22 @@ def build_markdown(rows, sections, correlation, components, meta):
         text += "> **SYNTHETIC DEMO DATA — not market data, never evidence.**\n\n"
     text += f"> {DISCLAIMER}\n\n"
 
+    if results is not None:
+        text += "## All tests and results\n\n"
+        text += ("One row per calculated value or check; no all-empty metrics are hidden. "
+                 "UNAVAILABLE, UNKNOWN, SKIPPED and ERROR are not zero or PASS. "
+                 "Scopes distinguish individual tickers, the equal-weight basket, configured portfolio "
+                 "and funding models. Original and Gao scores/gates use different configuration; "
+                 "do not combine them into one rating. Source JSON contains provenance, units and assumptions. "
+                 "Rates remain decimal fractions and dollar amounts remain USD.\n\n")
+        text += md_table(results)
     text += "## 1. Summary\n\n"
     text += (
         "Stocks and ETFs report different metrics, so they have separate tables. Columns with "
         "no value for any ticker of that type are left out. A blank (UNAVAILABLE) cell means "
-        "the data source did not provide it; see DATA QUALITY under each ticker. ETF fees are "
+        "a value could not be computed or verified (including incomplete score coverage); see DATA QUALITY under each ticker. ETF fees are "
         "UNAVAILABLE unless verified in config/verified_fund_data.yaml; the Yahoo raw value is "
-        "shown for reference only (percent points, unverified).\n\n"
+        "shown for reference only (units unverified).\n\n"
     )
     for kind, table in kind_frames(frame).items():
         text += f"**{'Stocks' if kind == 'stock' else 'ETFs'}** ({len(table)})\n\n" + md_table(table)
@@ -212,7 +278,7 @@ def to_html(markdown, base_dir):
         head, *body = [r for r in table if not set(r.replace("|", "").strip()) <= {"-", " "}]
         split = lambda r: [c.strip() for c in r.strip().strip("|").split(" | ")]  # noqa: E731
         names = split(head)
-        marks = {"FAIL": "fail", "INCOMPLETE": "warn"}
+        marks = {"FAIL": "fail", "ERROR": "fail", **{k: "warn" for k in ("INCOMPLETE", "UNKNOWN", "UNAVAILABLE", "SKIPPED", "UNDEFINED")}}
 
         def cell(value, tag="td"):
             css = f" class={marks[value]}" if tag == "td" and value in marks else ""
@@ -270,5 +336,7 @@ def to_html(markdown, base_dir):
         "img{max-width:100%}@media(prefers-color-scheme:dark){body{background:#18181b;color:#e4e4e7}"
         "th{background:#27272a}th,td{border-color:#3f3f46}blockquote{background:#27272a}"
         "tr.failrow td{background:#450a0a;color:#fecaca}td.warn{background:#451a03;color:#fde68a}}"
-        "</style></head><body>" + "\n".join(out) + "</body></html>"
+        "</style></head><body><label>Filter tables: <input id=table-filter type=search placeholder='Ticker, metric, analysis or status' aria-label='Filter result tables'></label>"
+        + "\n".join(out)
+        + "<script>document.getElementById('table-filter').addEventListener('input',function(){const q=this.value.toLowerCase();document.querySelectorAll('tbody tr').forEach(r=>{r.hidden=!r.textContent.toLowerCase().includes(q);});});</script></body></html>"
     )

@@ -11,7 +11,7 @@ Transparent research/evidence toolkit for the Laura Gao investment case (Wharton
 | Module | Purpose |
 |---|---|
 | `cli.py` | argparse entry point (`wharton` console script / `python -m src.cli`). `Research` class holds shared per-run state (portfolio, overrides, settings, `security_sections`). Each subcommand branch in `main()` builds report sections via `Reporter`. Also holds `report_tickers`, `detect_kind`, `basket_analytics`, `run_components`, `correlation_outputs` (shared by `compare`/`correlations`/`report`). Gao commands are dispatched to `gao_cli.run`. |
-| `unified.py` | Presentation only for the `report` command: `build_markdown()`, `to_html()`, `kind_frames()` (stock/ETF table split, drops all-empty columns). Never scores or ranks. |
+| `unified.py` | Presentation only for the `report` command: `build_markdown()`, `to_html()`, `kind_frames()` (compact stock/ETF table split), `results_frame()` (exhaustive long-form calculation/check table with explicit availability and execution statuses). Never scores or ranks. |
 | `config.py` | Loads `config/*.{csv,yaml}`, validates (e.g. weights must sum to 1). |
 | `data_provider.py` | `DemoProvider` (deterministic synthetic data, no network — used in tests/`--demo`) and `YahooProvider` (live `yfinance`, no API key, disk-cached under `data_cache/`, `refresh=True` bypasses cache; stores `quote_type`/`name` facts). `read_overrides`/`with_overrides` apply manual fact overrides with required provenance (`source`, `as_of`). |
 | `reporting.py` | `Reporter`: writes `.json`/`.md`/`.csv`/`.png`/combined docs, then `finish()` hashes every output + config file into a `manifest_<timestamp>.json` and freezes an immutable copy of code+config+outputs under `<output>/runs/<timestamp>/`. Treat manifests as the audit trail — don't bypass `Reporter` to write report files directly. |
@@ -34,10 +34,11 @@ python -m src.cli report AAPL VT --skip-factors      # skip the Ken French downl
 One run writes, under `reports/live/` (or `reports/demo/`):
 
 - `unified_report.md` and a self-contained `unified_report.html` (heatmap embedded; FAIL rows red, INCOMPLETE cells amber).
-- `unified_summary.csv` (everything), `unified_summary_stocks.csv`, `unified_summary_etfs.csv` (only columns that have values for that kind).
+- `unified_results.csv`: one row per calculation/check, with analysis, scope, section, metric, value, status, detail and source. This same table appears first in Markdown/HTML; HTML has a table search filter. Empty metrics are retained here.
+- `unified_summary.csv` (per-security wide view), `unified_summary_stocks.csv`, `unified_summary_etfs.csv` (only columns that have values for that kind).
 - Per-ticker `<T>_report.{md,json,csv}`, price CSVs, correlation matrix/pairs/heatmap, `unified_basket_*` files, manifest + `runs/` archive.
 
-Document sections: Summary (stock and ETF tables, pass/fail grid, thresholds) → Correlation/overlap → Security detail per ticker → Basket risk and factor analytics → (with `--full`) configured portfolio, its correlations, walk-forward fixed, walk-forward re-fit, funding model, stress, Monte Carlo, frontier. `--full` runs each of those commands into `<output>/components/<name>/` (each leaves its own manifest) and splices their `.md` in.
+Document sections: All tests and results (one table) → Summary (compact stock and ETF tables, pass/fail grid, thresholds) → Correlation/overlap → Security detail per ticker → Basket risk and factor analytics → (with `--full`) configured portfolio, its correlations, walk-forward fixed, walk-forward re-fit, funding model, stress, Monte Carlo, frontier, Gao gates/scores/simulation and advanced risk. `--full` runs commands into a unique `<output>/components/<run>/<name>/` directory. Only hash-verified files named in that run’s manifest are included; never glob arbitrary leftover Markdown. Gao gates and scores use the successfully analysed ticker universe, while portfolio/advanced risk use configured holdings. Results from different models are labelled separately, never merged into one score.
 
 Behavior to know:
 
@@ -51,7 +52,7 @@ Behavior to know:
 
 ## Other subcommands
 
-`stock`, `etf`, `screen <csv>`, `portfolio [--candidate T --weight W]`, `correlations`, `compare T1 T2 …` (tickers must be in `config/tickers.csv`), `model`, `monte-carlo`, `stress`, `frontier`, `pledge --value V`, `walk-forward`, `wins-analytics --holdings file.csv` (needs a WInS export; not part of `report`), `advanced-risk`, plus the Gao commands below. `report` is the superset for ticker lists; `wins-analytics`, `pledge` and the Gao commands remain separate.
+`stock`, `etf`, `screen <csv>`, `portfolio [--candidate T --weight W]`, `correlations`, `compare T1 T2 …` (tickers must be in `config/tickers.csv`), `model`, `monte-carlo`, `stress`, `frontier`, `pledge --value V`, `walk-forward`, `wins-analytics --holdings file.csv` (needs a WInS export; not part of `report`), `advanced-risk`, plus the Gao commands below. `report --full` integrates Gao and advanced-risk outputs. `wins-analytics`, `pledge` and `trading-note` remain separate because they require holdings, observed capital or human trade inputs; the consolidated table marks them SKIPPED with the required next command. A full component failure produces an ERROR row and nonzero exit status, while preserving successful results.
 
 ## Walk-forward (`src/walk_forward.py`)
 
@@ -94,7 +95,7 @@ Evidence only, over the configured portfolio (`config/portfolio.csv`); all assum
 
 - **Black-Litterman views are team inputs and each needs provenance** (`source`, `as_of`, confidence in (0,1]); none ship in config (`views: []`). Don't invent views or cite J.P. Morgan LTCMA numbers without reading the source.
 - Optimisation constraints (`max_position_weight` 0.45, `sleeve_tolerance` 0.10) are **placeholders until the IPS is final** — team decision.
-- Not part of `report --full`; run it separately. Tests: `tests/test_advanced_risk.py`.
+- Included in `report --full` under configured-portfolio scope; also runnable separately. Tests: `tests/test_advanced_risk.py`.
 
 ## Conventions
 
@@ -132,3 +133,7 @@ python3 -m venv /tmp/wit-venv && /tmp/wit-venv/bin/pip install -r requirements-l
 - `config/` holds all tunable inputs (`portfolio.csv` weights, `strategy.yaml`, `scoring.yaml` incl. `stock_rules`/`pass_fail`, `tickers.csv`, `overrides.yaml`, `verified_fund_data.yaml`, `wins_analytics.yaml`, plus the Gao `gates`/`scoring_model`/`liabilities`/`simulation` yamls). Changing behavior should usually mean changing config, not hardcoding in `src/`.
 - `graphify-out/`, `data_cache/`, `reports/` are generated — don't hand-edit; clean up scratch report runs after manual testing.
 - Tests: `tests/test_system.py` (CLI/report/provider), `test_formulas.py`, `test_walk_forward.py`, `test_wins_analytics.py`, and one `tests/test_gao_*.py`/`test_gates.py`/`test_liabilities.py`/`test_nested_sim.py`/`test_scoring_model.py`/`test_trading_note.py` per Gao module. All run offline via `--demo` or monkeypatched providers.
+
+## Unified results regression coverage
+
+`tests/test_unified_results.py` covers retained null/zero/false values, separate original/Gao scopes, omitted metrics, per-ticker errors, explicit skipped analyses, selected-universe Gao scoring, current-manifest-only component ingestion, component failure reporting and escaped HTML. Compact summaries still omit all-empty columns, but `unified_results.csv` never does. CALCULATION and DATA QUALITY source trees are preserved in the parent manifest under `settings.unified_source_reports`, together with execution status. Raw price histories and individual Monte Carlo paths remain separate audit artifacts, not millions of rows in the human summary. No research thresholds, simulated assumptions or portfolio weights were changed by this integration.

@@ -3,6 +3,9 @@
 import argparse
 import contextlib
 import io
+import json
+import hashlib
+from datetime import UTC, datetime
 import re
 import sys
 from pathlib import Path
@@ -120,7 +123,7 @@ def parser():
                 "--full",
                 action="store_true",
                 help="Also append the portfolio-wide analyses (portfolio, correlations, "
-                "walk-forward, re-fit walk-forward, funding model, stress, Monte Carlo, frontier)",
+                "walk-forward, funding models, Gao gates/scores/simulations and advanced risk)",
             )
         if name == "screen":
             s.add_argument("file", type=Path)
@@ -615,26 +618,70 @@ FULL_COMPONENTS = [
     ("Stress scenarios", "stress", ["stress"]),
     ("Monte Carlo", "monte_carlo", ["monte-carlo"]),
     ("Allocation frontier", "frontier", ["frontier"]),
+    ("Gao ETF gates (selected tickers)", "gao_gates", ["gao-gates"]),
+    ("Gao percentile scores (selected universe)", "gao_score", ["gao-score"]),
+    ("Gao liability, bootstrap, nested and stress models", "gao_sim", ["gao-sim", "--stage", "all"]),
+    ("Advanced risk (configured portfolio)", "advanced_risk", ["advanced-risk"]),
 ]
 
 
-def run_components(args, out, notes):
-    """Run each portfolio-wide command into out/components/<slug>; return [(title, markdown)]."""
-    results = []
+def run_components(args, out, notes, roster=None):
+    """Read only hash-verified outputs of THIS invocation, never stale folder globs."""
+    documents, evidence, executions = [], [], []
     common = ["--root", str(args.root)]
     common += ["--demo"] if args.demo else []
     common += ["--refresh"] if args.refresh else []
     common += ["--overrides", str(args.overrides)] if args.overrides else []
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%f")
     for title, slug, command in FULL_COMPONENTS:
-        folder = out / "components" / slug
-        with contextlib.redirect_stdout(io.StringIO()):
-            code = main(command + common + ["--output", str(folder)])
-        pages = sorted(folder.glob("*.md")) if code == 0 else []
-        if not pages:
-            notes.append(f"Component '{title}' failed (exit {code}); see its error on stderr.")
+        folder = out / "components" / stamp / slug
+        extra = []
+        if command[0] in ("gao-gates", "gao-score"):
+            if roster is None:
+                executions.append(unified.status_row(title, "SKIPPED", "No successfully analysed tickers"))
+                continue
+            extra = ["--tickers-file", str(roster.resolve())]
+        stderr = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(stderr):
+            code = main(command + common + extra + ["--output", str(folder)])
+        if code:
+            reason = f"Exit {code}: {stderr.getvalue().strip()}"
+            notes.append(f"Component '{title}' failed: {reason}")
+            executions.append(unified.status_row(title, "ERROR", reason))
             continue
-        results.append((title, "\n".join(p.read_text() for p in pages)))
-    return results
+        manifests = list(folder.glob("manifest_*.json"))
+        if len(manifests) != 1:
+            executions.append(unified.status_row(title, "ERROR", "Missing unique current-run manifest"))
+            continue
+        manifest = json.loads(manifests[0].read_text())
+        pages = []
+        # Gao commands regenerate per-security reports as inputs. The parent already
+        # contains those values; include the new engine outputs only, not duplicates.
+        ticker_stems = set()
+        if slug in ("gao_gates", "gao_score"):
+            for name in manifest["outputs"]:
+                if name.endswith(".json"):
+                    payload = json.loads((folder / name).read_text())
+                    if payload.get("FACT", {}).get("ticker"):
+                        ticker_stems.add(Path(name).stem)
+        for name, digest in manifest["outputs"].items():
+            path = folder / name
+            if not path.resolve().is_relative_to(folder.resolve()):
+                raise ValueError("Component output outside its directory")
+            if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                raise ValueError(f"Component output hash mismatch: {path}")
+            if path.stem in ticker_stems:
+                continue
+            if path.suffix == ".json":
+                sections = json.loads(path.read_text())
+                if "CALCULATION" in sections:
+                    scope = "selected ticker universe" if slug in ("gao_gates", "gao_score") else title
+                    evidence.append((slug + "/" + path.stem, sections, path.relative_to(out).as_posix(), scope))
+            elif path.suffix == ".md":
+                pages.append(path.read_text())
+        executions.append(unified.status_row(title, "COMPLETE", "Current-run manifest verified"))
+        documents.append((title, "\n".join(pages)))
+    return documents, evidence, executions
 
 
 def basket_analytics(research, report, tickers, skip_factors):
@@ -833,6 +880,7 @@ def main(argv=None):
                 tickers = report_tickers(args)
                 catalogue = pd.read_csv(args.root / "config/tickers.csv").set_index("ticker")
                 rows, notes = [], []
+                executions, component_evidence = [], []
                 for ticker in tickers:
                     try:
                         kind, role = detect_kind(research, ticker, catalogue, args.role)
@@ -848,6 +896,7 @@ def main(argv=None):
                         correlation = correlation_outputs(research, report, s, good, "unified_")
                     except Exception as exc:
                         notes.append(f"Correlation section unavailable: {exc}")
+                        executions.append(unified.status_row("Correlation", "ERROR", str(exc)))
                 components = []
                 if len(good) >= 2:
                     try:
@@ -858,8 +907,40 @@ def main(argv=None):
                         notes += basket_warnings
                     except Exception as exc:
                         notes.append(f"Basket analytics unavailable: {exc}")
+                        executions.append(unified.status_row("Basket analytics", "ERROR", str(exc)))
+                if len(good) < 2:
+                    executions.append(unified.status_row("Correlation / basket analytics", "SKIPPED", "Requires at least two successful tickers"))
+                if args.skip_factors or args.demo:
+                    executions.append(unified.status_row("Fama-French regression", "SKIPPED", "Demo mode or --skip-factors", "equal-weight basket"))
                 if args.full:
-                    components += run_components(args, report.out, notes)
+                    roster = None
+                    if good:
+                        roster_rows = []
+                        for row in rows:
+                            if row["status"] != "OK":
+                                continue
+                            subtype = catalogue.loc[row["ticker"], "subtype"] if "subtype" in catalogue and row["ticker"] in catalogue.index else None
+                            roster_rows.append({"ticker": row["ticker"], "kind": row["kind"], "role": row["role"], "subtype": subtype})
+                        report.table("unified_tickers", pd.DataFrame(roster_rows))
+                        roster = report.out / "unified_tickers.csv"
+                    docs, component_evidence, component_status = run_components(args, report.out, notes, roster)
+                    components += docs
+                    executions += component_status
+                else:
+                    executions += [unified.status_row(title, "SKIPPED", "Use --full to run this analysis") for title, _, _ in FULL_COMPONENTS]
+                executions += [
+                    unified.status_row("WInS export analytics", "SKIPPED", "Requires a holdings export; run wins-analytics --holdings FILE"),
+                    unified.status_row("Conditional 2031 pledge", "SKIPPED", "Requires an observed 2031 value; run pledge --value VALUE"),
+                    unified.status_row("Trading note", "SKIPPED", "Requires human trade details and rationale; no note or trade is invented"),
+                ]
+                executions += [unified.status_row("Security analysis", "ERROR", r["error"], r["ticker"]) for r in rows if r["status"] == "ERROR"]
+                evidence = [(name, sections, name + ".json", "equal-weight basket" if name == "unified_basket_analytics" else None)
+                            for name, sections in report.sections.items()] + component_evidence
+                all_results = unified.results_frame(evidence, executions)
+                report.table("unified_results", all_results)
+                # Preserve source provenance and assumptions alongside the consolidated values in the manifest/archive.
+                report.settings["unified_source_reports"] = {source: sections for _, sections, source, _ in evidence}
+                report.settings["unified_execution_status"] = executions
                 summary = pd.DataFrame(rows)
                 lead = [c for c in unified.SUMMARY_COLUMNS[:6] if c in summary.columns]
                 report.table(
@@ -884,7 +965,7 @@ def main(argv=None):
                     "notes": notes,
                 }
                 text = unified.build_markdown(
-                    rows, research.security_sections, correlation, components, meta
+                    rows, research.security_sections, correlation, components, meta, all_results
                 )
                 report.document("unified_report", text, unified.to_html(text, report.out))
                 print(
@@ -1387,7 +1468,10 @@ def main(argv=None):
         print(f"Reports: {report.out.resolve()}")
         return (
             1
-            if args.command in ("screen", "report") and any(r["status"] == "ERROR" for r in rows)
+            if args.command in ("screen", "report") and (
+                any(r["status"] == "ERROR" for r in rows)
+                or (args.command == "report" and any(r["status"] == "ERROR" for r in executions))
+            )
             else 0
         )
     except Exception as exc:
