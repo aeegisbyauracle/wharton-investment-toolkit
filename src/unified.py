@@ -38,11 +38,16 @@ DISCLAIMER = (
 )
 
 
+def one_line(value):
+    """Collapse whitespace so user-supplied strings cannot start new markdown lines."""
+    return re.sub(r"\s+", " ", str(value)).strip()
+
+
 def md_table(frame, columns=None):
     columns = [c for c in (columns or frame.columns) if c in frame.columns]
     out = "| " + " | ".join(columns) + " |\n| " + " | ".join("---" for _ in columns) + " |\n"
     for row in frame[columns].itertuples(index=False):
-        out += "| " + " | ".join(display(None if pd.isna(v) else v) for v in row) + " |\n"
+        out += "| " + " | ".join(one_line(display(None if pd.isna(v) else v)) for v in row) + " |\n"
     return out + "\n"
 
 
@@ -61,7 +66,7 @@ def build_markdown(rows, sections, correlation, components, meta):
     text = f"# {meta['title']}\n\n"
     text += (
         f"Generated {datetime.now(UTC).isoformat()} · data: {meta['source']} · "
-        f"tickers: {', '.join(meta['tickers'])}\n\n"
+        f"tickers: {one_line(', '.join(meta['tickers']))}\n\n"
     )
     if meta["demo"]:
         text += "> **SYNTHETIC DEMO DATA — not market data, never evidence.**\n\n"
@@ -75,7 +80,7 @@ def build_markdown(rows, sections, correlation, components, meta):
         text += md_table(errors, ["ticker", "kind", "error"])
 
     if meta.get("notes"):
-        text += "**Run notes**\n\n" + "".join(f"- {n}\n" for n in meta["notes"]) + "\n"
+        text += "**Run notes**\n\n" + "".join(f"- {one_line(n)}\n" for n in meta["notes"]) + "\n"
 
     n = 2
     if correlation:
@@ -139,8 +144,10 @@ def to_html(markdown, base_dir):
             level = min(len(m.group(1)), 6)
             out.append(f"<h{level}>{inline(m.group(2))}</h{level}>")
         elif m := re.match(r"!\[(.*)\]\((.*)\)", line):
-            path = Path(base_dir) / m.group(2)
-            if path.exists():
+            root = Path(base_dir).resolve()
+            path = (root / m.group(2)).resolve()
+            # Only embed PNGs this run wrote inside its own output folder.
+            if path.is_relative_to(root) and path.suffix == ".png" and path.is_file():
                 uri = base64.b64encode(path.read_bytes()).decode()
                 out.append(f'<img alt="{html.escape(m.group(1))}" src="data:image/png;base64,{uri}">')
         elif line.startswith("> "):

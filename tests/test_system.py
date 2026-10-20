@@ -260,3 +260,13 @@ def test_unified_report_full_includes_portfolio_components(tmp_path):
     text = (tmp_path / "unified_report.md").read_text()
     for title in ("Stress scenarios", "Monte Carlo", "Walk-forward: rolling re-fit"):
         assert title in text
+
+
+def test_unified_html_only_embeds_own_png(tmp_path):
+    from src.unified import to_html
+
+    (tmp_path / "out").mkdir()
+    (tmp_path / "secret.png").write_bytes(b"outside")
+    (tmp_path / "out" / "ok.png").write_bytes(b"inside")
+    page = to_html("# t\n\n![a](../secret.png)\n\n![b](ok.png)\n", tmp_path / "out")
+    assert "data:image/png;base64," in page and page.count("<img") == 1
