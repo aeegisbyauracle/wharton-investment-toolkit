@@ -19,6 +19,7 @@ Transparent research/evidence toolkit for the Laura Gao investment case (Wharton
 | `portfolio_analysis.py`, `etf_analysis.py`, `stock_analysis.py`, `scoring.py`, `stress_testing.py`, `reserve_model.py`, `monte_carlo.py`, `technicals.py` | Per-domain analysis called from the matching CLI subcommand. `scoring.py` has `score()`, `rules()` and `verdict()` (PASS/FAIL/INCOMPLETE). |
 | `walk_forward.py` | Two walk-forward backtest modes (see below). |
 | `wins_analytics.py` | Holdings drift/trade suggestions, Ledoit-Wolf shrunk covariance, Euler risk contributions, Fama-French factor regression — `wins-analytics` subcommand; the risk/factor functions are also reused by `report`. |
+| `advanced_risk.py` | Tail diagnostics, GARCH(1,1), Black-Litterman, mean-CVaR and Michaud frontiers (see below). |
 | `gao_cli.py`, `gates.py`, `scoring_model.py`, `liabilities.py`, `gao_sim.py`, `nested_sim.py`, `gao_stress.py`, `trading_note.py` | The Gao engine (see below). |
 
 ## Unified report (`report` command) — the main entry point
@@ -50,7 +51,7 @@ Behavior to know:
 
 ## Other subcommands
 
-`stock`, `etf`, `screen <csv>`, `portfolio [--candidate T --weight W]`, `correlations`, `compare T1 T2 …` (tickers must be in `config/tickers.csv`), `model`, `monte-carlo`, `stress`, `frontier`, `pledge --value V`, `walk-forward`, `wins-analytics --holdings file.csv` (needs a WInS export; not part of `report`), plus the Gao commands below. `report` is the superset for ticker lists; `wins-analytics`, `pledge` and the Gao commands remain separate.
+`stock`, `etf`, `screen <csv>`, `portfolio [--candidate T --weight W]`, `correlations`, `compare T1 T2 …` (tickers must be in `config/tickers.csv`), `model`, `monte-carlo`, `stress`, `frontier`, `pledge --value V`, `walk-forward`, `wins-analytics --holdings file.csv` (needs a WInS export; not part of `report`), `advanced-risk`, plus the Gao commands below. `report` is the superset for ticker lists; `wins-analytics`, `pledge` and the Gao commands remain separate.
 
 ## Walk-forward (`src/walk_forward.py`)
 
@@ -82,6 +83,18 @@ python -m src.cli trading-note VT --side buy --quantity 100 --price 120 --sleeve
 | `trading_note.py` | Snapshots scores, gate results, WInS check, sleeve, rationale and config hashes at trade time; `snapshot_sha256` + `verify_note`. Rationale is always human-supplied (never generated); reflection ≤ 100 words. Never invent trades. |
 
 Testing notes: use `python -m pytest` (plain `pytest` can't import `src` without the editable install). Tests cover sign conventions (surplus < 0 = shortfall, PV positive), weights summing to 1, and cash-flow timing. Every random draw takes a config seed (`simulation.yaml: seed 2026`, nested seed 20310, sensitivity seed 2026).
+
+## Advanced risk (`src/advanced_risk.py`, `advanced-risk` command)
+
+```bash
+python -m src.cli advanced-risk --demo
+```
+
+Evidence only, over the configured portfolio (`config/portfolio.csv`); all assumptions in `config/advanced_risk.yaml`. Four jobs: `tail_diagnostics` (skew, excess kurtosis, historical vs Gaussian vs Cornish-Fisher VaR, Calmar via `risk_metrics`), `fit_garch11` (MLE fit + 21-day vol forecast beside trailing vol; needs >= 500 daily obs), `black_litterman` (reverse-optimised prior from the configured weights as an equilibrium **proxy, not market-cap weights**, blended with team-supplied views), `mean_cvar_frontier` / `michaud_frontier` (constrained frontiers as curves, never a pick).
+
+- **Black-Litterman views are team inputs and each needs provenance** (`source`, `as_of`, confidence in (0,1]); none ship in config (`views: []`). Don't invent views or cite J.P. Morgan LTCMA numbers without reading the source.
+- Optimisation constraints (`max_position_weight` 0.45, `sleeve_tolerance` 0.10) are **placeholders until the IPS is final** — team decision.
+- Not part of `report --full`; run it separately. Tests: `tests/test_advanced_risk.py`.
 
 ## Conventions
 

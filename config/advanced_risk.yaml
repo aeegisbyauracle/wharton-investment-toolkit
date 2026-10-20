@@ -1,0 +1,35 @@
+# Assumptions for src/advanced_risk.py. Decimal rates. Each number is either a
+# fixed modeling choice (commented why), a cited source, or a TEAM placeholder.
+
+data:
+  lookback_weeks: 156 # 3y weekly, matches config/wins_analytics.yaml risk window
+  min_observations: 104
+
+garch:
+  min_observations: 500 # ~2y of daily data; GARCH(1,1) is unstable on less
+  horizon_days: 21 # ~1 trading month forecast horizon; modeling choice
+
+black_litterman:
+  tau: 0.05 # scalar on prior covariance; He & Litterman (1999) convention range 0.01-0.1, not calibrated
+  risk_aversion: 2.5 # delta in pi = delta*Sigma*w. ASSUMPTION, a common default; not estimated from market data.
+  market_weights: null # null => use config/portfolio.csv weights as the equilibrium proxy. NOT true market-cap
+  # weights; replace with a {ticker: weight} map if the team wants a cap-weighted reference.
+  # Views are TEAM inputs and each REQUIRES provenance. None are shipped: add real J.P. Morgan
+  # Long-Term Capital Market Assumptions figures only after reading them from the source.
+  # - assets: {VT: 1.0}          # absolute view on VT; relative view e.g. {VT: 1.0, GOVT: -1.0}
+  #   return: 0.07               # annual decimal return (or return spread for a relative view)
+  #   confidence: 0.5            # (0, 1]; Idzorek convention: 1 = trust the view fully
+  #   source: "JPM LTCMA 2026, Table X"
+  #   as_of: "2026-10-16"
+  views: []
+
+optimization:
+  cvar_confidence: 0.95
+  frontier_points: 15
+  # PLACEHOLDER constraints until the IPS is final (Nov 6). Team decision, not derived from the case.
+  max_position_weight: 0.45
+  sleeve_tolerance: 0.10 # each role sleeve (core/satellite/bond) may move +/-10pp from config/portfolio.csv
+  michaud:
+    resamples: 200
+    frontier_points: 10
+    seed: 2026

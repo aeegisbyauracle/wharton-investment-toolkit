@@ -2,6 +2,7 @@
 
 import numpy as np
 import pandas as pd
+from scipy import stats
 
 
 def returns(prices):
@@ -28,7 +29,20 @@ def annual_return(prices, years):
     return float((p.iloc[-1] / prior.iloc[-1]) ** (1 / elapsed) - 1)
 
 
+def cornish_fisher_var(mean, std, skew, excess_kurt, confidence=0.95):
+    """Loss-positive VaR with the Cornish-Fisher expansion of the normal quantile."""
+    z = stats.norm.ppf(1 - confidence)
+    z_cf = (
+        z
+        + (z**2 - 1) * skew / 6
+        + (z**3 - 3 * z) * excess_kurt / 24
+        - (2 * z**3 - 5 * z) * skew**2 / 36
+    )
+    return float(-(mean + z_cf * std))
+
+
 def metrics(prices, benchmark=None, risk_free=0.035, confidence=0.95, min_observations=60):
+    p = pd.Series(prices, dtype=float).dropna()
     r = returns(prices)
     out = {f"return_{y}y": annual_return(prices, y) for y in (1, 3, 5)}
     names = [
@@ -40,6 +54,10 @@ def metrics(prices, benchmark=None, risk_free=0.035, confidence=0.95, min_observ
         "sortino",
         "var",
         "cvar",
+        "calmar",
+        "skewness",
+        "excess_kurtosis",
+        "cornish_fisher_var",
     ]
     out.update(dict.fromkeys(names))
     out["observations"] = len(r)
@@ -58,6 +76,18 @@ def metrics(prices, benchmark=None, risk_free=0.035, confidence=0.95, min_observ
         sortino=float(excess.mean() * 252 / downside) if downside > 1e-12 else None,
         var=float(-cutoff),
         cvar=float(-r[r <= cutoff].mean()),
+    )
+    max_dd = out["max_drawdown"]
+    years = (p.index[-1] - p.index[0]).days / 365.25
+    if years > 0 and max_dd is not None and abs(max_dd) > 1e-12:
+        cagr = (p.iloc[-1] / p.iloc[0]) ** (1 / years) - 1
+        out["calmar"] = float(cagr / abs(max_dd))
+    skew = float(stats.skew(r, bias=False))
+    kurt = float(stats.kurtosis(r, fisher=True, bias=False))
+    out.update(
+        skewness=skew,
+        excess_kurtosis=kurt,
+        cornish_fisher_var=cornish_fisher_var(r.mean(), r.std(ddof=1), skew, kurt, confidence),
     )
     if benchmark is not None:
         aligned = pd.concat(

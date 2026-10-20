@@ -20,6 +20,17 @@ from . import (
     stock_analysis,
     unified,
 )
+from .advanced_risk import (
+    black_litterman,
+    build_constraints,
+    calmar_ratio,
+    evaluate_portfolio,
+    fit_garch11,
+    load_advanced_config,
+    mean_cvar_frontier,
+    michaud_frontier,
+    tail_diagnostics,
+)
 from .data_provider import (
     DemoProvider,
     YahooProvider,
@@ -32,7 +43,8 @@ from .reporting import Reporter, clean, distribution_chart, equity_curve_chart, 
 from .reserve_model import model_tables, reserve, reserve_schedule
 from .risk_metrics import allocation
 from .stress_testing import stress
-from .walk_forward import refit_walk_forward, simulate as walk_forward_simulate
+from .walk_forward import refit_walk_forward
+from .walk_forward import simulate as walk_forward_simulate
 from .wins_analytics import (
     bond_sleeve_profile,
     current_weights,
@@ -70,6 +82,7 @@ def parser():
         "wins-analytics",
         "report",
         *gao_cli.GAO_COMMANDS,
+        "advanced-risk",
     ):
         s = sub.add_parser(name)
         s.add_argument(
@@ -347,6 +360,107 @@ class Research:
             "factor_result": factor_result,
             "bond_profile": bond_profile,
             "notes": notes,
+            "warnings": warnings,
+        }
+
+    def advanced_risk(self):
+        ac = load_advanced_config(self.args.root)
+        tickers = list(self.pf.ticker)
+        target_w = pd.Series(dict(zip(self.pf.ticker, self.pf.weight, strict=True)))
+        data = {t: self.get(t) for t in tickers}
+        conf = self.s["research"]["var_confidence"]
+        warnings = []
+
+        # Portfolio daily returns (constant target weights, daily rebalanced) for tail/GARCH.
+        prices = pd.concat({t: data[t].prices.adjusted for t in tickers}, axis=1).dropna()
+        daily = prices.pct_change(fill_method=None).dropna()
+        port_daily = daily @ target_w.reindex(tickers).to_numpy()
+        growth = (1 + port_daily).cumprod()
+        years = (growth.index[-1] - growth.index[0]).days / 365.25
+        cagr = float(growth.iloc[-1] ** (1 / years) - 1) if years > 0 else None
+        max_dd = float((growth / growth.cummax() - 1).min())
+        tail = tail_diagnostics(port_daily, conf, self.s["research"]["min_observations"])
+        tail["calmar"] = calmar_ratio(cagr, max_dd)
+        tail["cagr"], tail["max_drawdown"] = cagr, max_dd
+        garch = fit_garch11(
+            port_daily,
+            ac["garch"]["horizon_days"],
+            min_observations=ac["garch"]["min_observations"],
+        )
+        if garch["omega"] is None:
+            warnings.append("GARCH skipped: too few daily observations")
+
+        weekly = weekly_returns(data, tickers, ac["data"]["lookback_weeks"])
+        if len(weekly) < ac["data"]["min_observations"]:
+            raise ValueError(
+                f"Only {len(weekly)} weekly observations; need {ac['data']['min_observations']}"
+            )
+        shrunk, delta, _ = ledoit_wolf_shrinkage(weekly)
+        cov_annual = shrunk * 52
+
+        bl = ac["black_litterman"]
+        mkt = bl["market_weights"]
+        mkt_w = (pd.Series(mkt) if mkt else target_w).reindex(tickers, fill_value=0.0)
+        mkt_w = mkt_w / mkt_w.sum()
+        mu_post, pi, view_table = black_litterman(
+            cov_annual, mkt_w.to_numpy(), bl["views"] or [], bl["tau"], bl["risk_aversion"]
+        )
+        if not bl["views"]:
+            warnings.append(
+                "No Black-Litterman views configured: posterior equals market-implied returns"
+            )
+        returns_table = pd.DataFrame(
+            {"ticker": tickers, "implied_return": pi, "posterior_return": mu_post}
+        )
+
+        opt = ac["optimization"]
+        constraints = build_constraints(self.pf, opt["max_position_weight"], opt["sleeve_tolerance"])
+        cvar_frontier = michaud = michaud_n = current = None
+        try:
+            cvar_frontier = mean_cvar_frontier(
+                weekly,
+                mu_post,
+                self.pf,
+                constraints,
+                opt["cvar_confidence"],
+                opt["frontier_points"],
+            )
+            current = evaluate_portfolio(weekly, target_w, mu_post, opt["cvar_confidence"])
+        except Exception as exc:
+            warnings.append("Mean-CVaR frontier unavailable: " + str(exc))
+        try:
+            mi = opt["michaud"]
+            michaud, michaud_n = michaud_frontier(
+                mu_post,
+                cov_annual,
+                len(weekly),
+                self.pf,
+                constraints,
+                mi["resamples"],
+                mi["frontier_points"],
+                mi["seed"],
+            )
+        except Exception as exc:
+            warnings.append("Michaud frontier unavailable: " + str(exc))
+
+        return {
+            "config": ac,
+            "tail": tail,
+            "garch": garch,
+            "shrinkage_delta": delta,
+            "returns_table": returns_table,
+            "view_table": view_table,
+            "cvar_frontier": cvar_frontier,
+            "current": current,
+            "michaud": michaud,
+            "michaud_resamples": michaud_n,
+            "constraints": {
+                "max_position_weight": opt["max_position_weight"],
+                "sleeves": [
+                    {"role": r, "min": lo, "max": hi} for r, _, lo, hi in constraints[2]
+                ],
+            },
+            "weekly_observations": len(weekly),
             "warnings": warnings,
         }
 
@@ -658,6 +772,7 @@ def main(argv=None):
             "wins-analytics",
             "report",
             *gao_cli.RESEARCH_COMMANDS,
+            "advanced-risk",
         )
         out = args.output or args.root / "reports" / (
             "demo" if args.demo else "live" if research_command else "models"
@@ -792,6 +907,63 @@ def main(argv=None):
                         },
                         "TEAM DECISION": {"configured_portfolio": research.pf.to_dict("records")},
                     },
+                )
+            elif args.command == "advanced-risk":
+                result = research.advanced_risk()
+                report.table("advanced_expected_returns", result["returns_table"])
+                if len(result["view_table"]):
+                    report.table("advanced_bl_views", result["view_table"])
+                if result["cvar_frontier"] is not None:
+                    report.table("advanced_mean_cvar_frontier", result["cvar_frontier"])
+                if result["michaud"] is not None:
+                    report.table("advanced_michaud_frontier", result["michaud"])
+                report.report(
+                    "advanced_risk_report",
+                    "Advanced risk and return assumptions",
+                    {
+                        "FACT": {
+                            "sources": report.sources,
+                            "weekly_observations": result["weekly_observations"],
+                        },
+                        "CALCULATION": {
+                            "tail_diagnostics": result["tail"],
+                            "garch11": result["garch"],
+                            "ledoit_wolf_shrinkage_delta": result["shrinkage_delta"],
+                            "black_litterman": result["returns_table"].to_dict("records"),
+                            "configured_portfolio_on_cvar_basis": result["current"],
+                            "mean_cvar_frontier": (
+                                None
+                                if result["cvar_frontier"] is None
+                                else result["cvar_frontier"].to_dict("records")
+                            ),
+                            "michaud_frontier": (
+                                None
+                                if result["michaud"] is None
+                                else result["michaud"].to_dict("records")
+                            ),
+                            "michaud_resamples_used": result["michaud_resamples"],
+                        },
+                        "ASSUMPTION": {
+                            "config": result["config"],
+                            "constraints": result["constraints"],
+                            "methodology": "Tail stats on daily returns of constant target weights; GARCH(1,1) "
+                            "Gaussian QMLE, forecast is a model output not a prediction; Black-Litterman prior "
+                            "is reverse-optimized from the configured portfolio weights as an equilibrium PROXY "
+                            "(not market-cap weights) using a Ledoit-Wolf weekly covariance; frontiers use "
+                            "historical weekly scenarios re-centred on the posterior returns. Position cap and "
+                            "sleeve bounds are PLACEHOLDERS until the IPS is final.",
+                        },
+                        "TEAM DECISION": {
+                            "decision": "Frontiers are evidence curves, not recommendations. Pending team judgment",
+                            "configured_portfolio": research.pf.to_dict("records"),
+                        },
+                        "DATA QUALITY": {"warnings": result["warnings"]},
+                    },
+                )
+                print(
+                    f"Advanced risk: CF VaR={result['tail']['cornish_fisher_var']}, "
+                    f"GARCH forecast vol={result['garch']['forecast_vol']}, "
+                    f"calmar={result['tail']['calmar']}"
                 )
             elif args.command == "wins-analytics":
                 result = research.wins_analytics(
