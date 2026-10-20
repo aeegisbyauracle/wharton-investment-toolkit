@@ -285,3 +285,12 @@ def test_unified_pass_fail_column_and_red_row(tmp_path):
     assert df.loc["AAPL", "result"] == "PASS" and df.loc["EWT", "result"] == "FAIL"
     page = (tmp_path / "unified_report.html").read_text()
     assert "<tr class=failrow>" in page and "<td class=fail>FAIL</td>" in page
+
+
+def test_unified_summary_split_by_kind_without_empty_columns(tmp_path):
+    main(["report", "AAPL", "VT", "--demo", "--root", str(ROOT), "--output", str(tmp_path)])
+    stocks = pd.read_csv(tmp_path / "unified_summary_stocks.csv")
+    etfs = pd.read_csv(tmp_path / "unified_summary_etfs.csv")
+    assert "pe" in stocks and "expense_ratio" not in stocks
+    assert "expense_ratio" in etfs and "pe" not in etfs
+    assert stocks.tests_passed.dtype.kind == "i"

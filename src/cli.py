@@ -436,6 +436,7 @@ class Research:
                 r["rule"] for r in rules if r["status"] in ("UNKNOWN", "UNDEFINED")
             ),
             "missing_metrics": "; ".join(k for k, v in metrics.items() if v is None),
+            "yahoo_expense_ratio_raw_unverified": data.facts.get("provider_expense_ratio_raw"),
             "source": data.provenance["source"],
             "retrieved_at": data.provenance["retrieved_at"],
             "manual_metrics": "; ".join(data.provenance.get("manual_values", {})),
@@ -731,6 +732,8 @@ def main(argv=None):
                 report.table(
                     "unified_summary", summary[lead + [c for c in summary.columns if c not in lead]]
                 )
+                for kind, table in unified.kind_frames(summary).items():
+                    report.table(f"unified_summary_{kind}s", table)
                 thresholds = [("stock", k, v) for k, v in sc["stock_rules"].items()] + [
                     (f"etf {role}", k, v)
                     for role, limits in sc["etf_rules"].items()

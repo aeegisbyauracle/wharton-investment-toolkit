@@ -35,6 +35,69 @@ SUMMARY_COLUMNS = [
     "failed_rules",
 ]
 
+COMMON_COLUMNS = [
+    "ticker",
+    "result",
+    "tests_passed",
+    "tests_failed",
+    "tests_unknown",
+    "total_score",
+    "observed_score",
+    "score_coverage",
+    "return_1y",
+    "return_3y",
+    "return_5y",
+    "volatility",
+    "sharpe",
+    "max_drawdown",
+    "beta",
+]
+KIND_COLUMNS = {
+    "stock": [
+        "market_cap",
+        "pe",
+        "forward_pe",
+        "eps_growth",
+        "revenue_growth",
+        "profit_margin",
+        "return_on_equity",
+        "fcf_yield",
+        "debt_equity",
+    ],
+    "etf": [
+        "expense_ratio",
+        "yahoo_expense_ratio_raw_unverified",
+        "aum",
+        "inception",
+        "top10_concentration",
+    ],
+}
+
+
+def kind_frames(frame, rule_columns=False):
+    """{kind: frame} of analysed rows, keeping only columns that have a value for that kind.
+
+    Stocks and ETFs report different metrics, so one wide table is mostly blank."""
+    ok = frame[frame.status == "OK"] if "status" in frame else frame
+    out = {}
+    for kind, extra in KIND_COLUMNS.items():
+        rows = ok[ok.kind == kind]
+        if rows.empty:
+            continue
+        if rule_columns:
+            columns = ["ticker", "result"] + [c for c in rows.columns if re.search(r"_(lt|gte)$", c)]
+        else:
+            columns = COMMON_COLUMNS + extra + ["failed_rules"]
+        columns = [c for c in columns if c in rows.columns]
+        table = rows[columns].replace("", pd.NA)
+        if "failed_rules" in table:
+            table = table.assign(failed_rules=table.failed_rules.fillna("none"))
+        counts = [c for c in table.columns if c.startswith("tests_")]
+        table = table.assign(**{c: table[c].astype("Int64") for c in counts})
+        out[kind] = table.dropna(axis=1, how="all")
+    return out
+
+
 DISCLAIMER = (
     "Evidence only. This document contains no buy/sell recommendation; scores are an "
     "illustrative team preference, not a validated return predictor. Every decision "
@@ -77,21 +140,29 @@ def build_markdown(rows, sections, correlation, components, meta):
     text += f"> {DISCLAIMER}\n\n"
 
     text += "## 1. Summary\n\n"
-    text += md_table(frame, SUMMARY_COLUMNS)
+    text += (
+        "Stocks and ETFs report different metrics, so they have separate tables. Columns with "
+        "no value for any ticker of that type are left out. A blank (UNAVAILABLE) cell means "
+        "the data source did not provide it; see DATA QUALITY under each ticker. ETF fees are "
+        "UNAVAILABLE unless verified in config/verified_fund_data.yaml; the Yahoo raw value is "
+        "shown for reference only (percent points, unverified).\n\n"
+    )
+    for kind, table in kind_frames(frame).items():
+        text += f"**{'Stocks' if kind == 'stock' else 'ETFs'}** ({len(table)})\n\n" + md_table(table)
     errors = frame[frame.status == "ERROR"] if "status" in frame else frame.iloc[0:0]
     if len(errors):
         text += "**Tickers that could not be analysed**\n\n"
         text += md_table(errors, ["ticker", "kind", "error"])
 
-    rule_columns = [c for c in frame.columns if re.search(r"_(lt|gte)$", c)]
-    if rule_columns:
+    test_tables = kind_frames(frame, rule_columns=True)
+    if test_tables:
         text += (
             f"**Pass/fail by test** — result is FAIL when more than "
             f"{meta['max_failed_rules']} test(s) fail; INCOMPLETE when none fail but a test "
             "could not be evaluated.\n\n"
         )
-        tests = frame[frame.status == "OK"][["ticker", "result", *rule_columns]].fillna("n/a")
-        text += md_table(tests)
+        for kind, table in test_tables.items():
+            text += f"*{'Stocks' if kind == 'stock' else 'ETFs'}*\n\n" + md_table(table)
         text += "**Test thresholds** (config/scoring.yaml; placeholders unless the team set them)\n\n"
         text += md_table(pd.DataFrame(meta["thresholds"], columns=["group", "rule", "limit"]))
 
