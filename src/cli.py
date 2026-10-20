@@ -354,7 +354,7 @@ class Research:
             metrics = stock_analysis.analyze(
                 data, benchmark, self.s["research"], self.s["model"]["risk_free_rate"]
             )
-            rules = []
+            rules = scoring.rules(metrics, self.sc["stock_rules"])
         else:
             metrics, rules = etf_analysis.analyze(
                 data,
@@ -424,6 +424,7 @@ class Research:
             "kind": kind,
             "role": role,
             "status": "OK",
+            **scoring.verdict(rules, self.sc["pass_fail"]["max_failed_rules"]),
             "total_score": score["total"],
             "observed_score": score["observed_score"],
             "score_coverage": score["coverage"],
@@ -725,8 +726,19 @@ def main(argv=None):
                         notes.append(f"Basket analytics unavailable: {exc}")
                 if args.full:
                     components += run_components(args, report.out, notes)
-                report.table("unified_summary", pd.DataFrame(rows))
+                summary = pd.DataFrame(rows)
+                lead = [c for c in unified.SUMMARY_COLUMNS[:6] if c in summary.columns]
+                report.table(
+                    "unified_summary", summary[lead + [c for c in summary.columns if c not in lead]]
+                )
+                thresholds = [("stock", k, v) for k, v in sc["stock_rules"].items()] + [
+                    (f"etf {role}", k, v)
+                    for role, limits in sc["etf_rules"].items()
+                    for k, v in limits.items()
+                ]
                 meta = {
+                    "max_failed_rules": sc["pass_fail"]["max_failed_rules"],
+                    "thresholds": thresholds,
                     "title": "Unified research report"
                     + (" • SYNTHETIC DEMO" if args.demo else ""),
                     "tickers": tickers,

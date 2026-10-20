@@ -7,6 +7,21 @@ etf_rules:
   satellite: {expense_ratio_lt: 0.0025, history_years_gte: 5, aum_gte: null, client_alignment_gte: 1}
   bond: {expense_ratio_lt: 0.0025, history_years_gte: 5, aum_gte: null}
 # 'Large assets' has no numerical threshold in the draft; null means UNDEFINED.
+# Pass/fail screen. A ticker's result is FAIL when failed tests > max_failed_rules, INCOMPLETE
+# when nothing failed but some test could not be evaluated (UNKNOWN/UNDEFINED), else PASS.
+# It is a mechanical threshold screen for the team to read, not a recommendation.
+pass_fail: {max_failed_rules: 0}
+# PLACEHOLDER thresholds so stocks have tests like ETFs do; the team has not set these. Edit freely.
+# Suffix lt means value < limit, gte means value >= limit. null = UNDEFINED.
+stock_rules:
+  volatility_lt: 0.35
+  max_drawdown_gte: -0.5
+  sharpe_gte: 0
+  return_on_equity_gte: 0.10
+  profit_margin_gte: 0
+  fcf_yield_gte: 0
+  debt_equity_lt: 2.0
+  revenue_growth_gte: 0
 stock:
   risk: {metric: volatility, weight: 0.25, good: 0.1, bad: 0.5}
   quality: {metric: return_on_equity, weight: 0.25, good: 0.25, bad: 0}

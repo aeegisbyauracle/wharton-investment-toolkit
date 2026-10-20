@@ -17,6 +17,10 @@ from .reporting import clean, display, flatten
 SUMMARY_COLUMNS = [
     "ticker",
     "kind",
+    "result",
+    "tests_passed",
+    "tests_failed",
+    "tests_unknown",
     "status",
     "total_score",
     "observed_score",
@@ -79,6 +83,18 @@ def build_markdown(rows, sections, correlation, components, meta):
         text += "**Tickers that could not be analysed**\n\n"
         text += md_table(errors, ["ticker", "kind", "error"])
 
+    rule_columns = [c for c in frame.columns if re.search(r"_(lt|gte)$", c)]
+    if rule_columns:
+        text += (
+            f"**Pass/fail by test** — result is FAIL when more than "
+            f"{meta['max_failed_rules']} test(s) fail; INCOMPLETE when none fail but a test "
+            "could not be evaluated.\n\n"
+        )
+        tests = frame[frame.status == "OK"][["ticker", "result", *rule_columns]].fillna("n/a")
+        text += md_table(tests)
+        text += "**Test thresholds** (config/scoring.yaml; placeholders unless the team set them)\n\n"
+        text += md_table(pd.DataFrame(meta["thresholds"], columns=["group", "rule", "limit"]))
+
     if meta.get("notes"):
         text += "**Run notes**\n\n" + "".join(f"- {one_line(n)}\n" for n in meta["notes"]) + "\n"
 
@@ -123,14 +139,27 @@ def to_html(markdown, base_dir):
         if not table:
             return
         head, *body = [r for r in table if not set(r.replace("|", "").strip()) <= {"-", " "}]
-        cells = lambda r, tag: "".join(  # noqa: E731
-            f"<{tag}>{inline(c.strip())}</{tag}>" for c in r.strip().strip("|").split(" | ")
-        )
+        split = lambda r: [c.strip() for c in r.strip().strip("|").split(" | ")]  # noqa: E731
+        names = split(head)
+        marks = {"FAIL": "fail", "INCOMPLETE": "warn"}
+
+        def cell(value, tag="td"):
+            css = f" class={marks[value]}" if tag == "td" and value in marks else ""
+            return f"<{tag}{css}>{inline(value)}</{tag}>"
+
+        def row(r):
+            values = split(r)
+            # Highlight the whole ticker row when its overall result is FAIL.
+            failed = "result" in names and len(values) == len(names) and (
+                values[names.index("result")] == "FAIL"
+            )
+            return f"<tr{' class=failrow' if failed else ''}>" + "".join(map(cell, values)) + "</tr>"
+
         out.append(
             "<div class=t><table><thead><tr>"
-            + cells(head, "th")
+            + "".join(cell(c, "th") for c in names)
             + "</tr></thead><tbody>"
-            + "".join(f"<tr>{cells(r, 'td')}</tr>" for r in body)
+            + "".join(row(r) for r in body)
             + "</tbody></table></div>"
         )
         table.clear()
@@ -165,7 +194,10 @@ def to_html(markdown, base_dir):
         ".t{overflow-x:auto;margin:.5rem 0 1rem}table{border-collapse:collapse;font-size:13px}"
         "th,td{border:1px solid #d4d4d8;padding:3px 8px;text-align:left;white-space:nowrap}"
         "th{background:#f4f4f5}blockquote{margin:.5rem 0;padding:.4rem .9rem;border-left:4px solid #a43139;background:#faf5f5}"
+        "tr.failrow td{background:#fecaca;color:#7f1d1d}td.fail{background:#dc2626!important;color:#fff!important;font-weight:600}"
+        "td.warn{background:#fef3c7;color:#78350f}"
         "img{max-width:100%}@media(prefers-color-scheme:dark){body{background:#18181b;color:#e4e4e7}"
-        "th{background:#27272a}th,td{border-color:#3f3f46}blockquote{background:#27272a}}"
+        "th{background:#27272a}th,td{border-color:#3f3f46}blockquote{background:#27272a}"
+        "tr.failrow td{background:#450a0a;color:#fecaca}td.warn{background:#451a03;color:#fde68a}}"
         "</style></head><body>" + "\n".join(out) + "</body></html>"
     )

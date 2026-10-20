@@ -57,3 +57,22 @@ def rules(metrics, config):
             }
         )
     return results
+
+
+def verdict(results, max_failed_rules=0):
+    """Count rule outcomes and reduce them to PASS / FAIL / INCOMPLETE."""
+    passed = sum(r["status"] == "PASS" for r in results)
+    failed = sum(r["status"] == "FAIL" for r in results)
+    unknown = len(results) - passed - failed
+    if failed > max_failed_rules:
+        result = "FAIL"
+    elif unknown:
+        result = "INCOMPLETE"
+    else:
+        result = "PASS" if results else "NO TESTS"
+    return {
+        "result": result,
+        "tests_passed": passed,
+        "tests_failed": failed,
+        "tests_unknown": unknown,
+    }

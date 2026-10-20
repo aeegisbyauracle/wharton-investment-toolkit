@@ -276,3 +276,12 @@ def test_unified_report_includes_basket_risk(tmp_path):
     assert main(["report", "AAPL", "MSFT", "--demo", "--root", str(ROOT), "--output", str(tmp_path)]) == 0
     text = (tmp_path / "unified_report.md").read_text()
     assert "Basket risk and factor analytics" in text and "ledoit_wolf_shrinkage_delta" in text
+
+
+def test_unified_pass_fail_column_and_red_row(tmp_path):
+    main(["report", "AAPL", "EWT", "--demo", "--root", str(ROOT), "--output", str(tmp_path)])
+    df = pd.read_csv(tmp_path / "unified_summary.csv").set_index("ticker")
+    assert list(df.columns[:3]) == ["kind", "result", "tests_passed"]
+    assert df.loc["AAPL", "result"] == "PASS" and df.loc["EWT", "result"] == "FAIL"
+    page = (tmp_path / "unified_report.html").read_text()
+    assert "<tr class=failrow>" in page and "<td class=fail>FAIL</td>" in page
