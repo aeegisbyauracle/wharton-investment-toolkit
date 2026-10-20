@@ -270,3 +270,9 @@ def test_unified_html_only_embeds_own_png(tmp_path):
     (tmp_path / "out" / "ok.png").write_bytes(b"inside")
     page = to_html("# t\n\n![a](../secret.png)\n\n![b](ok.png)\n", tmp_path / "out")
     assert "data:image/png;base64," in page and page.count("<img") == 1
+
+
+def test_unified_report_includes_basket_risk(tmp_path):
+    assert main(["report", "AAPL", "MSFT", "--demo", "--root", str(ROOT), "--output", str(tmp_path)]) == 0
+    text = (tmp_path / "unified_report.md").read_text()
+    assert "Basket risk and factor analytics" in text and "ledoit_wolf_shrinkage_delta" in text

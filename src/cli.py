@@ -20,7 +20,7 @@ from .data_provider import (
     with_overrides,
 )
 from .monte_carlo import pledge, simulate
-from .reporting import Reporter, distribution_chart, equity_curve_chart, heatmap
+from .reporting import Reporter, clean, distribution_chart, equity_curve_chart, heatmap
 from .reserve_model import model_tables, reserve, reserve_schedule
 from .risk_metrics import allocation
 from .stress_testing import stress
@@ -87,6 +87,11 @@ def parser():
                 "--file",
                 type=Path,
                 help="Ticker list: CSV with a ticker column, or text split on commas/whitespace",
+            )
+            s.add_argument(
+                "--skip-factors",
+                action="store_true",
+                help="Skip the Fama-French factor regression (needs a Ken French download)",
             )
             s.add_argument(
                 "--full",
@@ -506,6 +511,70 @@ def run_components(args, out, notes):
     return results
 
 
+def basket_analytics(research, report, tickers, skip_factors):
+    """Ledoit-Wolf shrunk covariance, Euler risk contributions and Fama-French regression for
+    an equal-weight basket of the given tickers; returns (title, markdown)."""
+    wc = load_wins_config(research.args.root)
+    data = {t: research.get(t) for t in tickers}
+    weights = pd.Series(1 / len(tickers), index=tickers)
+    warnings, calc = [], {}
+    try:
+        weekly = weekly_returns(data, tickers, wc["risk"]["lookback_weeks"])
+        if len(weekly) < wc["risk"]["min_observations"]:
+            raise ValueError(
+                f"Only {len(weekly)} weekly observations; need {wc['risk']['min_observations']}"
+            )
+        shrunk, delta, _ = ledoit_wolf_shrinkage(weekly)
+        risk_df, vol = euler_risk_contributions(weights, shrunk)
+        report.table("unified_basket_risk_contributions", risk_df)
+        report.table("unified_basket_shrunk_covariance", shrunk.rename_axis("ticker").reset_index())
+        calc.update(
+            {
+                "weekly_observations": len(weekly),
+                "ledoit_wolf_shrinkage_delta": delta,
+                "basket_volatility_annualized": vol,
+                "risk_contributions": risk_df.to_dict("records"),
+            }
+        )
+    except Exception as exc:
+        warnings.append("Risk contribution unavailable: " + str(exc))
+    if skip_factors or research.args.demo:
+        warnings.append("Factor regression skipped (demo data or --skip-factors)")
+    else:
+        try:
+            factors = fetch_fama_french_factors(
+                research.args.root / "data_cache",
+                wc["factors"]["five_factor_url"],
+                wc["factors"]["momentum_url"],
+                wc["factors"]["cache_hours"],
+            )
+            factors = factors[factors.index >= factors.index.max() - wc["factors"]["lookback_months"] + 1]
+            monthly = monthly_portfolio_returns(data, weights.to_dict())
+            calc["factor_regression"] = factor_regression(
+                monthly, factors, wc["factors"]["min_observations"]
+            )
+        except Exception as exc:
+            warnings.append("Factor regression unavailable: " + str(exc))
+    sections = {
+        "FACT": {"sources": [d.provenance for d in data.values()]},
+        "CALCULATION": calc,
+        "ASSUMPTION": {
+            "weights": "EQUAL WEIGHT across the analysed tickers; not your actual holdings",
+            "config": wc,
+            "methodology": "Ledoit-Wolf shrinkage of the weekly covariance (not a forecast); "
+            "monthly Fama-French 5-factor + momentum regression, a separate series.",
+        },
+        "TEAM DECISION": {"decision": "Pending team judgment"},
+        "DATA QUALITY": {"warnings": warnings},
+    }
+    report.report("unified_basket_analytics", "Basket risk and factor analytics", sections)
+    body = "".join(
+        f"### {name}\n\n" + unified.section_table(clean(content))
+        for name, content in sections.items()
+    )
+    return "Basket risk and factor analytics (equal weight)", body, warnings
+
+
 def correlation_outputs(research, report, s, tickers, prefix=""):
     """Write the correlation tables, heatmap and report; return the computed pieces."""
     data = {ticker_name(t): research.get(t) for t in dict.fromkeys(tickers)}
@@ -644,7 +713,18 @@ def main(argv=None):
                         correlation = correlation_outputs(research, report, s, good, "unified_")
                     except Exception as exc:
                         notes.append(f"Correlation section unavailable: {exc}")
-                components = run_components(args, report.out, notes) if args.full else []
+                components = []
+                if len(good) >= 2:
+                    try:
+                        title, body, basket_warnings = basket_analytics(
+                            research, report, good, args.skip_factors
+                        )
+                        components.append((title, body))
+                        notes += basket_warnings
+                    except Exception as exc:
+                        notes.append(f"Basket analytics unavailable: {exc}")
+                if args.full:
+                    components += run_components(args, report.out, notes)
                 report.table("unified_summary", pd.DataFrame(rows))
                 meta = {
                     "title": "Unified research report"
