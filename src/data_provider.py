@@ -111,6 +111,8 @@ class YahooProvider:
             "sector": "sector",
             "country": "country",
             "currency": "currency",
+            "quote_type": "quoteType",
+            "name": "longName",
         }
         facts = {k: info.get(v) for k, v in fields.items()}
         sector_map = {

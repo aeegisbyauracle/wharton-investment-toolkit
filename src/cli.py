@@ -1,6 +1,9 @@
 """Run python -m src.cli --help from the repository root."""
 
 import argparse
+import contextlib
+import io
+import re
 import sys
 from pathlib import Path
 
@@ -8,7 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from . import config, etf_analysis, portfolio_analysis, scoring, stock_analysis
+from . import config, etf_analysis, portfolio_analysis, scoring, stock_analysis, unified
 from .data_provider import (
     DemoProvider,
     YahooProvider,
@@ -57,6 +60,7 @@ def parser():
         "pledge",
         "walk-forward",
         "wins-analytics",
+        "report",
     ):
         s = sub.add_parser(name)
         s.add_argument(
@@ -75,8 +79,21 @@ def parser():
         s.add_argument("--overrides", type=Path)
         if name in ("stock", "etf"):
             s.add_argument("ticker")
-        if name == "etf":
+        if name in ("etf", "report"):
             s.add_argument("--role", choices=["core", "satellite", "bond"], default="core")
+        if name == "report":
+            s.add_argument("tickers", nargs="*", help="Tickers to analyse, e.g. AAPL MSFT VT")
+            s.add_argument(
+                "--file",
+                type=Path,
+                help="Ticker list: CSV with a ticker column, or text split on commas/whitespace",
+            )
+            s.add_argument(
+                "--full",
+                action="store_true",
+                help="Also append the portfolio-wide analyses (portfolio, correlations, "
+                "walk-forward, re-fit walk-forward, funding model, stress, Monte Carlo, frontier)",
+            )
         if name == "screen":
             s.add_argument("file", type=Path)
         if name == "portfolio":
@@ -172,6 +189,7 @@ class Research:
         for ticker, fields in user_overrides.items():
             self.overrides.setdefault(ticker, {}).update(fields)
         self.pf = config.portfolio(args.root / "config/portfolio.csv")
+        self.security_sections = {}
 
     def get(self, ticker):
         ticker = ticker_name(ticker)
@@ -390,6 +408,7 @@ class Research:
                 "warnings": warnings,
             },
         }
+        self.security_sections[data.ticker] = sections
         self.report.report(
             data.ticker + "_report",
             data.ticker + (" • SYNTHETIC DEMO" if self.args.demo else " research"),
@@ -419,6 +438,129 @@ class Research:
         return row
 
 
+def report_tickers(args):
+    """Tickers from the command line and/or --file, de-duplicated."""
+    raw = list(args.tickers)
+    if args.file:
+        file = args.file if args.file.is_absolute() else args.root / args.file
+        text = file.read_text()
+        first = text.splitlines()[0].lower() if text.strip() else ""
+        if "ticker" in first.replace(" ", "").split(","):
+            raw += pd.read_csv(file).iloc[:, :].pipe(
+                lambda df: df[[c for c in df.columns if c.strip().lower() == "ticker"][0]]
+            ).dropna().astype(str).tolist()
+        else:
+            raw += [t for t in re.split(r"[,\s]+", text) if t]
+    # Validation happens per ticker in the report loop so one typo becomes an ERROR row.
+    tickers = list(dict.fromkeys(t.upper().strip() for t in raw if t.strip()))
+    if not tickers:
+        raise ValueError("Give at least one ticker, e.g. report AAPL MSFT VT, or --file list.txt")
+    return tickers
+
+
+def detect_kind(research, ticker, catalogue, role):
+    """stock/etf from config/tickers.csv when listed there, otherwise from Yahoo's quote type."""
+    if ticker in catalogue.index:
+        return catalogue.loc[ticker, "kind"], catalogue.loc[ticker, "role"]
+    quote_type = str(research.get(ticker).facts.get("quote_type") or "").upper()
+    if not quote_type and not research.args.demo:
+        import yfinance as yf
+
+        # Caches written before quote_type was recorded lack it; ask Yahoo directly.
+        quote_type = str((yf.Ticker(ticker).get_info() or {}).get("quoteType") or "").upper()
+    if quote_type in ("ETF", "MUTUALFUND"):
+        return "etf", role
+    if quote_type == "EQUITY" or research.args.demo:
+        return "stock", "core"
+    raise ValueError(f"{ticker}: unsupported or unknown Yahoo quote type {quote_type!r}")
+
+
+FULL_COMPONENTS = [
+    ("Configured portfolio analysis", "portfolio", ["portfolio"]),
+    ("Configured portfolio correlations", "correlations", ["correlations"]),
+    ("Walk-forward: fixed weights, quarterly rebalance", "walk_forward", ["walk-forward"]),
+    ("Walk-forward: rolling re-fit", "walk_forward_refit", ["walk-forward", "--refit"]),
+    ("Funding model", "model", ["model"]),
+    ("Stress scenarios", "stress", ["stress"]),
+    ("Monte Carlo", "monte_carlo", ["monte-carlo"]),
+    ("Allocation frontier", "frontier", ["frontier"]),
+]
+
+
+def run_components(args, out, notes):
+    """Run each portfolio-wide command into out/components/<slug>; return [(title, markdown)]."""
+    results = []
+    common = ["--root", str(args.root)]
+    common += ["--demo"] if args.demo else []
+    common += ["--refresh"] if args.refresh else []
+    common += ["--overrides", str(args.overrides)] if args.overrides else []
+    for title, slug, command in FULL_COMPONENTS:
+        folder = out / "components" / slug
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = main(command + common + ["--output", str(folder)])
+        pages = sorted(folder.glob("*.md")) if code == 0 else []
+        if not pages:
+            notes.append(f"Component '{title}' failed (exit {code}); see its error on stderr.")
+            continue
+        results.append((title, "\n".join(p.read_text() for p in pages)))
+    return results
+
+
+def correlation_outputs(research, report, s, tickers, prefix=""):
+    """Write the correlation tables, heatmap and report; return the computed pieces."""
+    data = {ticker_name(t): research.get(t) for t in dict.fromkeys(tickers)}
+    r = portfolio_analysis.aligned_returns(data, s["research"]["min_observations"])
+    r = r.loc[
+        r.index >= r.index.max() - pd.DateOffset(years=s["research"]["lookback_years"])
+    ]
+    if len(r) < s["research"]["min_observations"]:
+        raise ValueError("Insufficient common window")
+    matrix = r.corr()
+    pairs = []
+    for i, a in enumerate(matrix.columns):
+        for b in matrix.columns[i + 1 :]:
+            pairs.append(
+                {
+                    "first": a,
+                    "second": b,
+                    "correlation": matrix.loc[a, b],
+                    "potential_duplication": bool(
+                        matrix.loc[a, b] > s["research"]["correlation_threshold"]
+                    ),
+                    **portfolio_analysis.overlap(data[a], data[b]),
+                }
+            )
+    report.table(
+        prefix + "correlation_matrix", matrix.rename_axis("ticker").reset_index()
+    )
+    report.table(prefix + "correlated_pairs", pd.DataFrame(pairs))
+    report.savefig(prefix + "correlation_heatmap", heatmap(matrix))
+    report.report(
+        prefix + "correlation_report",
+        "Candidate comparison",
+        {
+            "FACT": {"sources": report.sources},
+            "CALCULATION": {
+                "pairs": pairs,
+                "observations": len(r),
+                "start": str(r.index.min()),
+                "end": str(r.index.max()),
+            },
+            "ASSUMPTION": {"threshold": s["research"]["correlation_threshold"]},
+            "TEAM DECISION": {
+                "interpretation": "High correlation flags potential duplication to investigate; partial holdings overlap is a lower bound"
+            },
+        },
+    )
+    return {
+        "matrix": matrix,
+        "pairs": pairs,
+        "observations": len(r),
+        "start": str(r.index.min()),
+        "end": str(r.index.max()),
+    }
+
+
 def main(argv=None):
     args = parser().parse_args(argv)
     args.root = args.root.resolve()
@@ -433,6 +575,7 @@ def main(argv=None):
             "compare",
             "walk-forward",
             "wins-analytics",
+            "report",
         )
         out = args.output or args.root / "reports" / (
             "demo" if args.demo else "live" if research_command else "models"
@@ -481,6 +624,44 @@ def main(argv=None):
                 )
                 print(
                     f"Screened {len(rows)} securities; {sum(r['status'] == 'ERROR' for r in rows)} errors"
+                )
+            elif args.command == "report":
+                tickers = report_tickers(args)
+                catalogue = pd.read_csv(args.root / "config/tickers.csv").set_index("ticker")
+                rows, notes = [], []
+                for ticker in tickers:
+                    try:
+                        kind, role = detect_kind(research, ticker, catalogue, args.role)
+                        rows.append(research.security(ticker, kind, role))
+                    except Exception as exc:
+                        rows.append(
+                            {"ticker": ticker, "kind": None, "status": "ERROR", "error": str(exc)}
+                        )
+                good = [r["ticker"] for r in rows if r["status"] == "OK"]
+                correlation = None
+                if len(good) >= 2:
+                    try:
+                        correlation = correlation_outputs(research, report, s, good, "unified_")
+                    except Exception as exc:
+                        notes.append(f"Correlation section unavailable: {exc}")
+                components = run_components(args, report.out, notes) if args.full else []
+                report.table("unified_summary", pd.DataFrame(rows))
+                meta = {
+                    "title": "Unified research report"
+                    + (" • SYNTHETIC DEMO" if args.demo else ""),
+                    "tickers": tickers,
+                    "demo": args.demo,
+                    "source": "synthetic demo" if args.demo else "Yahoo Finance via yfinance",
+                    "heatmap": "unified_correlation_heatmap.png",
+                    "notes": notes,
+                }
+                text = unified.build_markdown(
+                    rows, research.security_sections, correlation, components, meta
+                )
+                report.document("unified_report", text, unified.to_html(text, report.out))
+                print(
+                    f"Unified report: {len(good)} analysed, {len(rows) - len(good)} errors"
+                    + (f"; {len(components)} portfolio components" if args.full else "")
                 )
             elif args.command == "portfolio":
                 fit = research.fit(
@@ -665,50 +846,7 @@ def main(argv=None):
                             research.security(ticker, entry["kind"], entry["role"])
                         )
                     report.table("comparison_results", pd.DataFrame(comparison_rows))
-                data = {ticker_name(t): research.get(t) for t in dict.fromkeys(tickers)}
-                r = portfolio_analysis.aligned_returns(data, s["research"]["min_observations"])
-                r = r.loc[
-                    r.index >= r.index.max() - pd.DateOffset(years=s["research"]["lookback_years"])
-                ]
-                if len(r) < s["research"]["min_observations"]:
-                    raise ValueError("Insufficient common window")
-                matrix = r.corr()
-                pairs = []
-                for i, a in enumerate(matrix.columns):
-                    for b in matrix.columns[i + 1 :]:
-                        pairs.append(
-                            {
-                                "first": a,
-                                "second": b,
-                                "correlation": matrix.loc[a, b],
-                                "potential_duplication": bool(
-                                    matrix.loc[a, b] > s["research"]["correlation_threshold"]
-                                ),
-                                **portfolio_analysis.overlap(data[a], data[b]),
-                            }
-                        )
-                report.table(
-                    prefix + "correlation_matrix", matrix.rename_axis("ticker").reset_index()
-                )
-                report.table(prefix + "correlated_pairs", pd.DataFrame(pairs))
-                report.savefig(prefix + "correlation_heatmap", heatmap(matrix))
-                report.report(
-                    prefix + "correlation_report",
-                    "Candidate comparison",
-                    {
-                        "FACT": {"sources": report.sources},
-                        "CALCULATION": {
-                            "pairs": pairs,
-                            "observations": len(r),
-                            "start": str(r.index.min()),
-                            "end": str(r.index.max()),
-                        },
-                        "ASSUMPTION": {"threshold": s["research"]["correlation_threshold"]},
-                        "TEAM DECISION": {
-                            "interpretation": "High correlation flags potential duplication to investigate; partial holdings overlap is a lower bound"
-                        },
-                    },
-                )
+                correlation_outputs(research, report, s, tickers, prefix)
         else:
             c, m = s["case"], s["model"]
             required = reserve(s)
@@ -962,7 +1100,11 @@ def main(argv=None):
                 )
         report.finish()
         print(f"Reports: {report.out.resolve()}")
-        return 1 if args.command == "screen" and any(r["status"] == "ERROR" for r in rows) else 0
+        return (
+            1
+            if args.command in ("screen", "report") and any(r["status"] == "ERROR" for r in rows)
+            else 0
+        )
     except Exception as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2

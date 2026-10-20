@@ -228,3 +228,35 @@ def test_verified_live_overrides_are_excluded_in_demo(tmp_path):
     args.demo = False
     research = Research(args, s, sc, Reporter(tmp_path, ROOT, "test", {}))
     assert research.overrides["EWT"]["expense_ratio"]["value"] == 0.0059
+
+
+def test_unified_report_from_tickers(tmp_path):
+    (tmp_path / "list.txt").write_text("NVDA, VT\n")
+    code = main(
+        ["report", "MSFT", "BAD!!", "--file", str(tmp_path / "list.txt"), "--demo"]
+        + ["--root", str(ROOT), "--output", str(tmp_path / "out")]
+    )
+    out = tmp_path / "out"
+    assert code == 1  # one invalid ticker is reported, not fatal
+    text = (out / "unified_report.md").read_text()
+    assert "SYNTHETIC DEMO" in text and "no buy/sell recommendation" in text
+    assert "## 2. Correlation and overlap" in text
+    for ticker in ("MSFT", "NVDA", "VT"):
+        assert f"### {ticker}" in text
+    assert "BAD!!" in text and "Invalid ticker" in text
+    html = (out / "unified_report.html").read_text()
+    assert "data:image/png;base64," in html and "<table>" in html
+    manifest = json.loads(next(out.glob("manifest_*.json")).read_text())
+    for name in ("unified_report.md", "unified_report.html"):
+        digest = hashlib.sha256((out / name).read_bytes()).hexdigest()
+        assert manifest["outputs"][name] == digest
+
+
+def test_unified_report_full_includes_portfolio_components(tmp_path):
+    code = main(
+        ["report", "AAPL", "--full", "--demo", "--root", str(ROOT), "--output", str(tmp_path)]
+    )
+    assert code == 0
+    text = (tmp_path / "unified_report.md").read_text()
+    for title in ("Stress scenarios", "Monte Carlo", "Walk-forward: rolling re-fit"):
+        assert title in text

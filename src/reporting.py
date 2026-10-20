@@ -95,6 +95,14 @@ class Reporter:
         self.files.append(path)
         self.table(name, pd.DataFrame(rows))
 
+    def document(self, name, text, html=None):
+        """Write a pre-rendered document and register it so the manifest hashes it."""
+        for ext, body in (("md", text), ("html", html)):
+            if body is not None:
+                path = self.out / f"{name}.{ext}"
+                path.write_text(body)
+                self.files.append(path)
+
     def savefig(self, name, fig):
         path = self.out / (name + ".png")
         fig.tight_layout()
