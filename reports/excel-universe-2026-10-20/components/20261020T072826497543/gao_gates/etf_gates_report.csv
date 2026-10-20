@@ -1,0 +1,354 @@
+section,metric,value
+FACT,config_as_of,2026-10-17
+FACT,sources.0.ticker,VT
+FACT,sources.0.source,Yahoo Finance via yfinance
+FACT,sources.0.retrieved_at,2026-10-20T06:45:47.942792+00:00
+FACT,sources.0.cache_hit,True
+FACT,sources.0.first_price_date,2021-10-11
+FACT,sources.0.last_price_date,2026-10-19
+FACT,sources.0.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.0.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.0.synthetic,False
+FACT,sources.1.ticker,VOO
+FACT,sources.1.source,Yahoo Finance via yfinance
+FACT,sources.1.retrieved_at,2026-10-20T06:45:49.462003+00:00
+FACT,sources.1.cache_hit,True
+FACT,sources.1.first_price_date,2021-10-11
+FACT,sources.1.last_price_date,2026-10-19
+FACT,sources.1.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.1.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.1.synthetic,False
+FACT,sources.2.ticker,ACWI
+FACT,sources.2.source,Yahoo Finance via yfinance
+FACT,sources.2.retrieved_at,2026-10-20T06:45:50.031489+00:00
+FACT,sources.2.cache_hit,True
+FACT,sources.2.first_price_date,2021-10-11
+FACT,sources.2.last_price_date,2026-10-19
+FACT,sources.2.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.2.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.2.synthetic,False
+FACT,sources.2.manual_values.expense_ratio.value,0.0032
+FACT,sources.2.manual_values.expense_ratio.source,https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf
+FACT,sources.2.manual_values.expense_ratio.as_of,2026-10-10
+FACT,sources.2.manual_values.expense_ratio.note,"Manually verified public product page; prospectus fee, observation date"
+FACT,sources.2.manual_values.holdings_count.value,2196
+FACT,sources.2.manual_values.holdings_count.source,https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf
+FACT,sources.2.manual_values.holdings_count.as_of,2026-10-08
+FACT,sources.2.manual_values.holdings_count.note,Provider holdings date; retrieved 2026-10-10
+FACT,sources.3.ticker,AAXJ
+FACT,sources.3.source,Yahoo Finance via yfinance
+FACT,sources.3.retrieved_at,2026-10-20T06:45:50.430484+00:00
+FACT,sources.3.cache_hit,True
+FACT,sources.3.first_price_date,2021-10-11
+FACT,sources.3.last_price_date,2026-10-19
+FACT,sources.3.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.3.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.3.synthetic,False
+FACT,sources.3.manual_values.expense_ratio.value,0.0072
+FACT,sources.3.manual_values.expense_ratio.source,https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf
+FACT,sources.3.manual_values.expense_ratio.as_of,2026-10-10
+FACT,sources.3.manual_values.expense_ratio.note,"Manually verified public product page; prospectus fee, observation date"
+FACT,sources.3.manual_values.holdings_count.value,950
+FACT,sources.3.manual_values.holdings_count.source,https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf
+FACT,sources.3.manual_values.holdings_count.as_of,2026-10-08
+FACT,sources.3.manual_values.holdings_count.note,Provider holdings date; retrieved 2026-10-10
+FACT,sources.4.ticker,XLC
+FACT,sources.4.source,Yahoo Finance via yfinance
+FACT,sources.4.retrieved_at,2026-10-20T06:45:50.767387+00:00
+FACT,sources.4.cache_hit,True
+FACT,sources.4.first_price_date,2021-10-11
+FACT,sources.4.last_price_date,2026-10-19
+FACT,sources.4.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.4.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.4.synthetic,False
+FACT,sources.5.ticker,ESGV
+FACT,sources.5.source,Yahoo Finance via yfinance
+FACT,sources.5.retrieved_at,2026-10-20T06:45:51.159296+00:00
+FACT,sources.5.cache_hit,True
+FACT,sources.5.first_price_date,2021-10-11
+FACT,sources.5.last_price_date,2026-10-19
+FACT,sources.5.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.5.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.5.synthetic,False
+FACT,sources.6.ticker,EWT
+FACT,sources.6.source,Yahoo Finance via yfinance
+FACT,sources.6.retrieved_at,2026-10-20T06:45:51.651018+00:00
+FACT,sources.6.cache_hit,True
+FACT,sources.6.first_price_date,2021-10-11
+FACT,sources.6.last_price_date,2026-10-19
+FACT,sources.6.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.6.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.6.synthetic,False
+FACT,sources.6.manual_values.expense_ratio.value,0.0059
+FACT,sources.6.manual_values.expense_ratio.source,https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf
+FACT,sources.6.manual_values.expense_ratio.as_of,2026-10-10
+FACT,sources.6.manual_values.expense_ratio.note,"Manually verified public product page; prospectus fee, observation date"
+FACT,sources.6.manual_values.holdings_count.value,77
+FACT,sources.6.manual_values.holdings_count.source,https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf
+FACT,sources.6.manual_values.holdings_count.as_of,2026-10-08
+FACT,sources.6.manual_values.holdings_count.note,Provider holdings date; retrieved 2026-10-10
+FACT,sources.7.ticker,GOVT
+FACT,sources.7.source,Yahoo Finance via yfinance
+FACT,sources.7.retrieved_at,2026-10-20T06:45:52.318897+00:00
+FACT,sources.7.cache_hit,True
+FACT,sources.7.first_price_date,2021-10-11
+FACT,sources.7.last_price_date,2026-10-19
+FACT,sources.7.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.7.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.7.synthetic,False
+FACT,sources.7.manual_values.effective_duration.value,5.69
+FACT,sources.7.manual_values.effective_duration.source,https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf
+FACT,sources.7.manual_values.effective_duration.as_of,2026-06-30
+FACT,sources.7.manual_values.effective_duration.note,"iShares fact sheet ""Effective Duration"" field; fact sheet quarter-end date; retrieved 2026-10-16"
+FACT,sources.7.manual_values.weighted_avg_maturity.value,7.62
+FACT,sources.7.manual_values.weighted_avg_maturity.source,https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf
+FACT,sources.7.manual_values.weighted_avg_maturity.as_of,2026-06-30
+FACT,sources.7.manual_values.weighted_avg_maturity.note,"iShares fact sheet ""Weighted Avg Maturity"" field; fact sheet quarter-end date; retrieved 2026-10-16"
+FACT,sources.8.ticker,VWO
+FACT,sources.8.source,Yahoo Finance via yfinance
+FACT,sources.8.retrieved_at,2026-10-20T07:28:25.607484+00:00
+FACT,sources.8.cache_hit,True
+FACT,sources.8.first_price_date,2021-10-11
+FACT,sources.8.last_price_date,2026-10-19
+FACT,sources.8.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.8.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.8.synthetic,False
+CALCULATION,results.0.ticker,VT
+CALCULATION,results.0.overall,INCOMPLETE
+CALCULATION,results.0.gates.0.gate,top10_concentration
+CALCULATION,results.0.gates.0.value,0.224507901
+CALCULATION,results.0.gates.0.op,lt
+CALCULATION,results.0.gates.0.limit,0.45
+CALCULATION,results.0.gates.0.status,PASS
+CALCULATION,results.0.gates.0.reason,top10_concentration lt 0.45
+CALCULATION,results.0.gates.1.gate,expense_ratio
+CALCULATION,results.0.gates.1.value,
+CALCULATION,results.0.gates.1.op,lte
+CALCULATION,results.0.gates.1.limit,0.0025
+CALCULATION,results.0.gates.1.status,UNKNOWN
+CALCULATION,results.0.gates.1.reason,metric unavailable
+CALCULATION,results.0.gates.2.gate,aum
+CALCULATION,results.0.gates.2.value,101182521344
+CALCULATION,results.0.gates.2.op,gte
+CALCULATION,results.0.gates.2.limit,100000000
+CALCULATION,results.0.gates.2.status,PASS
+CALCULATION,results.0.gates.2.reason,aum gte 100000000
+CALCULATION,results.0.gates.3.gate,history_years
+CALCULATION,results.0.gates.3.value,18.321697467488022
+CALCULATION,results.0.gates.3.op,gte
+CALCULATION,results.0.gates.3.limit,5
+CALCULATION,results.0.gates.3.status,PASS
+CALCULATION,results.0.gates.3.reason,history_years gte 5
+CALCULATION,results.0.data_as_of,2026-10-20
+CALCULATION,results.0.config_as_of,2026-10-17
+CALCULATION,results.1.ticker,VOO
+CALCULATION,results.1.overall,INCOMPLETE
+CALCULATION,results.1.gates.0.gate,top10_concentration
+CALCULATION,results.1.gates.0.value,0.391068094
+CALCULATION,results.1.gates.0.op,lt
+CALCULATION,results.1.gates.0.limit,0.45
+CALCULATION,results.1.gates.0.status,PASS
+CALCULATION,results.1.gates.0.reason,top10_concentration lt 0.45
+CALCULATION,results.1.gates.1.gate,expense_ratio
+CALCULATION,results.1.gates.1.value,
+CALCULATION,results.1.gates.1.op,lte
+CALCULATION,results.1.gates.1.limit,0.0025
+CALCULATION,results.1.gates.1.status,UNKNOWN
+CALCULATION,results.1.gates.1.reason,metric unavailable
+CALCULATION,results.1.gates.2.gate,aum
+CALCULATION,results.1.gates.2.value,1729312194560
+CALCULATION,results.1.gates.2.op,gte
+CALCULATION,results.1.gates.2.limit,100000000
+CALCULATION,results.1.gates.2.status,PASS
+CALCULATION,results.1.gates.2.reason,aum gte 100000000
+CALCULATION,results.1.gates.3.gate,history_years
+CALCULATION,results.1.gates.3.value,16.11772758384668
+CALCULATION,results.1.gates.3.op,gte
+CALCULATION,results.1.gates.3.limit,5
+CALCULATION,results.1.gates.3.status,PASS
+CALCULATION,results.1.gates.3.reason,history_years gte 5
+CALCULATION,results.1.data_as_of,2026-10-20
+CALCULATION,results.1.config_as_of,2026-10-17
+CALCULATION,results.2.ticker,VWO
+CALCULATION,results.2.overall,INCOMPLETE
+CALCULATION,results.2.gates.0.gate,top10_concentration
+CALCULATION,results.2.gates.0.value,0.2723162969
+CALCULATION,results.2.gates.0.op,lt
+CALCULATION,results.2.gates.0.limit,0.45
+CALCULATION,results.2.gates.0.status,PASS
+CALCULATION,results.2.gates.0.reason,top10_concentration lt 0.45
+CALCULATION,results.2.gates.1.gate,expense_ratio
+CALCULATION,results.2.gates.1.value,
+CALCULATION,results.2.gates.1.op,lte
+CALCULATION,results.2.gates.1.limit,0.0025
+CALCULATION,results.2.gates.1.status,UNKNOWN
+CALCULATION,results.2.gates.1.reason,metric unavailable
+CALCULATION,results.2.gates.2.gate,aum
+CALCULATION,results.2.gates.2.value,164656922624
+CALCULATION,results.2.gates.2.op,gte
+CALCULATION,results.2.gates.2.limit,100000000
+CALCULATION,results.2.gates.2.status,PASS
+CALCULATION,results.2.gates.2.reason,aum gte 100000000
+CALCULATION,results.2.gates.3.gate,history_years
+CALCULATION,results.2.gates.3.value,21.6290212183436
+CALCULATION,results.2.gates.3.op,gte
+CALCULATION,results.2.gates.3.limit,5
+CALCULATION,results.2.gates.3.status,PASS
+CALCULATION,results.2.gates.3.reason,history_years gte 5
+CALCULATION,results.2.data_as_of,2026-10-20
+CALCULATION,results.2.config_as_of,2026-10-17
+CALCULATION,results.3.ticker,XLC
+CALCULATION,results.3.overall,FAIL
+CALCULATION,results.3.gates.0.gate,top10_concentration
+CALCULATION,results.3.gates.0.value,0.736875597
+CALCULATION,results.3.gates.0.op,lt
+CALCULATION,results.3.gates.0.limit,0.45
+CALCULATION,results.3.gates.0.status,FAIL
+CALCULATION,results.3.gates.0.reason,top10_concentration lt 0.45
+CALCULATION,results.3.gates.1.gate,expense_ratio
+CALCULATION,results.3.gates.1.value,
+CALCULATION,results.3.gates.1.op,lte
+CALCULATION,results.3.gates.1.limit,0.0025
+CALCULATION,results.3.gates.1.status,UNKNOWN
+CALCULATION,results.3.gates.1.reason,metric unavailable
+CALCULATION,results.3.gates.2.gate,aum
+CALCULATION,results.3.gates.2.value,22528514048
+CALCULATION,results.3.gates.2.op,gte
+CALCULATION,results.3.gates.2.limit,100000000
+CALCULATION,results.3.gates.2.status,PASS
+CALCULATION,results.3.gates.2.reason,aum gte 100000000
+CALCULATION,results.3.gates.3.gate,history_years
+CALCULATION,results.3.gates.3.value,8.33949349760438
+CALCULATION,results.3.gates.3.op,gte
+CALCULATION,results.3.gates.3.limit,5
+CALCULATION,results.3.gates.3.status,PASS
+CALCULATION,results.3.gates.3.reason,history_years gte 5
+CALCULATION,results.3.data_as_of,2026-10-20
+CALCULATION,results.3.config_as_of,2026-10-17
+CALCULATION,results.4.ticker,GOVT
+CALCULATION,results.4.overall,INCOMPLETE
+CALCULATION,results.4.gates.0.gate,top10_concentration
+CALCULATION,results.4.gates.0.value,
+CALCULATION,results.4.gates.0.op,lt
+CALCULATION,results.4.gates.0.limit,0.45
+CALCULATION,results.4.gates.0.status,UNKNOWN
+CALCULATION,results.4.gates.0.reason,metric unavailable
+CALCULATION,results.4.gates.1.gate,expense_ratio
+CALCULATION,results.4.gates.1.value,
+CALCULATION,results.4.gates.1.op,lte
+CALCULATION,results.4.gates.1.limit,0.0025
+CALCULATION,results.4.gates.1.status,UNKNOWN
+CALCULATION,results.4.gates.1.reason,metric unavailable
+CALCULATION,results.4.gates.2.gate,aum
+CALCULATION,results.4.gates.2.value,41371131904
+CALCULATION,results.4.gates.2.op,gte
+CALCULATION,results.4.gates.2.limit,100000000
+CALCULATION,results.4.gates.2.status,PASS
+CALCULATION,results.4.gates.2.reason,aum gte 100000000
+CALCULATION,results.4.gates.3.gate,history_years
+CALCULATION,results.4.gates.3.value,14.680355920602327
+CALCULATION,results.4.gates.3.op,gte
+CALCULATION,results.4.gates.3.limit,5
+CALCULATION,results.4.gates.3.status,NOT_APPLICABLE
+CALCULATION,results.4.gates.3.reason,gate applies to ['equity'] only
+CALCULATION,results.4.data_as_of,2026-10-20
+CALCULATION,results.4.config_as_of,2026-10-17
+CALCULATION,results.5.ticker,AAXJ
+CALCULATION,results.5.overall,FAIL
+CALCULATION,results.5.gates.0.gate,top10_concentration
+CALCULATION,results.5.gates.0.value,0.436411115
+CALCULATION,results.5.gates.0.op,lt
+CALCULATION,results.5.gates.0.limit,0.45
+CALCULATION,results.5.gates.0.status,PASS
+CALCULATION,results.5.gates.0.reason,top10_concentration lt 0.45
+CALCULATION,results.5.gates.1.gate,expense_ratio
+CALCULATION,results.5.gates.1.value,0.0072
+CALCULATION,results.5.gates.1.op,lte
+CALCULATION,results.5.gates.1.limit,0.0025
+CALCULATION,results.5.gates.1.status,FAIL
+CALCULATION,results.5.gates.1.reason,expense_ratio lte 0.0025
+CALCULATION,results.5.gates.2.gate,aum
+CALCULATION,results.5.gates.2.value,3963676672
+CALCULATION,results.5.gates.2.op,gte
+CALCULATION,results.5.gates.2.limit,100000000
+CALCULATION,results.5.gates.2.status,PASS
+CALCULATION,results.5.gates.2.reason,aum gte 100000000
+CALCULATION,results.5.gates.3.gate,history_years
+CALCULATION,results.5.gates.3.value,18.184804928131417
+CALCULATION,results.5.gates.3.op,gte
+CALCULATION,results.5.gates.3.limit,5
+CALCULATION,results.5.gates.3.status,PASS
+CALCULATION,results.5.gates.3.reason,history_years gte 5
+CALCULATION,results.5.data_as_of,2026-10-20
+CALCULATION,results.5.config_as_of,2026-10-17
+CALCULATION,results.6.ticker,EWT
+CALCULATION,results.6.overall,FAIL
+CALCULATION,results.6.gates.0.gate,top10_concentration
+CALCULATION,results.6.gates.0.value,0.49292240000000004
+CALCULATION,results.6.gates.0.op,lt
+CALCULATION,results.6.gates.0.limit,0.45
+CALCULATION,results.6.gates.0.status,FAIL
+CALCULATION,results.6.gates.0.reason,top10_concentration lt 0.45
+CALCULATION,results.6.gates.1.gate,expense_ratio
+CALCULATION,results.6.gates.1.value,0.0059
+CALCULATION,results.6.gates.1.op,lte
+CALCULATION,results.6.gates.1.limit,0.0025
+CALCULATION,results.6.gates.1.status,FAIL
+CALCULATION,results.6.gates.1.reason,expense_ratio lte 0.0025
+CALCULATION,results.6.gates.2.gate,aum
+CALCULATION,results.6.gates.2.value,12344310784
+CALCULATION,results.6.gates.2.op,gte
+CALCULATION,results.6.gates.2.limit,100000000
+CALCULATION,results.6.gates.2.status,PASS
+CALCULATION,results.6.gates.2.reason,aum gte 100000000
+CALCULATION,results.6.gates.3.gate,history_years
+CALCULATION,results.6.gates.3.value,26.33264887063655
+CALCULATION,results.6.gates.3.op,gte
+CALCULATION,results.6.gates.3.limit,5
+CALCULATION,results.6.gates.3.status,PASS
+CALCULATION,results.6.gates.3.reason,history_years gte 5
+CALCULATION,results.6.data_as_of,2026-10-20
+CALCULATION,results.6.config_as_of,2026-10-17
+CALCULATION,results.7.ticker,ESGV
+CALCULATION,results.7.overall,INCOMPLETE
+CALCULATION,results.7.gates.0.gate,top10_concentration
+CALCULATION,results.7.gates.0.value,0.426114493
+CALCULATION,results.7.gates.0.op,lt
+CALCULATION,results.7.gates.0.limit,0.45
+CALCULATION,results.7.gates.0.status,PASS
+CALCULATION,results.7.gates.0.reason,top10_concentration lt 0.45
+CALCULATION,results.7.gates.1.gate,expense_ratio
+CALCULATION,results.7.gates.1.value,
+CALCULATION,results.7.gates.1.op,lte
+CALCULATION,results.7.gates.1.limit,0.0025
+CALCULATION,results.7.gates.1.status,UNKNOWN
+CALCULATION,results.7.gates.1.reason,metric unavailable
+CALCULATION,results.7.gates.2.gate,aum
+CALCULATION,results.7.gates.2.value,13416897536
+CALCULATION,results.7.gates.2.op,gte
+CALCULATION,results.7.gates.2.limit,100000000
+CALCULATION,results.7.gates.2.status,PASS
+CALCULATION,results.7.gates.2.reason,aum gte 100000000
+CALCULATION,results.7.gates.3.gate,history_years
+CALCULATION,results.7.gates.3.value,8.087611225188228
+CALCULATION,results.7.gates.3.op,gte
+CALCULATION,results.7.gates.3.limit,5
+CALCULATION,results.7.gates.3.status,PASS
+CALCULATION,results.7.gates.3.reason,history_years gte 5
+CALCULATION,results.7.data_as_of,2026-10-20
+CALCULATION,results.7.config_as_of,2026-10-17
+ASSUMPTION,gates.top10_concentration.op,lt
+ASSUMPTION,gates.top10_concentration.limit,0.45
+ASSUMPTION,gates.top10_concentration.applies_to,all
+ASSUMPTION,gates.expense_ratio.op,lte
+ASSUMPTION,gates.expense_ratio.limit,0.0025
+ASSUMPTION,gates.expense_ratio.applies_to,all
+ASSUMPTION,gates.aum.op,gte
+ASSUMPTION,gates.aum.limit,100000000
+ASSUMPTION,gates.aum.applies_to,all
+ASSUMPTION,gates.history_years.op,gte
+ASSUMPTION,gates.history_years.limit,5
+ASSUMPTION,gates.history_years.applies_to_asset_classes.0,equity
+ASSUMPTION,gates.history_years.exempt_subtypes.0,treasury_target_maturity
+ASSUMPTION,source,"Team instruction 2026-10-17 (gates); WInS limits = team reading of competition guide, re-verify"
+TEAM DECISION,decision,"Pending team judgment; evidence only, no automatic buy/sell decision"

@@ -1,0 +1,9 @@
+ticker,kind,role,subtype
+VT,etf,core,
+VOO,etf,core,
+VWO,etf,core,
+XLC,etf,satellite,
+GOVT,etf,bond,
+AAXJ,etf,satellite,
+EWT,etf,satellite,
+ESGV,etf,satellite,

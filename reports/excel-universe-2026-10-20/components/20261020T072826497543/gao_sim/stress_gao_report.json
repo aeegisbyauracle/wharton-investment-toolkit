@@ -1,0 +1,304 @@
+{
+  "FACT": {
+    "simulation_as_of": "2026-10-17",
+    "curve_as_of": "2026-10-17",
+    "curve_source": "ASSUMPTION - illustrative placeholder, replace with verified Treasury zero curve",
+    "seed": 2026,
+    "history_as_of": "2026-10-19",
+    "history_source": "Yahoo Finance via yfinance",
+    "history_months": 120
+  },
+  "CALCULATION": [
+    {
+      "scenario": "baseline",
+      "strategy": "lock_early_treasury_ladder",
+      "as_of": "2026-10-17",
+      "wealth_2033_nominal": 162578.75414600407,
+      "reserve_cost_2033_nominal": 0.0,
+      "surplus_nominal": 162578.75414600407,
+      "all_10_funded": true,
+      "shortfall_nominal": 0.0,
+      "surplus_2026usd_infl_0.025": 136771.85382620752,
+      "shortfall_2026usd_infl_0.025": 0.0,
+      "reserve_cost_2026usd_infl_0.025": 0.0,
+      "surplus_2026usd_infl_0.04": 123546.4913237473,
+      "shortfall_2026usd_infl_0.04": 0.0,
+      "reserve_cost_2026usd_infl_0.04": 0.0,
+      "surplus_change_vs_baseline_nominal": 0.0
+    },
+    {
+      "scenario": "baseline",
+      "strategy": "grow_then_buy_reserve_2033",
+      "as_of": "2026-10-17",
+      "wealth_2033_nominal": 600849.6452898915,
+      "reserve_cost_2033_nominal": 410261.52152872225,
+      "surplus_nominal": 190588.12376116926,
+      "all_10_funded": true,
+      "shortfall_nominal": 0.0,
+      "surplus_2026usd_infl_0.025": 160335.16274004785,
+      "shortfall_2026usd_infl_0.025": 0.0,
+      "reserve_cost_2026usd_infl_0.025": 345138.75535454176,
+      "surplus_2026usd_infl_0.04": 144831.31023087195,
+      "shortfall_2026usd_infl_0.04": 0.0,
+      "reserve_cost_2026usd_infl_0.04": 311765.03828105784,
+      "surplus_change_vs_baseline_nominal": 0.0
+    },
+    {
+      "scenario": "crash_2008_style_2032",
+      "strategy": "lock_early_treasury_ladder",
+      "as_of": "2026-10-17",
+      "wealth_2033_nominal": 150720.80278794622,
+      "reserve_cost_2033_nominal": 0.0,
+      "surplus_nominal": 150720.80278794622,
+      "all_10_funded": true,
+      "shortfall_nominal": 0.0,
+      "surplus_2026usd_infl_0.025": 126796.17158936324,
+      "shortfall_2026usd_infl_0.025": 0.0,
+      "reserve_cost_2026usd_infl_0.025": 0.0,
+      "surplus_2026usd_infl_0.04": 114535.42285867553,
+      "shortfall_2026usd_infl_0.04": 0.0,
+      "reserve_cost_2026usd_infl_0.04": 0.0,
+      "surplus_change_vs_baseline_nominal": -11857.95135805785
+    },
+    {
+      "scenario": "crash_2008_style_2032",
+      "strategy": "grow_then_buy_reserve_2033",
+      "as_of": "2026-10-17",
+      "wealth_2033_nominal": 557025.6788388054,
+      "reserve_cost_2033_nominal": 435744.90985182923,
+      "surplus_nominal": 121280.76898697618,
+      "all_10_funded": true,
+      "shortfall_nominal": 0.0,
+      "surplus_2026usd_infl_0.025": 102029.29463292638,
+      "shortfall_2026usd_infl_0.025": 0.0,
+      "reserve_cost_2026usd_infl_0.025": 366577.04402290244,
+      "surplus_2026usd_infl_0.04": 92163.41675204756,
+      "shortfall_2026usd_infl_0.04": 0.0,
+      "reserve_cost_2026usd_infl_0.04": 331130.3190085323,
+      "surplus_change_vs_baseline_nominal": -69307.35477419308
+    },
+    {
+      "scenario": "yields_2pct_2033",
+      "strategy": "lock_early_treasury_ladder",
+      "as_of": "2026-10-17",
+      "wealth_2033_nominal": 162578.75414600407,
+      "reserve_cost_2033_nominal": 0.0,
+      "surplus_nominal": 162578.75414600407,
+      "all_10_funded": true,
+      "shortfall_nominal": 0.0,
+      "surplus_2026usd_infl_0.025": 136771.85382620752,
+      "shortfall_2026usd_infl_0.025": 0.0,
+      "reserve_cost_2026usd_infl_0.025": 0.0,
+      "surplus_2026usd_infl_0.04": 123546.4913237473,
+      "shortfall_2026usd_infl_0.04": 0.0,
+      "reserve_cost_2026usd_infl_0.04": 0.0,
+      "surplus_change_vs_baseline_nominal": 0.0
+    },
+    {
+      "scenario": "yields_2pct_2033",
+      "strategy": "grow_then_buy_reserve_2033",
+      "as_of": "2026-10-17",
+      "wealth_2033_nominal": 600849.6452898915,
+      "reserve_cost_2033_nominal": 458111.835318354,
+      "surplus_nominal": 142737.8099715375,
+      "all_10_funded": true,
+      "shortfall_nominal": 0.0,
+      "surplus_2026usd_infl_0.025": 120080.35726099792,
+      "shortfall_2026usd_infl_0.025": 0.0,
+      "reserve_cost_2026usd_infl_0.025": 385393.56083359173,
+      "surplus_2026usd_infl_0.04": 108469.00441482244,
+      "shortfall_2026usd_infl_0.04": 0.0,
+      "reserve_cost_2026usd_infl_0.04": 348127.34409710736,
+      "surplus_change_vs_baseline_nominal": -47850.313789631764
+    },
+    {
+      "scenario": "drawdown_2022_style_2032",
+      "strategy": "lock_early_treasury_ladder",
+      "as_of": "2026-10-17",
+      "wealth_2033_nominal": 134182.08115697073,
+      "reserve_cost_2033_nominal": 0.0,
+      "surplus_nominal": 134182.08115697073,
+      "all_10_funded": true,
+      "shortfall_nominal": 0.0,
+      "surplus_2026usd_infl_0.025": 112882.72004850142,
+      "shortfall_2026usd_infl_0.025": 0.0,
+      "reserve_cost_2026usd_infl_0.025": 0.0,
+      "surplus_2026usd_infl_0.04": 101967.35368370698,
+      "shortfall_2026usd_infl_0.04": 0.0,
+      "reserve_cost_2026usd_infl_0.04": 0.0,
+      "surplus_change_vs_baseline_nominal": -28396.672989033337
+    },
+    {
+      "scenario": "drawdown_2022_style_2032",
+      "strategy": "grow_then_buy_reserve_2033",
+      "as_of": "2026-10-17",
+      "wealth_2033_nominal": 495902.77826229046,
+      "reserve_cost_2033_nominal": 373117.8230920077,
+      "surplus_nominal": 122784.95517028274,
+      "all_10_funded": true,
+      "shortfall_nominal": 0.0,
+      "surplus_2026usd_infl_0.025": 103294.714176035,
+      "shortfall_2026usd_infl_0.025": 0.0,
+      "reserve_cost_2026usd_infl_0.025": 313891.0531573115,
+      "surplus_2026usd_infl_0.04": 93306.47462711464,
+      "shortfall_2026usd_infl_0.04": 0.0,
+      "reserve_cost_2026usd_infl_0.04": 283538.88019079284,
+      "surplus_change_vs_baseline_nominal": -67803.16859088652
+    }
+  ],
+  "ASSUMPTION": {
+    "simulation": {
+      "as_of": "2026-10-17",
+      "seed": 2026,
+      "simulations": 20000,
+      "start_year": 2027,
+      "end_year": 2033,
+      "history": {
+        "tickers": {
+          "equity": "VT",
+          "bond": "GOVT",
+          "yield10": "^TNX"
+        },
+        "lookback_years": 10,
+        "block_months": 6,
+        "demo": {
+          "as_of": "2026-10-09",
+          "months": 120,
+          "equity": {
+            "mean": 0.0065,
+            "vol": 0.045
+          },
+          "bond": {
+            "mean": 0.003,
+            "vol": 0.015
+          },
+          "equity_bond_corr": 0.15,
+          "dy10": {
+            "vol": 0.002
+          },
+          "bond_duration": 6.0
+        }
+      },
+      "curve_dynamics": {
+        "slope_sigma_annual": 0.004
+      },
+      "policies": {
+        "equity_weight": {
+          "2027": 0.6,
+          "2028": 0.6,
+          "2029": 0.6,
+          "2030": 0.6,
+          "2031": 0.4,
+          "2032": 0.2
+        },
+        "lock_order": "earliest"
+      },
+      "risk": {
+        "tail": 0.05,
+        "funding_certainty_target": 0.95
+      },
+      "nested": {
+        "from_year": 2031,
+        "outer_paths": 400,
+        "inner_paths": 1000,
+        "seed": 20310,
+        "floor_instrument_years": 2,
+        "floor_step": 25000,
+        "floor_max": 400000,
+        "confidence": 0.95,
+        "facility_fractions": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "chosen_fraction": 0.5,
+        "range_quantiles": [
+          0.05,
+          0.95
+        ],
+        "cushion": 50000
+      },
+      "stress": {
+        "as_of": "2026-10-17",
+        "baseline": {
+          "equity_return": 0.07,
+          "bond_return": 0.035
+        },
+        "scenarios": {
+          "crash_2008_style_2032": {
+            "year": 2032,
+            "equity": -0.37,
+            "bond": 0.05,
+            "level_shift": -0.015
+          },
+          "yields_2pct_2033": {
+            "curve_flat_2033": 0.02
+          },
+          "drawdown_2022_style_2032": {
+            "year": 2032,
+            "equity": -0.18,
+            "bond": -0.13,
+            "level_shift": 0.025
+          }
+        }
+      }
+    },
+    "liabilities": {
+      "as_of": "2026-10-17",
+      "base_year": 2026,
+      "inflation_rates": [
+        0.025,
+        0.04
+      ],
+      "contributions": {
+        "2027": 300000,
+        "2028": 150000
+      },
+      "liabilities": {
+        "first_year": 2033,
+        "count": 10,
+        "annual_payment": 50000
+      },
+      "curve": {
+        "as_of": "2026-10-17",
+        "source": "ASSUMPTION - illustrative placeholder, replace with verified Treasury zero curve",
+        "reference_year": 2027,
+        "maturities": [
+          0.5,
+          1,
+          2,
+          3,
+          5,
+          7,
+          10,
+          20,
+          30
+        ],
+        "rates": [
+          0.037,
+          0.0375,
+          0.038,
+          0.039,
+          0.04,
+          0.0415,
+          0.043,
+          0.047,
+          0.046
+        ],
+        "floor": 0.0
+      }
+    },
+    "warning": "Stylized shocks, not verified historical replays"
+  },
+  "TEAM DECISION": {
+    "decision": "Pending team judgment; evidence only, no automatic buy/sell decision"
+  }
+}

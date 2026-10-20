@@ -1,0 +1,375 @@
+{
+  "FACT": {
+    "source": "Supplied Gao Case Study pages 2\u20134",
+    "retrieval_date": "2026-10-10 (local supplied files)",
+    "case": {
+      "contributions": {
+        "2027": 300000,
+        "2028": 150000
+      },
+      "valuation_year": 2033,
+      "payment_start": 2033,
+      "payment_count": 10,
+      "annual_payment": 50000
+    },
+    "missing_metrics": "No live market yield curve; all forward yields are assumptions"
+  },
+  "CALCULATION": [
+    {
+      "strategy": "glide",
+      "scenario": "dot_com_style",
+      "shock_year": 2031,
+      "stock_shock": -0.22,
+      "bond_shock": 0.08,
+      "value_at_2033": 568611.1911243943,
+      "reserve_funded": true,
+      "cushion_funded": true,
+      "reserve_shortfall": 0.0,
+      "cushion_shortfall": 0.0,
+      "signed_surplus": 96844.61059793289,
+      "facility": 96844.61059793289,
+      "worst_tested_year": true
+    },
+    {
+      "strategy": "glide",
+      "scenario": "dot_com_style",
+      "shock_year": 2032,
+      "stock_shock": -0.22,
+      "bond_shock": 0.08,
+      "value_at_2033": 608761.2179785976,
+      "reserve_funded": true,
+      "cushion_funded": true,
+      "reserve_shortfall": 0.0,
+      "cushion_shortfall": 0.0,
+      "signed_surplus": 136994.6374521362,
+      "facility": 136994.6374521362,
+      "worst_tested_year": false
+    },
+    {
+      "strategy": "glide",
+      "scenario": "financial_crisis_style",
+      "shock_year": 2031,
+      "stock_shock": -0.37,
+      "bond_shock": 0.05,
+      "value_at_2033": 522411.53184553713,
+      "reserve_funded": true,
+      "cushion_funded": true,
+      "reserve_shortfall": 0.0,
+      "cushion_shortfall": 0.0,
+      "signed_surplus": 50644.95131907571,
+      "facility": 50644.95131907571,
+      "worst_tested_year": true
+    },
+    {
+      "strategy": "glide",
+      "scenario": "financial_crisis_style",
+      "shock_year": 2032,
+      "stock_shock": -0.37,
+      "bond_shock": 0.05,
+      "value_at_2033": 576532.6829091425,
+      "reserve_funded": true,
+      "cushion_funded": true,
+      "reserve_shortfall": 0.0,
+      "cushion_shortfall": 0.0,
+      "signed_surplus": 104766.10238268104,
+      "facility": 104766.10238268104,
+      "worst_tested_year": false
+    },
+    {
+      "strategy": "glide",
+      "scenario": "covid_style",
+      "shock_year": 2031,
+      "stock_shock": -0.34,
+      "bond_shock": 0.03,
+      "value_at_2033": 522411.53184553713,
+      "reserve_funded": true,
+      "cushion_funded": true,
+      "reserve_shortfall": 0.0,
+      "cushion_shortfall": 0.0,
+      "signed_surplus": 50644.95131907571,
+      "facility": 50644.95131907571,
+      "worst_tested_year": true
+    },
+    {
+      "strategy": "glide",
+      "scenario": "covid_style",
+      "shock_year": 2032,
+      "stock_shock": -0.34,
+      "bond_shock": 0.03,
+      "value_at_2033": 570564.4356740582,
+      "reserve_funded": true,
+      "cushion_funded": true,
+      "reserve_shortfall": 0.0,
+      "cushion_shortfall": 0.0,
+      "signed_surplus": 98797.85514759674,
+      "facility": 98797.85514759674,
+      "worst_tested_year": false
+    },
+    {
+      "strategy": "constant_60_40",
+      "scenario": "dot_com_style",
+      "shock_year": 2031,
+      "stock_shock": -0.22,
+      "bond_shock": 0.08,
+      "value_at_2033": 541211.5106360527,
+      "reserve_funded": true,
+      "cushion_funded": true,
+      "reserve_shortfall": 0.0,
+      "cushion_shortfall": 0.0,
+      "signed_surplus": 69444.93010959128,
+      "facility": 69444.93010959128,
+      "worst_tested_year": true
+    },
+    {
+      "strategy": "constant_60_40",
+      "scenario": "dot_com_style",
+      "shock_year": 2032,
+      "stock_shock": -0.22,
+      "bond_shock": 0.08,
+      "value_at_2033": 541211.5106360526,
+      "reserve_funded": true,
+      "cushion_funded": true,
+      "reserve_shortfall": 0.0,
+      "cushion_shortfall": 0.0,
+      "signed_surplus": 69444.93010959117,
+      "facility": 69444.93010959117,
+      "worst_tested_year": true
+    },
+    {
+      "strategy": "constant_60_40",
+      "scenario": "financial_crisis_style",
+      "shock_year": 2031,
+      "stock_shock": -0.37,
+      "bond_shock": 0.05,
+      "value_at_2033": 479874.20609730005,
+      "reserve_funded": true,
+      "cushion_funded": true,
+      "reserve_shortfall": 0.0,
+      "cushion_shortfall": 0.0,
+      "signed_surplus": 8107.625570838631,
+      "facility": 8107.625570838631,
+      "worst_tested_year": true
+    },
+    {
+      "strategy": "constant_60_40",
+      "scenario": "financial_crisis_style",
+      "shock_year": 2032,
+      "stock_shock": -0.37,
+      "bond_shock": 0.05,
+      "value_at_2033": 479874.2060973,
+      "reserve_funded": true,
+      "cushion_funded": true,
+      "reserve_shortfall": 0.0,
+      "cushion_shortfall": 0.0,
+      "signed_surplus": 8107.6255708385725,
+      "facility": 8107.6255708385725,
+      "worst_tested_year": true
+    },
+    {
+      "strategy": "constant_60_40",
+      "scenario": "covid_style",
+      "shock_year": 2031,
+      "stock_shock": -0.34,
+      "bond_shock": 0.03,
+      "value_at_2033": 485887.6673265895,
+      "reserve_funded": true,
+      "cushion_funded": true,
+      "reserve_shortfall": 0.0,
+      "cushion_shortfall": 0.0,
+      "signed_surplus": 14121.086800128105,
+      "facility": 14121.086800128105,
+      "worst_tested_year": true
+    },
+    {
+      "strategy": "constant_60_40",
+      "scenario": "covid_style",
+      "shock_year": 2032,
+      "stock_shock": -0.34,
+      "bond_shock": 0.03,
+      "value_at_2033": 485887.66732658946,
+      "reserve_funded": true,
+      "cushion_funded": true,
+      "reserve_shortfall": 0.0,
+      "cushion_shortfall": 0.0,
+      "signed_surplus": 14121.086800128047,
+      "facility": 14121.086800128047,
+      "worst_tested_year": true
+    },
+    {
+      "strategy": "high_equity",
+      "scenario": "dot_com_style",
+      "shock_year": 2031,
+      "stock_shock": -0.22,
+      "bond_shock": 0.08,
+      "value_at_2033": 513347.6426968906,
+      "reserve_funded": true,
+      "cushion_funded": true,
+      "reserve_shortfall": 0.0,
+      "cushion_shortfall": 0.0,
+      "signed_surplus": 41581.062170429155,
+      "facility": 41581.062170429155,
+      "worst_tested_year": true
+    },
+    {
+      "strategy": "high_equity",
+      "scenario": "dot_com_style",
+      "shock_year": 2032,
+      "stock_shock": -0.22,
+      "bond_shock": 0.08,
+      "value_at_2033": 513347.6426968906,
+      "reserve_funded": true,
+      "cushion_funded": true,
+      "reserve_shortfall": 0.0,
+      "cushion_shortfall": 0.0,
+      "signed_surplus": 41581.062170429155,
+      "facility": 41581.062170429155,
+      "worst_tested_year": true
+    },
+    {
+      "strategy": "high_equity",
+      "scenario": "financial_crisis_style",
+      "shock_year": 2031,
+      "stock_shock": -0.37,
+      "bond_shock": 0.05,
+      "value_at_2033": 425888.41468186484,
+      "reserve_funded": true,
+      "cushion_funded": false,
+      "reserve_shortfall": 0.0,
+      "cushion_shortfall": 45878.16584459657,
+      "signed_surplus": -45878.16584459657,
+      "facility": 0.0,
+      "worst_tested_year": true
+    },
+    {
+      "strategy": "high_equity",
+      "scenario": "financial_crisis_style",
+      "shock_year": 2032,
+      "stock_shock": -0.37,
+      "bond_shock": 0.05,
+      "value_at_2033": 425888.4146818648,
+      "reserve_funded": true,
+      "cushion_funded": false,
+      "reserve_shortfall": 0.0,
+      "cushion_shortfall": 45878.16584459663,
+      "signed_surplus": -45878.16584459663,
+      "facility": 0.0,
+      "worst_tested_year": true
+    },
+    {
+      "strategy": "high_equity",
+      "scenario": "covid_style",
+      "shock_year": 2031,
+      "stock_shock": -0.34,
+      "bond_shock": 0.03,
+      "value_at_2033": 441732.47772806505,
+      "reserve_funded": true,
+      "cushion_funded": false,
+      "reserve_shortfall": 0.0,
+      "cushion_shortfall": 30034.102798396372,
+      "signed_surplus": -30034.102798396372,
+      "facility": 0.0,
+      "worst_tested_year": true
+    },
+    {
+      "strategy": "high_equity",
+      "scenario": "covid_style",
+      "shock_year": 2032,
+      "stock_shock": -0.34,
+      "bond_shock": 0.03,
+      "value_at_2033": 441732.47772806505,
+      "reserve_funded": true,
+      "cushion_funded": false,
+      "reserve_shortfall": 0.0,
+      "cushion_shortfall": 30034.102798396372,
+      "signed_surplus": -30034.102798396372,
+      "facility": 0.0,
+      "worst_tested_year": true
+    }
+  ],
+  "ASSUMPTION": {
+    "shocks": {
+      "late_years": [
+        2031,
+        2032
+      ],
+      "scenarios": {
+        "dot_com_style": {
+          "stock": -0.22,
+          "bond": 0.08
+        },
+        "financial_crisis_style": {
+          "stock": -0.37,
+          "bond": 0.05
+        },
+        "covid_style": {
+          "stock": -0.34,
+          "bond": 0.03
+        }
+      }
+    },
+    "warning": "Draft illustrative shocks, NOT verified historical replay; strategy-specific expected path before/after shock",
+    "stock_return": 0.08,
+    "stock_volatility": 0.16,
+    "bond_return": 0.04,
+    "bond_volatility": 0.06,
+    "correlation": 0.2,
+    "risk_free_rate": 0.035,
+    "reserve_yield": 0.04,
+    "reserve_yields": [
+      0.03,
+      0.04,
+      0.05
+    ],
+    "cushion": 50000,
+    "simulations": 30000,
+    "seed": 2026,
+    "distribution": "normal",
+    "funding_certainty_target": 0.95,
+    "facility_thresholds": [
+      0,
+      50000,
+      100000,
+      125000,
+      150000,
+      200000
+    ],
+    "inflation_rates": [
+      0.025,
+      0.04
+    ],
+    "pledge_rounding": 25000,
+    "pledge_low_quantile": 0.05,
+    "pledge_high_quantile": 0.5,
+    "methodology": "assumptions.md; beginning-year flows; no WInS gains; six growth periods"
+  },
+  "TEAM DECISION": {
+    "strategies": {
+      "glide": {
+        "2027": 0.6,
+        "2028": 0.6,
+        "2029": 0.6,
+        "2030": 0.6,
+        "2031": 0.4,
+        "2032": 0.2
+      },
+      "constant_60_40": {
+        "2027": 0.6,
+        "2028": 0.6,
+        "2029": 0.6,
+        "2030": 0.6,
+        "2031": 0.6,
+        "2032": 0.6
+      },
+      "high_equity": {
+        "2027": 0.9,
+        "2028": 0.9,
+        "2029": 0.9,
+        "2030": 0.9,
+        "2031": 0.9,
+        "2032": 0.9
+      }
+    },
+    "cushion": 50000,
+    "funding_certainty_target": 0.95
+  }
+}

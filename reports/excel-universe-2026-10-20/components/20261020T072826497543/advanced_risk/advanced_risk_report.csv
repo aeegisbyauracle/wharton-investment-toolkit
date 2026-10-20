@@ -1,0 +1,462 @@
+section,metric,value
+FACT,sources.0.ticker,VT
+FACT,sources.0.source,Yahoo Finance via yfinance
+FACT,sources.0.retrieved_at,2026-10-20T06:45:47.942792+00:00
+FACT,sources.0.cache_hit,True
+FACT,sources.0.first_price_date,2021-10-11
+FACT,sources.0.last_price_date,2026-10-19
+FACT,sources.0.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.0.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.0.synthetic,False
+FACT,sources.1.ticker,VOO
+FACT,sources.1.source,Yahoo Finance via yfinance
+FACT,sources.1.retrieved_at,2026-10-20T06:45:49.462003+00:00
+FACT,sources.1.cache_hit,True
+FACT,sources.1.first_price_date,2021-10-11
+FACT,sources.1.last_price_date,2026-10-19
+FACT,sources.1.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.1.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.1.synthetic,False
+FACT,sources.2.ticker,ACWI
+FACT,sources.2.source,Yahoo Finance via yfinance
+FACT,sources.2.retrieved_at,2026-10-20T06:45:50.031489+00:00
+FACT,sources.2.cache_hit,True
+FACT,sources.2.first_price_date,2021-10-11
+FACT,sources.2.last_price_date,2026-10-19
+FACT,sources.2.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.2.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.2.synthetic,False
+FACT,sources.2.manual_values.expense_ratio.value,0.0032
+FACT,sources.2.manual_values.expense_ratio.source,https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf
+FACT,sources.2.manual_values.expense_ratio.as_of,2026-10-10
+FACT,sources.2.manual_values.expense_ratio.note,"Manually verified public product page; prospectus fee, observation date"
+FACT,sources.2.manual_values.holdings_count.value,2196
+FACT,sources.2.manual_values.holdings_count.source,https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf
+FACT,sources.2.manual_values.holdings_count.as_of,2026-10-08
+FACT,sources.2.manual_values.holdings_count.note,Provider holdings date; retrieved 2026-10-10
+FACT,sources.3.ticker,AAXJ
+FACT,sources.3.source,Yahoo Finance via yfinance
+FACT,sources.3.retrieved_at,2026-10-20T06:45:50.430484+00:00
+FACT,sources.3.cache_hit,True
+FACT,sources.3.first_price_date,2021-10-11
+FACT,sources.3.last_price_date,2026-10-19
+FACT,sources.3.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.3.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.3.synthetic,False
+FACT,sources.3.manual_values.expense_ratio.value,0.0072
+FACT,sources.3.manual_values.expense_ratio.source,https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf
+FACT,sources.3.manual_values.expense_ratio.as_of,2026-10-10
+FACT,sources.3.manual_values.expense_ratio.note,"Manually verified public product page; prospectus fee, observation date"
+FACT,sources.3.manual_values.holdings_count.value,950
+FACT,sources.3.manual_values.holdings_count.source,https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf
+FACT,sources.3.manual_values.holdings_count.as_of,2026-10-08
+FACT,sources.3.manual_values.holdings_count.note,Provider holdings date; retrieved 2026-10-10
+FACT,sources.4.ticker,XLC
+FACT,sources.4.source,Yahoo Finance via yfinance
+FACT,sources.4.retrieved_at,2026-10-20T06:45:50.767387+00:00
+FACT,sources.4.cache_hit,True
+FACT,sources.4.first_price_date,2021-10-11
+FACT,sources.4.last_price_date,2026-10-19
+FACT,sources.4.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.4.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.4.synthetic,False
+FACT,sources.5.ticker,ESGV
+FACT,sources.5.source,Yahoo Finance via yfinance
+FACT,sources.5.retrieved_at,2026-10-20T06:45:51.159296+00:00
+FACT,sources.5.cache_hit,True
+FACT,sources.5.first_price_date,2021-10-11
+FACT,sources.5.last_price_date,2026-10-19
+FACT,sources.5.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.5.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.5.synthetic,False
+FACT,sources.6.ticker,EWT
+FACT,sources.6.source,Yahoo Finance via yfinance
+FACT,sources.6.retrieved_at,2026-10-20T06:45:51.651018+00:00
+FACT,sources.6.cache_hit,True
+FACT,sources.6.first_price_date,2021-10-11
+FACT,sources.6.last_price_date,2026-10-19
+FACT,sources.6.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.6.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.6.synthetic,False
+FACT,sources.6.manual_values.expense_ratio.value,0.0059
+FACT,sources.6.manual_values.expense_ratio.source,https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf
+FACT,sources.6.manual_values.expense_ratio.as_of,2026-10-10
+FACT,sources.6.manual_values.expense_ratio.note,"Manually verified public product page; prospectus fee, observation date"
+FACT,sources.6.manual_values.holdings_count.value,77
+FACT,sources.6.manual_values.holdings_count.source,https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf
+FACT,sources.6.manual_values.holdings_count.as_of,2026-10-08
+FACT,sources.6.manual_values.holdings_count.note,Provider holdings date; retrieved 2026-10-10
+FACT,sources.7.ticker,GOVT
+FACT,sources.7.source,Yahoo Finance via yfinance
+FACT,sources.7.retrieved_at,2026-10-20T06:45:52.318897+00:00
+FACT,sources.7.cache_hit,True
+FACT,sources.7.first_price_date,2021-10-11
+FACT,sources.7.last_price_date,2026-10-19
+FACT,sources.7.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.7.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.7.synthetic,False
+FACT,sources.7.manual_values.effective_duration.value,5.69
+FACT,sources.7.manual_values.effective_duration.source,https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf
+FACT,sources.7.manual_values.effective_duration.as_of,2026-06-30
+FACT,sources.7.manual_values.effective_duration.note,"iShares fact sheet ""Effective Duration"" field; fact sheet quarter-end date; retrieved 2026-10-16"
+FACT,sources.7.manual_values.weighted_avg_maturity.value,7.62
+FACT,sources.7.manual_values.weighted_avg_maturity.source,https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf
+FACT,sources.7.manual_values.weighted_avg_maturity.as_of,2026-06-30
+FACT,sources.7.manual_values.weighted_avg_maturity.note,"iShares fact sheet ""Weighted Avg Maturity"" field; fact sheet quarter-end date; retrieved 2026-10-16"
+FACT,weekly_observations,155
+CALCULATION,tail_diagnostics.skewness,0.19304510690968207
+CALCULATION,tail_diagnostics.excess_kurtosis,5.139370909885603
+CALCULATION,tail_diagnostics.historical_var,0.010366597174487513
+CALCULATION,tail_diagnostics.gaussian_var,0.01052505559120639
+CALCULATION,tail_diagnostics.cornish_fisher_var,0.009477688165408494
+CALCULATION,tail_diagnostics.observations,1260
+CALCULATION,tail_diagnostics.calmar,0.3174163058455008
+CALCULATION,tail_diagnostics.cagr,0.06975265313281676
+CALCULATION,tail_diagnostics.max_drawdown,-0.2197513229417022
+CALCULATION,garch11.observations,1260
+CALCULATION,garch11.converged,True
+CALCULATION,garch11.omega,0.012567354436994561
+CALCULATION,garch11.alpha,0.08900270106435147
+CALCULATION,garch11.beta,0.8822818328689733
+CALCULATION,garch11.persistence,0.9712845339333248
+CALCULATION,garch11.long_run_vol,0.10501812678253335
+CALCULATION,garch11.forecast_vol,0.0869465873026465
+CALCULATION,garch11.trailing_vol,0.10437793608222388
+CALCULATION,garch11.horizon_days,21
+CALCULATION,ledoit_wolf_shrinkage_delta,0.034326461440296434
+CALCULATION,black_litterman.0.ticker,VT
+CALCULATION,black_litterman.0.implied_return,0.026853842911248496
+CALCULATION,black_litterman.0.posterior_return,0.026853842911248496
+CALCULATION,black_litterman.1.ticker,VOO
+CALCULATION,black_litterman.1.implied_return,0.026812026427047164
+CALCULATION,black_litterman.1.posterior_return,0.026812026427047164
+CALCULATION,black_litterman.2.ticker,ACWI
+CALCULATION,black_litterman.2.implied_return,0.02635517713861349
+CALCULATION,black_litterman.2.posterior_return,0.02635517713861349
+CALCULATION,black_litterman.3.ticker,AAXJ
+CALCULATION,black_litterman.3.implied_return,0.03052054059731274
+CALCULATION,black_litterman.3.posterior_return,0.03052054059731274
+CALCULATION,black_litterman.4.ticker,XLC
+CALCULATION,black_litterman.4.implied_return,0.023672333658519132
+CALCULATION,black_litterman.4.posterior_return,0.023672333658519132
+CALCULATION,black_litterman.5.ticker,ESGV
+CALCULATION,black_litterman.5.implied_return,0.02947328788618366
+CALCULATION,black_litterman.5.posterior_return,0.02947328788618366
+CALCULATION,black_litterman.6.ticker,EWT
+CALCULATION,black_litterman.6.implied_return,0.0388408642086789
+CALCULATION,black_litterman.6.posterior_return,0.0388408642086789
+CALCULATION,black_litterman.7.ticker,GOVT
+CALCULATION,black_litterman.7.implied_return,0.0035742918214589185
+CALCULATION,black_litterman.7.posterior_return,0.0035742918214589185
+CALCULATION,configured_portfolio_on_cvar_basis.expected_return,0.017927585083291953
+CALCULATION,configured_portfolio_on_cvar_basis.cvar_weekly,0.024709479198070816
+CALCULATION,mean_cvar_frontier.0.expected_return,0.01584887350751064
+CALCULATION,mean_cvar_frontier.0.cvar_weekly,0.021410225126224727
+CALCULATION,mean_cvar_frontier.0.VT,0.0
+CALCULATION,mean_cvar_frontier.0.VOO,0.23560104652170505
+CALCULATION,mean_cvar_frontier.0.ACWI,0.17926643026892283
+CALCULATION,mean_cvar_frontier.0.AAXJ,0.0
+CALCULATION,mean_cvar_frontier.0.XLC,0.13513252320937216
+CALCULATION,mean_cvar_frontier.0.ESGV,0.0
+CALCULATION,mean_cvar_frontier.0.EWT,0.0
+CALCULATION,mean_cvar_frontier.0.GOVT,0.45
+CALCULATION,mean_cvar_frontier.1.expected_return,0.016339838694637718
+CALCULATION,mean_cvar_frontier.1.cvar_weekly,0.021794235828444437
+CALCULATION,mean_cvar_frontier.1.VT,0.1722687620828589
+CALCULATION,mean_cvar_frontier.1.VOO,0.18973123791714108
+CALCULATION,mean_cvar_frontier.1.ACWI,0.0
+CALCULATION,mean_cvar_frontier.1.AAXJ,0.005774181931708866
+CALCULATION,mean_cvar_frontier.1.XLC,0.09115310949037456
+CALCULATION,mean_cvar_frontier.1.ESGV,0.09107270857791663
+CALCULATION,mean_cvar_frontier.1.EWT,0.0
+CALCULATION,mean_cvar_frontier.1.GOVT,0.45
+CALCULATION,mean_cvar_frontier.2.expected_return,0.016830803933764786
+CALCULATION,mean_cvar_frontier.2.cvar_weekly,0.022334988327351354
+CALCULATION,mean_cvar_frontier.2.VT,0.18464612448005044
+CALCULATION,mean_cvar_frontier.2.VOO,0.17735387551994955
+CALCULATION,mean_cvar_frontier.2.ACWI,0.0
+CALCULATION,mean_cvar_frontier.2.AAXJ,0.019577709087994402
+CALCULATION,mean_cvar_frontier.2.XLC,0.009099043654036479
+CALCULATION,mean_cvar_frontier.2.ESGV,0.15932324725796917
+CALCULATION,mean_cvar_frontier.2.EWT,0.0
+CALCULATION,mean_cvar_frontier.2.GOVT,0.45
+CALCULATION,mean_cvar_frontier.3.expected_return,0.017321769172891854
+CALCULATION,mean_cvar_frontier.3.cvar_weekly,0.023064137398629763
+CALCULATION,mean_cvar_frontier.3.VT,0.1977040896882085
+CALCULATION,mean_cvar_frontier.3.VOO,0.1642959103117915
+CALCULATION,mean_cvar_frontier.3.ACWI,0.0
+CALCULATION,mean_cvar_frontier.3.AAXJ,0.02091074851140511
+CALCULATION,mean_cvar_frontier.3.XLC,0.0
+CALCULATION,mean_cvar_frontier.3.ESGV,0.18393314902571298
+CALCULATION,mean_cvar_frontier.3.EWT,0.0
+CALCULATION,mean_cvar_frontier.3.GOVT,0.4331561024628819
+CALCULATION,mean_cvar_frontier.4.expected_return,0.017812734412018923
+CALCULATION,mean_cvar_frontier.4.cvar_weekly,0.02381272187832982
+CALCULATION,mean_cvar_frontier.4.VT,0.1993926644498081
+CALCULATION,mean_cvar_frontier.4.VOO,0.16260733555019188
+CALCULATION,mean_cvar_frontier.4.ACWI,0.0
+CALCULATION,mean_cvar_frontier.4.AAXJ,0.02378859702369574
+CALCULATION,mean_cvar_frontier.4.XLC,0.0
+CALCULATION,mean_cvar_frontier.4.ESGV,0.1998931270064355
+CALCULATION,mean_cvar_frontier.4.EWT,0.0
+CALCULATION,mean_cvar_frontier.4.GOVT,0.41431827596986875
+CALCULATION,mean_cvar_frontier.5.expected_return,0.018303699651145994
+CALCULATION,mean_cvar_frontier.5.cvar_weekly,0.02456902918234987
+CALCULATION,mean_cvar_frontier.5.VT,0.20111119181308484
+CALCULATION,mean_cvar_frontier.5.VOO,0.1659220981340143
+CALCULATION,mean_cvar_frontier.5.ACWI,0.0
+CALCULATION,mean_cvar_frontier.5.AAXJ,0.026750773526872523
+CALCULATION,mean_cvar_frontier.5.XLC,0.0
+CALCULATION,mean_cvar_frontier.5.ESGV,0.21124922647312747
+CALCULATION,mean_cvar_frontier.5.EWT,0.0
+CALCULATION,mean_cvar_frontier.5.GOVT,0.39496671005290096
+CALCULATION,mean_cvar_frontier.6.expected_return,0.018794664890273066
+CALCULATION,mean_cvar_frontier.6.cvar_weekly,0.025349802974644415
+CALCULATION,mean_cvar_frontier.6.VT,0.2029246112711908
+CALCULATION,mean_cvar_frontier.6.VOO,0.18508780972598346
+CALCULATION,mean_cvar_frontier.6.ACWI,0.0
+CALCULATION,mean_cvar_frontier.6.AAXJ,0.029980107447431875
+CALCULATION,mean_cvar_frontier.6.XLC,0.0
+CALCULATION,mean_cvar_frontier.6.ESGV,0.20801989255256811
+CALCULATION,mean_cvar_frontier.6.EWT,0.0
+CALCULATION,mean_cvar_frontier.6.GOVT,0.37398757900282575
+CALCULATION,mean_cvar_frontier.7.expected_return,0.01928563012940014
+CALCULATION,mean_cvar_frontier.7.cvar_weekly,0.026130576766938977
+CALCULATION,mean_cvar_frontier.7.VT,0.20473803072929678
+CALCULATION,mean_cvar_frontier.7.VOO,0.20425352131795294
+CALCULATION,mean_cvar_frontier.7.ACWI,0.0
+CALCULATION,mean_cvar_frontier.7.AAXJ,0.03320944136799128
+CALCULATION,mean_cvar_frontier.7.XLC,0.0
+CALCULATION,mean_cvar_frontier.7.ESGV,0.2047905586320087
+CALCULATION,mean_cvar_frontier.7.EWT,0.0
+CALCULATION,mean_cvar_frontier.7.GOVT,0.3530084479527503
+CALCULATION,mean_cvar_frontier.8.expected_return,0.01977659536852722
+CALCULATION,mean_cvar_frontier.8.cvar_weekly,0.02691435476891779
+CALCULATION,mean_cvar_frontier.8.VT,0.2193071674249227
+CALCULATION,mean_cvar_frontier.8.VOO,0.21087414978486532
+CALCULATION,mean_cvar_frontier.8.ACWI,0.0
+CALCULATION,mean_cvar_frontier.8.AAXJ,0.031255633917846755
+CALCULATION,mean_cvar_frontier.8.XLC,0.0
+CALCULATION,mean_cvar_frontier.8.ESGV,0.20674436608215327
+CALCULATION,mean_cvar_frontier.8.EWT,0.0
+CALCULATION,mean_cvar_frontier.8.GOVT,0.33181868279021204
+CALCULATION,mean_cvar_frontier.9.expected_return,0.020267560607654292
+CALCULATION,mean_cvar_frontier.9.cvar_weekly,0.027707272900335877
+CALCULATION,mean_cvar_frontier.9.VT,0.2726848158076459
+CALCULATION,mean_cvar_frontier.9.VOO,0.17932710833492366
+CALCULATION,mean_cvar_frontier.9.ACWI,0.0
+CALCULATION,mean_cvar_frontier.9.AAXJ,0.013532426855332735
+CALCULATION,mean_cvar_frontier.9.XLC,0.0
+CALCULATION,mean_cvar_frontier.9.ESGV,0.22446757314466725
+CALCULATION,mean_cvar_frontier.9.EWT,0.0
+CALCULATION,mean_cvar_frontier.9.GOVT,0.30998807585743043
+CALCULATION,mean_cvar_frontier.10.expected_return,0.020758525846781357
+CALCULATION,mean_cvar_frontier.10.cvar_weekly,0.0285915898305459
+CALCULATION,mean_cvar_frontier.10.VT,0.24240452754402214
+CALCULATION,mean_cvar_frontier.10.VOO,0.21959547245597782
+CALCULATION,mean_cvar_frontier.10.ACWI,0.0
+CALCULATION,mean_cvar_frontier.10.AAXJ,0.0
+CALCULATION,mean_cvar_frontier.10.XLC,0.0
+CALCULATION,mean_cvar_frontier.10.ESGV,0.20871781861215322
+CALCULATION,mean_cvar_frontier.10.EWT,0.029282181387846783
+CALCULATION,mean_cvar_frontier.10.GOVT,0.30000000000000004
+CALCULATION,mean_cvar_frontier.11.expected_return,0.02124949108590843
+CALCULATION,mean_cvar_frontier.11.cvar_weekly,0.029670541832520006
+CALCULATION,mean_cvar_frontier.11.VT,0.08558769139568013
+CALCULATION,mean_cvar_frontier.11.VOO,0.37641230860431985
+CALCULATION,mean_cvar_frontier.11.ACWI,0.0
+CALCULATION,mean_cvar_frontier.11.AAXJ,0.0
+CALCULATION,mean_cvar_frontier.11.XLC,0.0
+CALCULATION,mean_cvar_frontier.11.ESGV,0.1556066668317696
+CALCULATION,mean_cvar_frontier.11.EWT,0.08239333316823039
+CALCULATION,mean_cvar_frontier.11.GOVT,0.30000000000000004
+CALCULATION,mean_cvar_frontier.12.expected_return,0.0217404563250355
+CALCULATION,mean_cvar_frontier.12.cvar_weekly,0.031114363950444358
+CALCULATION,mean_cvar_frontier.12.VT,0.012
+CALCULATION,mean_cvar_frontier.12.VOO,0.45
+CALCULATION,mean_cvar_frontier.12.ACWI,0.0
+CALCULATION,mean_cvar_frontier.12.AAXJ,0.0
+CALCULATION,mean_cvar_frontier.12.XLC,0.0
+CALCULATION,mean_cvar_frontier.12.ESGV,0.10286704660841045
+CALCULATION,mean_cvar_frontier.12.EWT,0.13513295339158954
+CALCULATION,mean_cvar_frontier.12.GOVT,0.30000000000000004
+CALCULATION,mean_cvar_frontier.13.expected_return,0.022231421564162572
+CALCULATION,mean_cvar_frontier.13.cvar_weekly,0.03287199789017186
+CALCULATION,mean_cvar_frontier.13.VT,0.011999999999999988
+CALCULATION,mean_cvar_frontier.13.VOO,0.45
+CALCULATION,mean_cvar_frontier.13.ACWI,0.0
+CALCULATION,mean_cvar_frontier.13.AAXJ,0.0
+CALCULATION,mean_cvar_frontier.13.XLC,0.0
+CALCULATION,mean_cvar_frontier.13.ESGV,0.05045591888179976
+CALCULATION,mean_cvar_frontier.13.EWT,0.18754408111820023
+CALCULATION,mean_cvar_frontier.13.GOVT,0.30000000000000004
+CALCULATION,mean_cvar_frontier.14.expected_return,0.022722386803289644
+CALCULATION,mean_cvar_frontier.14.cvar_weekly,0.035595073735221805
+CALCULATION,mean_cvar_frontier.14.VT,0.4499987564713037
+CALCULATION,mean_cvar_frontier.14.VOO,0.01200124352869625
+CALCULATION,mean_cvar_frontier.14.ACWI,0.0
+CALCULATION,mean_cvar_frontier.14.AAXJ,0.0
+CALCULATION,mean_cvar_frontier.14.XLC,0.0
+CALCULATION,mean_cvar_frontier.14.ESGV,0.0
+CALCULATION,mean_cvar_frontier.14.EWT,0.238
+CALCULATION,mean_cvar_frontier.14.GOVT,0.30000000000000004
+CALCULATION,michaud_frontier.0.expected_return,0.015911588940325305
+CALCULATION,michaud_frontier.0.volatility,0.07644890904813022
+CALCULATION,michaud_frontier.0.VT,0.1452986023512966
+CALCULATION,michaud_frontier.0.VOO,0.07157503162632088
+CALCULATION,michaud_frontier.0.ACWI,0.198685356390207
+CALCULATION,michaud_frontier.0.AAXJ,0.009249127410146513
+CALCULATION,michaud_frontier.0.XLC,0.125191882222029
+CALCULATION,michaud_frontier.0.ESGV,9.665225841422613e-18
+CALCULATION,michaud_frontier.0.EWT,4.9713686630223804e-18
+CALCULATION,michaud_frontier.0.GOVT,0.4500000000000016
+CALCULATION,michaud_frontier.1.expected_return,0.016073359925252842
+CALCULATION,michaud_frontier.1.volatility,0.07675745078452373
+CALCULATION,michaud_frontier.1.VT,0.1523730425052277
+CALCULATION,michaud_frontier.1.VOO,0.0922471005702366
+CALCULATION,michaud_frontier.1.ACWI,0.1807296361725344
+CALCULATION,michaud_frontier.1.AAXJ,0.020098851891954338
+CALCULATION,michaud_frontier.1.XLC,0.10107469580380332
+CALCULATION,michaud_frontier.1.ESGV,0.002409355097850115
+CALCULATION,michaud_frontier.1.EWT,0.001579549974719869
+CALCULATION,michaud_frontier.1.GOVT,0.44948776798367507
+CALCULATION,michaud_frontier.2.expected_return,0.016344972943895312
+CALCULATION,michaud_frontier.2.volatility,0.07766714761075352
+CALCULATION,michaud_frontier.2.VT,0.1604419915386638
+CALCULATION,michaud_frontier.2.VOO,0.10997268365531994
+CALCULATION,michaud_frontier.2.ACWI,0.1565510142590933
+CALCULATION,michaud_frontier.2.AAXJ,0.0315844510970523
+CALCULATION,michaud_frontier.2.XLC,0.08063433942609652
+CALCULATION,michaud_frontier.2.ESGV,0.00782596513286615
+CALCULATION,michaud_frontier.2.EWT,0.006788791320299427
+CALCULATION,michaud_frontier.2.GOVT,0.44620076357060995
+CALCULATION,michaud_frontier.3.expected_return,0.016737277777884994
+CALCULATION,michaud_frontier.3.volatility,0.0792800979841459
+CALCULATION,michaud_frontier.3.VT,0.16183752358722078
+CALCULATION,michaud_frontier.3.VOO,0.12115225276948909
+CALCULATION,michaud_frontier.3.ACWI,0.13813850082015494
+CALCULATION,michaud_frontier.3.AAXJ,0.04215315290711423
+CALCULATION,michaud_frontier.3.XLC,0.06723993338772961
+CALCULATION,michaud_frontier.3.ESGV,0.013904970125630444
+CALCULATION,michaud_frontier.3.EWT,0.0166127488595192
+CALCULATION,michaud_frontier.3.GOVT,0.43896091754314237
+CALCULATION,michaud_frontier.4.expected_return,0.017257318655187842
+CALCULATION,michaud_frontier.4.volatility,0.08163505830653466
+CALCULATION,michaud_frontier.4.VT,0.15892836599926163
+CALCULATION,michaud_frontier.4.VOO,0.12846773361243236
+CALCULATION,michaud_frontier.4.ACWI,0.1303988880295121
+CALCULATION,michaud_frontier.4.AAXJ,0.04943769846301017
+CALCULATION,michaud_frontier.4.XLC,0.0614369118561991
+CALCULATION,michaud_frontier.4.ESGV,0.018015040081193544
+CALCULATION,michaud_frontier.4.EWT,0.028181105764514366
+CALCULATION,michaud_frontier.4.GOVT,0.4251342561938772
+CALCULATION,michaud_frontier.5.expected_return,0.017877192508213794
+CALCULATION,michaud_frontier.5.volatility,0.08456216571800466
+CALCULATION,michaud_frontier.5.VT,0.15935577733730008
+CALCULATION,michaud_frontier.5.VOO,0.13076709873530215
+CALCULATION,michaud_frontier.5.ACWI,0.1265115339107962
+CALCULATION,michaud_frontier.5.AAXJ,0.05663966323840745
+CALCULATION,michaud_frontier.5.XLC,0.05949267489622082
+CALCULATION,michaud_frontier.5.ESGV,0.022746494004323915
+CALCULATION,michaud_frontier.5.EWT,0.038602270359245086
+CALCULATION,michaud_frontier.5.GOVT,0.40588448751840445
+CALCULATION,michaud_frontier.6.expected_return,0.018604199414019727
+CALCULATION,michaud_frontier.6.volatility,0.08806504271068623
+CALCULATION,michaud_frontier.6.VT,0.16399397930314483
+CALCULATION,michaud_frontier.6.VOO,0.13505217994866425
+CALCULATION,michaud_frontier.6.ACWI,0.12579250667258843
+CALCULATION,michaud_frontier.6.AAXJ,0.06143336605241295
+CALCULATION,michaud_frontier.6.XLC,0.0577667549006777
+CALCULATION,michaud_frontier.6.ESGV,0.028150827625793608
+CALCULATION,michaud_frontier.6.EWT,0.04714817123164639
+CALCULATION,michaud_frontier.6.GOVT,0.3806622142650716
+CALCULATION,michaud_frontier.7.expected_return,0.019411998919409736
+CALCULATION,michaud_frontier.7.volatility,0.09205158960149788
+CALCULATION,michaud_frontier.7.VT,0.17225898933449557
+CALCULATION,michaud_frontier.7.VOO,0.13837370916480057
+CALCULATION,michaud_frontier.7.ACWI,0.12691155833287573
+CALCULATION,michaud_frontier.7.AAXJ,0.06450314149065978
+CALCULATION,michaud_frontier.7.XLC,0.05564698692779542
+CALCULATION,michaud_frontier.7.ESGV,0.03177641678757282
+CALCULATION,michaud_frontier.7.EWT,0.05788641676707436
+CALCULATION,michaud_frontier.7.GOVT,0.35264278119472536
+CALCULATION,michaud_frontier.8.expected_return,0.02033634174320119
+CALCULATION,michaud_frontier.8.volatility,0.09680687678672331
+CALCULATION,michaud_frontier.8.VT,0.17612779386438487
+CALCULATION,michaud_frontier.8.VOO,0.1464908290415042
+CALCULATION,michaud_frontier.8.ACWI,0.12780613429011642
+CALCULATION,michaud_frontier.8.AAXJ,0.06341811024257003
+CALCULATION,michaud_frontier.8.XLC,0.04734308276399413
+CALCULATION,michaud_frontier.8.ESGV,0.03365486554131639
+CALCULATION,michaud_frontier.8.EWT,0.07979826777446573
+CALCULATION,michaud_frontier.8.GOVT,0.32536091648164756
+CALCULATION,michaud_frontier.9.expected_return,0.021711904960844793
+CALCULATION,michaud_frontier.9.volatility,0.10476532694153672
+CALCULATION,michaud_frontier.9.VT,0.18046949732015644
+CALCULATION,michaud_frontier.9.VOO,0.16687012627986728
+CALCULATION,michaud_frontier.9.ACWI,0.11316035960093403
+CALCULATION,michaud_frontier.9.AAXJ,0.03332459843230478
+CALCULATION,michaud_frontier.9.XLC,0.024985534923601803
+CALCULATION,michaud_frontier.9.ESGV,0.027370060148566192
+CALCULATION,michaud_frontier.9.EWT,0.1523197941885247
+CALCULATION,michaud_frontier.9.GOVT,0.3015000291060463
+CALCULATION,michaud_resamples_used,200
+ASSUMPTION,config.data.lookback_weeks,156
+ASSUMPTION,config.data.min_observations,104
+ASSUMPTION,config.garch.min_observations,500
+ASSUMPTION,config.garch.horizon_days,21
+ASSUMPTION,config.black_litterman.tau,0.05
+ASSUMPTION,config.black_litterman.risk_aversion,2.5
+ASSUMPTION,config.black_litterman.market_weights,
+ASSUMPTION,config.optimization.cvar_confidence,0.95
+ASSUMPTION,config.optimization.frontier_points,15
+ASSUMPTION,config.optimization.max_position_weight,0.45
+ASSUMPTION,config.optimization.sleeve_tolerance,0.1
+ASSUMPTION,config.optimization.michaud.resamples,200
+ASSUMPTION,config.optimization.michaud.frontier_points,10
+ASSUMPTION,config.optimization.michaud.seed,2026
+ASSUMPTION,constraints.max_position_weight,0.45
+ASSUMPTION,constraints.sleeves.0.role,bond
+ASSUMPTION,constraints.sleeves.0.min,0.30000000000000004
+ASSUMPTION,constraints.sleeves.0.max,0.5
+ASSUMPTION,constraints.sleeves.1.role,core
+ASSUMPTION,constraints.sleeves.1.min,0.362
+ASSUMPTION,constraints.sleeves.1.max,0.562
+ASSUMPTION,constraints.sleeves.2.role,satellite
+ASSUMPTION,constraints.sleeves.2.min,0.03799999999999998
+ASSUMPTION,constraints.sleeves.2.max,0.238
+ASSUMPTION,methodology,"Tail stats on daily returns of constant target weights; GARCH(1,1) Gaussian QMLE, forecast is a model output not a prediction; Black-Litterman prior is reverse-optimized from the configured portfolio weights as an equilibrium PROXY (not market-cap weights) using a Ledoit-Wolf weekly covariance; frontiers use historical weekly scenarios re-centred on the posterior returns. Position cap and sleeve bounds are PLACEHOLDERS until the IPS is final."
+TEAM DECISION,decision,"Frontiers are evidence curves, not recommendations. Pending team judgment"
+TEAM DECISION,configured_portfolio.0.ticker,VT
+TEAM DECISION,configured_portfolio.0.weight,0.24
+TEAM DECISION,configured_portfolio.0.kind,etf
+TEAM DECISION,configured_portfolio.0.role,core
+TEAM DECISION,configured_portfolio.1.ticker,VOO
+TEAM DECISION,configured_portfolio.1.weight,0.15
+TEAM DECISION,configured_portfolio.1.kind,etf
+TEAM DECISION,configured_portfolio.1.role,core
+TEAM DECISION,configured_portfolio.2.ticker,ACWI
+TEAM DECISION,configured_portfolio.2.weight,0.072
+TEAM DECISION,configured_portfolio.2.kind,etf
+TEAM DECISION,configured_portfolio.2.role,core
+TEAM DECISION,configured_portfolio.3.ticker,AAXJ
+TEAM DECISION,configured_portfolio.3.weight,0.048
+TEAM DECISION,configured_portfolio.3.kind,etf
+TEAM DECISION,configured_portfolio.3.role,satellite
+TEAM DECISION,configured_portfolio.4.ticker,XLC
+TEAM DECISION,configured_portfolio.4.weight,0.036
+TEAM DECISION,configured_portfolio.4.kind,etf
+TEAM DECISION,configured_portfolio.4.role,satellite
+TEAM DECISION,configured_portfolio.5.ticker,ESGV
+TEAM DECISION,configured_portfolio.5.weight,0.03
+TEAM DECISION,configured_portfolio.5.kind,etf
+TEAM DECISION,configured_portfolio.5.role,satellite
+TEAM DECISION,configured_portfolio.6.ticker,EWT
+TEAM DECISION,configured_portfolio.6.weight,0.024
+TEAM DECISION,configured_portfolio.6.kind,etf
+TEAM DECISION,configured_portfolio.6.role,satellite
+TEAM DECISION,configured_portfolio.7.ticker,GOVT
+TEAM DECISION,configured_portfolio.7.weight,0.4
+TEAM DECISION,configured_portfolio.7.kind,etf
+TEAM DECISION,configured_portfolio.7.role,bond
+DATA QUALITY,warnings.0,No Black-Litterman views configured: posterior equals market-implied returns

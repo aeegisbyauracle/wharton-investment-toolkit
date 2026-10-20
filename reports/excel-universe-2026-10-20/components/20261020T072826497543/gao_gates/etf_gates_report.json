@@ -1,0 +1,524 @@
+{
+  "FACT": {
+    "config_as_of": "2026-10-17",
+    "sources": [
+      {
+        "ticker": "VT",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:47.942792+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "ticker": "VOO",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:49.462003+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "ticker": "ACWI",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:50.031489+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "expense_ratio": {
+            "value": 0.0032,
+            "source": "https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf",
+            "as_of": "2026-10-10",
+            "note": "Manually verified public product page; prospectus fee, observation date"
+          },
+          "holdings_count": {
+            "value": 2196,
+            "source": "https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf",
+            "as_of": "2026-10-08",
+            "note": "Provider holdings date; retrieved 2026-10-10"
+          }
+        }
+      },
+      {
+        "ticker": "AAXJ",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:50.430484+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "expense_ratio": {
+            "value": 0.0072,
+            "source": "https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf",
+            "as_of": "2026-10-10",
+            "note": "Manually verified public product page; prospectus fee, observation date"
+          },
+          "holdings_count": {
+            "value": 950,
+            "source": "https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf",
+            "as_of": "2026-10-08",
+            "note": "Provider holdings date; retrieved 2026-10-10"
+          }
+        }
+      },
+      {
+        "ticker": "XLC",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:50.767387+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "ticker": "ESGV",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:51.159296+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "ticker": "EWT",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:51.651018+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "expense_ratio": {
+            "value": 0.0059,
+            "source": "https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf",
+            "as_of": "2026-10-10",
+            "note": "Manually verified public product page; prospectus fee, observation date"
+          },
+          "holdings_count": {
+            "value": 77,
+            "source": "https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf",
+            "as_of": "2026-10-08",
+            "note": "Provider holdings date; retrieved 2026-10-10"
+          }
+        }
+      },
+      {
+        "ticker": "GOVT",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:52.318897+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "effective_duration": {
+            "value": 5.69,
+            "source": "https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf",
+            "as_of": "2026-06-30",
+            "note": "iShares fact sheet \"Effective Duration\" field; fact sheet quarter-end date; retrieved 2026-10-16"
+          },
+          "weighted_avg_maturity": {
+            "value": 7.62,
+            "source": "https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf",
+            "as_of": "2026-06-30",
+            "note": "iShares fact sheet \"Weighted Avg Maturity\" field; fact sheet quarter-end date; retrieved 2026-10-16"
+          }
+        }
+      },
+      {
+        "ticker": "VWO",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T07:28:25.607484+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      }
+    ]
+  },
+  "CALCULATION": {
+    "results": [
+      {
+        "ticker": "VT",
+        "overall": "INCOMPLETE",
+        "gates": [
+          {
+            "gate": "top10_concentration",
+            "value": 0.224507901,
+            "op": "lt",
+            "limit": 0.45,
+            "status": "PASS",
+            "reason": "top10_concentration lt 0.45"
+          },
+          {
+            "gate": "expense_ratio",
+            "value": null,
+            "op": "lte",
+            "limit": 0.0025,
+            "status": "UNKNOWN",
+            "reason": "metric unavailable"
+          },
+          {
+            "gate": "aum",
+            "value": 101182521344,
+            "op": "gte",
+            "limit": 100000000,
+            "status": "PASS",
+            "reason": "aum gte 100000000"
+          },
+          {
+            "gate": "history_years",
+            "value": 18.321697467488022,
+            "op": "gte",
+            "limit": 5,
+            "status": "PASS",
+            "reason": "history_years gte 5"
+          }
+        ],
+        "data_as_of": "2026-10-20",
+        "config_as_of": "2026-10-17"
+      },
+      {
+        "ticker": "VOO",
+        "overall": "INCOMPLETE",
+        "gates": [
+          {
+            "gate": "top10_concentration",
+            "value": 0.391068094,
+            "op": "lt",
+            "limit": 0.45,
+            "status": "PASS",
+            "reason": "top10_concentration lt 0.45"
+          },
+          {
+            "gate": "expense_ratio",
+            "value": null,
+            "op": "lte",
+            "limit": 0.0025,
+            "status": "UNKNOWN",
+            "reason": "metric unavailable"
+          },
+          {
+            "gate": "aum",
+            "value": 1729312194560,
+            "op": "gte",
+            "limit": 100000000,
+            "status": "PASS",
+            "reason": "aum gte 100000000"
+          },
+          {
+            "gate": "history_years",
+            "value": 16.11772758384668,
+            "op": "gte",
+            "limit": 5,
+            "status": "PASS",
+            "reason": "history_years gte 5"
+          }
+        ],
+        "data_as_of": "2026-10-20",
+        "config_as_of": "2026-10-17"
+      },
+      {
+        "ticker": "VWO",
+        "overall": "INCOMPLETE",
+        "gates": [
+          {
+            "gate": "top10_concentration",
+            "value": 0.2723162969,
+            "op": "lt",
+            "limit": 0.45,
+            "status": "PASS",
+            "reason": "top10_concentration lt 0.45"
+          },
+          {
+            "gate": "expense_ratio",
+            "value": null,
+            "op": "lte",
+            "limit": 0.0025,
+            "status": "UNKNOWN",
+            "reason": "metric unavailable"
+          },
+          {
+            "gate": "aum",
+            "value": 164656922624,
+            "op": "gte",
+            "limit": 100000000,
+            "status": "PASS",
+            "reason": "aum gte 100000000"
+          },
+          {
+            "gate": "history_years",
+            "value": 21.6290212183436,
+            "op": "gte",
+            "limit": 5,
+            "status": "PASS",
+            "reason": "history_years gte 5"
+          }
+        ],
+        "data_as_of": "2026-10-20",
+        "config_as_of": "2026-10-17"
+      },
+      {
+        "ticker": "XLC",
+        "overall": "FAIL",
+        "gates": [
+          {
+            "gate": "top10_concentration",
+            "value": 0.736875597,
+            "op": "lt",
+            "limit": 0.45,
+            "status": "FAIL",
+            "reason": "top10_concentration lt 0.45"
+          },
+          {
+            "gate": "expense_ratio",
+            "value": null,
+            "op": "lte",
+            "limit": 0.0025,
+            "status": "UNKNOWN",
+            "reason": "metric unavailable"
+          },
+          {
+            "gate": "aum",
+            "value": 22528514048,
+            "op": "gte",
+            "limit": 100000000,
+            "status": "PASS",
+            "reason": "aum gte 100000000"
+          },
+          {
+            "gate": "history_years",
+            "value": 8.33949349760438,
+            "op": "gte",
+            "limit": 5,
+            "status": "PASS",
+            "reason": "history_years gte 5"
+          }
+        ],
+        "data_as_of": "2026-10-20",
+        "config_as_of": "2026-10-17"
+      },
+      {
+        "ticker": "GOVT",
+        "overall": "INCOMPLETE",
+        "gates": [
+          {
+            "gate": "top10_concentration",
+            "value": null,
+            "op": "lt",
+            "limit": 0.45,
+            "status": "UNKNOWN",
+            "reason": "metric unavailable"
+          },
+          {
+            "gate": "expense_ratio",
+            "value": null,
+            "op": "lte",
+            "limit": 0.0025,
+            "status": "UNKNOWN",
+            "reason": "metric unavailable"
+          },
+          {
+            "gate": "aum",
+            "value": 41371131904,
+            "op": "gte",
+            "limit": 100000000,
+            "status": "PASS",
+            "reason": "aum gte 100000000"
+          },
+          {
+            "gate": "history_years",
+            "value": 14.680355920602327,
+            "op": "gte",
+            "limit": 5,
+            "status": "NOT_APPLICABLE",
+            "reason": "gate applies to ['equity'] only"
+          }
+        ],
+        "data_as_of": "2026-10-20",
+        "config_as_of": "2026-10-17"
+      },
+      {
+        "ticker": "AAXJ",
+        "overall": "FAIL",
+        "gates": [
+          {
+            "gate": "top10_concentration",
+            "value": 0.436411115,
+            "op": "lt",
+            "limit": 0.45,
+            "status": "PASS",
+            "reason": "top10_concentration lt 0.45"
+          },
+          {
+            "gate": "expense_ratio",
+            "value": 0.0072,
+            "op": "lte",
+            "limit": 0.0025,
+            "status": "FAIL",
+            "reason": "expense_ratio lte 0.0025"
+          },
+          {
+            "gate": "aum",
+            "value": 3963676672,
+            "op": "gte",
+            "limit": 100000000,
+            "status": "PASS",
+            "reason": "aum gte 100000000"
+          },
+          {
+            "gate": "history_years",
+            "value": 18.184804928131417,
+            "op": "gte",
+            "limit": 5,
+            "status": "PASS",
+            "reason": "history_years gte 5"
+          }
+        ],
+        "data_as_of": "2026-10-20",
+        "config_as_of": "2026-10-17"
+      },
+      {
+        "ticker": "EWT",
+        "overall": "FAIL",
+        "gates": [
+          {
+            "gate": "top10_concentration",
+            "value": 0.49292240000000004,
+            "op": "lt",
+            "limit": 0.45,
+            "status": "FAIL",
+            "reason": "top10_concentration lt 0.45"
+          },
+          {
+            "gate": "expense_ratio",
+            "value": 0.0059,
+            "op": "lte",
+            "limit": 0.0025,
+            "status": "FAIL",
+            "reason": "expense_ratio lte 0.0025"
+          },
+          {
+            "gate": "aum",
+            "value": 12344310784,
+            "op": "gte",
+            "limit": 100000000,
+            "status": "PASS",
+            "reason": "aum gte 100000000"
+          },
+          {
+            "gate": "history_years",
+            "value": 26.33264887063655,
+            "op": "gte",
+            "limit": 5,
+            "status": "PASS",
+            "reason": "history_years gte 5"
+          }
+        ],
+        "data_as_of": "2026-10-20",
+        "config_as_of": "2026-10-17"
+      },
+      {
+        "ticker": "ESGV",
+        "overall": "INCOMPLETE",
+        "gates": [
+          {
+            "gate": "top10_concentration",
+            "value": 0.426114493,
+            "op": "lt",
+            "limit": 0.45,
+            "status": "PASS",
+            "reason": "top10_concentration lt 0.45"
+          },
+          {
+            "gate": "expense_ratio",
+            "value": null,
+            "op": "lte",
+            "limit": 0.0025,
+            "status": "UNKNOWN",
+            "reason": "metric unavailable"
+          },
+          {
+            "gate": "aum",
+            "value": 13416897536,
+            "op": "gte",
+            "limit": 100000000,
+            "status": "PASS",
+            "reason": "aum gte 100000000"
+          },
+          {
+            "gate": "history_years",
+            "value": 8.087611225188228,
+            "op": "gte",
+            "limit": 5,
+            "status": "PASS",
+            "reason": "history_years gte 5"
+          }
+        ],
+        "data_as_of": "2026-10-20",
+        "config_as_of": "2026-10-17"
+      }
+    ]
+  },
+  "ASSUMPTION": {
+    "gates": {
+      "top10_concentration": {
+        "op": "lt",
+        "limit": 0.45,
+        "applies_to": "all"
+      },
+      "expense_ratio": {
+        "op": "lte",
+        "limit": 0.0025,
+        "applies_to": "all"
+      },
+      "aum": {
+        "op": "gte",
+        "limit": 100000000,
+        "applies_to": "all"
+      },
+      "history_years": {
+        "op": "gte",
+        "limit": 5,
+        "applies_to_asset_classes": [
+          "equity"
+        ],
+        "exempt_subtypes": [
+          "treasury_target_maturity"
+        ]
+      }
+    },
+    "source": "Team instruction 2026-10-17 (gates); WInS limits = team reading of competition guide, re-verify"
+  },
+  "TEAM DECISION": {
+    "decision": "Pending team judgment; evidence only, no automatic buy/sell decision"
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "FACT": {
+    "source": "Supplied Gao Case Study pages 2\u20134",
+    "retrieval_date": "2026-10-10 (local supplied files)",
+    "case": {
+      "contributions": {
+        "2027": 300000,
+        "2028": 150000
+      },
+      "valuation_year": 2033,
+      "payment_start": 2033,
+      "payment_count": 10,
+      "annual_payment": 50000
+    },
+    "missing_metrics": "No live market yield curve; all forward yields are assumptions"
+  },
+  "CALCULATION": {
+    "summary": [
+      {
+        "strategy": "glide",
+        "simulations": 30000,
+        "seed": 2026,
+        "reserve_required": 421766.5805264614,
+        "reserve_success": 0.9598,
+        "reserve_cushion_success": 0.8940666666666667,
+        "reserve_success_mc_standard_error": 0.0011340775987559231,
+        "meets_team_certainty_target": true,
+        "portfolio_p5": 431662.54481806734,
+        "facility_p5": 0.0,
+        "portfolio_p10": 468427.333036995,
+        "facility_p10": 0.0,
+        "portfolio_p25": 534572.8126958869,
+        "facility_p25": 62806.23216942549,
+        "portfolio_p50": 615907.3677703806,
+        "facility_p50": 144140.7872439192,
+        "portfolio_p75": 706887.7788659134,
+        "facility_p75": 235121.19833945192,
+        "portfolio_p90": 796282.6455067781,
+        "facility_p90": 324516.06498031673,
+        "portfolio_p95": 853878.8855736974,
+        "facility_p95": 382112.3050472359,
+        "facility_at_least_0": 1.0,
+        "facility_at_least_50000": 0.7835333333333333,
+        "facility_at_least_100000": 0.6386,
+        "facility_at_least_125000": 0.5592333333333334,
+        "facility_at_least_150000": 0.48283333333333334,
+        "facility_at_least_200000": 0.3378333333333333,
+        "facility_positive": 0.8940666666666667
+      },
+      {
+        "strategy": "constant_60_40",
+        "simulations": 30000,
+        "seed": 2026,
+        "reserve_required": 421766.5805264614,
+        "reserve_success": 0.9510666666666666,
+        "reserve_cushion_success": 0.8854,
+        "reserve_success_mc_standard_error": 0.0012455100992795718,
+        "meets_team_certainty_target": true,
+        "portfolio_p5": 422646.0675335754,
+        "facility_p5": 0.0,
+        "portfolio_p10": 462457.66479463223,
+        "facility_p10": 0.0,
+        "portfolio_p25": 535744.8506710798,
+        "facility_p25": 63978.27014461838,
+        "portfolio_p50": 627776.6206905711,
+        "facility_p50": 156010.04016410967,
+        "portfolio_p75": 729018.017977241,
+        "facility_p75": 257251.43745077957,
+        "portfolio_p90": 834111.3848857014,
+        "facility_p90": 362344.80435924,
+        "portfolio_p95": 902075.63067248,
+        "facility_p95": 430309.05014601856,
+        "facility_at_least_0": 1.0,
+        "facility_at_least_50000": 0.7830666666666667,
+        "facility_at_least_100000": 0.6565666666666666,
+        "facility_at_least_125000": 0.5873,
+        "facility_at_least_150000": 0.5166333333333334,
+        "facility_at_least_200000": 0.38183333333333336,
+        "facility_positive": 0.8854
+      },
+      {
+        "strategy": "high_equity",
+        "simulations": 30000,
+        "seed": 2026,
+        "reserve_required": 421766.5805264614,
+        "reserve_success": 0.9053666666666667,
+        "reserve_cushion_success": 0.8374333333333334,
+        "reserve_success_mc_standard_error": 0.0016899493636946205,
+        "meets_team_certainty_target": false,
+        "portfolio_p5": 372767.5892231776,
+        "facility_p5": 0.0,
+        "portfolio_p10": 426307.4195170078,
+        "facility_p10": 0.0,
+        "portfolio_p25": 524149.97689659765,
+        "facility_p25": 52383.396370136266,
+        "portfolio_p50": 655958.6133993341,
+        "facility_p50": 184192.03287287272,
+        "portfolio_p75": 809371.077668719,
+        "facility_p75": 337604.49714225763,
+        "portfolio_p90": 973938.3945193989,
+        "facility_p90": 502171.81399293744,
+        "portfolio_p95": 1083836.1552281813,
+        "facility_p95": 612069.5747017199,
+        "facility_at_least_0": 1.0,
+        "facility_at_least_50000": 0.7539666666666667,
+        "facility_at_least_100000": 0.6627333333333333,
+        "facility_at_least_125000": 0.6155,
+        "facility_at_least_150000": 0.5671666666666667,
+        "facility_at_least_200000": 0.47,
+        "facility_positive": 0.8374333333333334
+      }
+    ],
+    "draft_audit": [
+      {
+        "strategy": "glide",
+        "median_difference_from_draft": 907.3677703805733,
+        "reserve_probability_difference_from_draft": -0.0011999999999999789,
+        "facility_median_difference_from_draft": 1140.7872439192142
+      },
+      {
+        "strategy": "constant_60_40",
+        "median_difference_from_draft": 1776.6206905711442,
+        "reserve_probability_difference_from_draft": 6.666666666665932e-05,
+        "facility_median_difference_from_draft": 1010.0401641096687
+      },
+      {
+        "strategy": "high_equity",
+        "median_difference_from_draft": 1958.6133993341355,
+        "reserve_probability_difference_from_draft": 0.0013666666666666272,
+        "facility_median_difference_from_draft": 2192.032872872718
+      }
+    ]
+  },
+  "ASSUMPTION": {
+    "stock_return": 0.08,
+    "stock_volatility": 0.16,
+    "bond_return": 0.04,
+    "bond_volatility": 0.06,
+    "correlation": 0.2,
+    "risk_free_rate": 0.035,
+    "reserve_yield": 0.04,
+    "reserve_yields": [
+      0.03,
+      0.04,
+      0.05
+    ],
+    "cushion": 50000,
+    "simulations": 30000,
+    "seed": 2026,
+    "distribution": "normal",
+    "funding_certainty_target": 0.95,
+    "facility_thresholds": [
+      0,
+      50000,
+      100000,
+      125000,
+      150000,
+      200000
+    ],
+    "inflation_rates": [
+      0.025,
+      0.04
+    ],
+    "pledge_rounding": 25000,
+    "pledge_low_quantile": 0.05,
+    "pledge_high_quantile": 0.5,
+    "methodology": "assumptions.md; beginning-year flows; no WInS gains; six growth periods"
+  },
+  "TEAM DECISION": {
+    "strategies": {
+      "glide": {
+        "2027": 0.6,
+        "2028": 0.6,
+        "2029": 0.6,
+        "2030": 0.6,
+        "2031": 0.4,
+        "2032": 0.2
+      },
+      "constant_60_40": {
+        "2027": 0.6,
+        "2028": 0.6,
+        "2029": 0.6,
+        "2030": 0.6,
+        "2031": 0.6,
+        "2032": 0.6
+      },
+      "high_equity": {
+        "2027": 0.9,
+        "2028": 0.9,
+        "2029": 0.9,
+        "2030": 0.9,
+        "2031": 0.9,
+        "2032": 0.9
+      }
+    },
+    "cushion": 50000,
+    "funding_certainty_target": 0.95
+  }
+}

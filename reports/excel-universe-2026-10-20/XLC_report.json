@@ -1,0 +1,463 @@
+{
+  "FACT": {
+    "ticker": "XLC",
+    "kind": "etf",
+    "provenance": {
+      "source": "Yahoo Finance via yfinance",
+      "retrieved_at": "2026-10-20T06:45:50.767387+00:00",
+      "cache_hit": true,
+      "first_price_date": "2021-10-11",
+      "last_price_date": "2026-10-19",
+      "price_basis": "adjusted total-return proxy; Close for technicals",
+      "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+      "synthetic": false,
+      "manual_values": {}
+    },
+    "provider_fields": {
+      "market_cap": null,
+      "pe": 16.152426,
+      "forward_pe": null,
+      "price_book": null,
+      "revenue_growth": null,
+      "eps_growth": null,
+      "profit_margin": null,
+      "return_on_equity": null,
+      "free_cash_flow": null,
+      "aum": 22528514048,
+      "inception": "2018-06-18",
+      "sector": null,
+      "country": null,
+      "currency": "USD",
+      "quote_type": "ETF",
+      "name": "State Street Communication Services Select Sector SPDR ETF",
+      "debt_equity": null,
+      "provider_expense_ratio_raw": 0.08,
+      "expense_ratio": null,
+      "holdings": {
+        "META": 0.2215855,
+        "GOOGL": 0.1163416,
+        "GOOG": 0.093324296,
+        "WBD": 0.0493856,
+        "DIS": 0.0448427,
+        "TTWO": 0.0437669,
+        "T": 0.043206703,
+        "APP": 0.0423991,
+        "VZ": 0.0410698,
+        "TMUS": 0.040953398
+      },
+      "holdings_complete": false,
+      "top10_concentration": 0.736875597,
+      "sectors": {
+        "realestate": 0.0,
+        "consumer_cyclical": 0.0,
+        "basic_materials": 0.0,
+        "consumer_defensive": 0.0,
+        "technology": 0.0,
+        "communication_services": 1.0,
+        "financial_services": 0.0,
+        "utilities": 0.0,
+        "industrials": 0.0,
+        "energy": 0.0,
+        "healthcare": 0.0
+      }
+    }
+  },
+  "CALCULATION": {
+    "metrics": {
+      "return_1y": -0.030193319763933912,
+      "return_3y": 0.19283088767139378,
+      "return_5y": 0.0727366400762186,
+      "volatility": 0.2105299298473852,
+      "beta": 1.015029083054886,
+      "max_drawdown": -0.4419608246134,
+      "downside_deviation": 0.14890976358955751,
+      "sharpe": 0.27686655662440735,
+      "sortino": 0.39143636614645155,
+      "var": 0.021146509904313358,
+      "cvar": 0.03098986084480367,
+      "calmar": 0.16457712092433557,
+      "skewness": 0.022941941808628893,
+      "excess_kurtosis": 3.8633736647987202,
+      "cornish_fisher_var": 0.020325838357134265,
+      "observations": 1254,
+      "sma20": 111.56449966430664,
+      "sma50": 111.87999954223633,
+      "sma200": 113.46554985046387,
+      "bollinger_middle": 111.56449966430664,
+      "bollinger_upper": 113.78765435021117,
+      "bollinger_lower": 109.3413449784021,
+      "rsi14": 44.95566251371843,
+      "last_close": 110.08999633789062,
+      "price_to_sma50": -0.015999313654537106,
+      "price_to_sma200": -0.02974958934250871,
+      "price_to_bollinger_upper": -0.03249612652124845,
+      "price_to_bollinger_lower": 0.006846919247576411,
+      "expense_ratio": null,
+      "aum": 22528514048,
+      "inception": "2018-06-18",
+      "holdings_count": null,
+      "top10_concentration": 0.736875597,
+      "client_alignment": null,
+      "history_years": 8.33949349760438,
+      "sectors": {
+        "realestate": 0.0,
+        "consumer_cyclical": 0.0,
+        "basic_materials": 0.0,
+        "consumer_defensive": 0.0,
+        "technology": 0.0,
+        "communication_services": 1.0,
+        "financial_services": 0.0,
+        "utilities": 0.0,
+        "industrials": 0.0,
+        "energy": 0.0,
+        "healthcare": 0.0
+      },
+      "sectors_largest_weight": 1.0,
+      "sectors_coverage": 1.0,
+      "geography": null,
+      "geography_largest_weight": null,
+      "geography_coverage": null,
+      "volatility_change": 0.0032447926142185612,
+      "portfolio_correlation": 0.7860255612854997,
+      "average_correlation": 0.6578848159402164,
+      "candidate_component_volatility": 0.01456988668247295,
+      "diversification_change": 0.0006699809011294633,
+      "sharpe_change": 0.001027198093087045
+    },
+    "strategy_rules": [
+      {
+        "rule": "expense_ratio_lt",
+        "value": null,
+        "limit": 0.0025,
+        "status": "UNKNOWN",
+        "reason": "Metric unavailable"
+      },
+      {
+        "rule": "history_years_gte",
+        "value": 8.33949349760438,
+        "limit": 5,
+        "status": "PASS",
+        "reason": "history_years must be gte 5"
+      },
+      {
+        "rule": "aum_gte",
+        "value": 22528514048,
+        "limit": null,
+        "status": "UNDEFINED",
+        "reason": "Team has not specified a numerical threshold"
+      },
+      {
+        "rule": "client_alignment_gte",
+        "value": null,
+        "limit": 1,
+        "status": "UNKNOWN",
+        "reason": "Metric unavailable"
+      }
+    ],
+    "score": {
+      "total": null,
+      "observed_score": 43.6874392092986,
+      "coverage": 0.7000000000000001,
+      "categories": {
+        "cost": {
+          "metric": "expense_ratio",
+          "weight": 0.25,
+          "good": 0,
+          "bad": 0.01,
+          "input": null,
+          "score": null,
+          "weighted_points": null,
+          "formula": "clip(100*(input-bad)/(good-bad),0,100)"
+        },
+        "diversification": {
+          "metric": "top10_concentration",
+          "weight": 0.2,
+          "good": 0.1,
+          "bad": 0.7,
+          "input": 0.736875597,
+          "score": 0.0,
+          "weighted_points": 0.0,
+          "formula": "clip(100*(input-bad)/(good-bad),0,100)"
+        },
+        "risk": {
+          "metric": "volatility",
+          "weight": 0.2,
+          "good": 0.05,
+          "bad": 0.35,
+          "input": 0.2105299298473852,
+          "score": 46.49002338420493,
+          "weighted_points": 9.298004676840987,
+          "formula": "clip(100*(input-bad)/(good-bad),0,100)"
+        },
+        "liquidity_stability": {
+          "metric": "aum",
+          "weight": 0.15,
+          "good": 10000000000,
+          "bad": 0,
+          "input": 22528514048,
+          "score": 100.0,
+          "weighted_points": 15.0,
+          "formula": "clip(100*(input-bad)/(good-bad),0,100)"
+        },
+        "portfolio_fit": {
+          "metric": "volatility_change",
+          "weight": 0.15,
+          "good": -0.02,
+          "bad": 0.02,
+          "input": 0.0032447926142185612,
+          "score": 41.888018464453594,
+          "weighted_points": 6.283202769668039,
+          "formula": "clip(100*(input-bad)/(good-bad),0,100)"
+        },
+        "client_alignment": {
+          "metric": "client_alignment",
+          "weight": 0.05,
+          "good": 5,
+          "bad": 1,
+          "input": null,
+          "score": null,
+          "weighted_points": null,
+          "formula": "clip(100*(input-bad)/(good-bad),0,100)"
+        }
+      },
+      "interpretation": "Illustrative team preference; not a recommendation or validated return predictor"
+    },
+    "portfolio_fit": {
+      "before": {
+        "annualized_historical_arithmetic_return": 0.06899865232833352,
+        "volatility": 0.10451919977516226,
+        "sharpe": 0.3309906452338223,
+        "diversification_ratio": 1.2341638536303403,
+        "weight_hhi": 0.25036,
+        "max_holding_weight": 0.4,
+        "component_volatility": {
+          "VT": 0.0377962123824726,
+          "VOO": 0.023917818347373797,
+          "ACWI": 0.011348084070416636,
+          "AAXJ": 0.007845724591372153,
+          "XLC": 0.005957348625924764,
+          "ESGV": 0.005251948659721818,
+          "EWT": 0.004446126756896324,
+          "GOVT": 0.007955936340984165
+        },
+        "weights": {
+          "VT": 0.24,
+          "VOO": 0.15,
+          "ACWI": 0.072,
+          "AAXJ": 0.048,
+          "XLC": 0.036,
+          "ESGV": 0.03,
+          "EWT": 0.024,
+          "GOVT": 0.4
+        }
+      },
+      "observations": 1254,
+      "period_start": "2021-10-20",
+      "period_end": "2026-10-19",
+      "before_exposures": {
+        "sectors": {
+          "weights": {
+            "realestate": 0.01017840003,
+            "consumer_cyclical": 0.046793399640000004,
+            "basic_materials": 0.01691939952,
+            "consumer_defensive": 0.022370399724000005,
+            "technology": 0.21671159519999997,
+            "communication_services": 0.08118660053999999,
+            "financial_services": 0.08149799966999999,
+            "utilities": 0.0105774,
+            "industrials": 0.049737000600000005,
+            "energy": 0.0186024,
+            "healthcare": 0.04545180015
+          },
+          "coverage": 0.600026395074,
+          "unmapped_weight": 0.399973604926
+        },
+        "geography": {
+          "weights": {},
+          "coverage": 0.0,
+          "unmapped_weight": 1.0
+        }
+      },
+      "after": {
+        "annualized_historical_arithmetic_return": 0.07018334329684948,
+        "volatility": 0.10776399238938082,
+        "sharpe": 0.33201784332690937,
+        "diversification_ratio": 1.2348338345314698,
+        "weight_hhi": 0.23186989999999996,
+        "max_holding_weight": 0.38,
+        "component_volatility": {
+          "VT": 0.03590663603476299,
+          "VOO": 0.02285964394537153,
+          "ACWI": 0.010784711701294834,
+          "AAXJ": 0.007330225459087515,
+          "XLC": 0.01456988668247295,
+          "ESGV": 0.005024535629694678,
+          "EWT": 0.004148942356141888,
+          "GOVT": 0.007139410580554423
+        },
+        "weights": {
+          "VT": 0.22799999999999998,
+          "VOO": 0.1425,
+          "ACWI": 0.06839999999999999,
+          "AAXJ": 0.0456,
+          "XLC": 0.0842,
+          "ESGV": 0.028499999999999998,
+          "EWT": 0.0228,
+          "GOVT": 0.38
+        }
+      },
+      "volatility_change": 0.0032447926142185612,
+      "diversification_change": 0.0006699809011294633,
+      "sharpe_change": 0.001027198093087045,
+      "candidate_correlation_with_holdings": {
+        "VT": 0.78169608502919,
+        "VOO": 0.8178889381206165,
+        "ACWI": 0.7854173414173089,
+        "AAXJ": 0.49258327187744183,
+        "XLC": 1.0,
+        "ESGV": 0.8289545457250486,
+        "EWT": 0.4777822828879324,
+        "GOVT": 0.07875606246419349
+      },
+      "average_correlation": 0.6578848159402164,
+      "weighted_average_correlation": 0.49432228290400076,
+      "portfolio_correlation": 0.7860255612854997,
+      "candidate_component_volatility": 0.01456988668247295,
+      "holdings_overlap": {
+        "VT": {
+          "overlap": 0.0445001,
+          "status": "partial holdings overlap LOWER BOUND",
+          "first_coverage": 0.736875597,
+          "second_coverage": 0.224507901
+        },
+        "VOO": {
+          "overlap": 0.079541001,
+          "status": "partial holdings overlap LOWER BOUND",
+          "first_coverage": 0.736875597,
+          "second_coverage": 0.391068094
+        },
+        "ACWI": {
+          "overlap": 0.050451101,
+          "status": "partial holdings overlap LOWER BOUND",
+          "first_coverage": 0.736875597,
+          "second_coverage": 0.2529501015
+        },
+        "AAXJ": {
+          "overlap": 0,
+          "status": "partial holdings overlap LOWER BOUND",
+          "first_coverage": 0.736875597,
+          "second_coverage": 0.436411115
+        },
+        "ESGV": {
+          "overlap": 0.0873508,
+          "status": "partial holdings overlap LOWER BOUND",
+          "first_coverage": 0.736875597,
+          "second_coverage": 0.426114493
+        },
+        "EWT": {
+          "overlap": 0,
+          "status": "partial holdings overlap LOWER BOUND",
+          "first_coverage": 0.736875597,
+          "second_coverage": 0.49292240000000004
+        },
+        "GOVT": {
+          "overlap": null,
+          "status": "unavailable"
+        }
+      },
+      "after_exposures": {
+        "sectors": {
+          "weights": {
+            "realestate": 0.009669480028500002,
+            "consumer_cyclical": 0.044453729658,
+            "basic_materials": 0.016073429543999998,
+            "consumer_defensive": 0.021251879737799996,
+            "technology": 0.20587601543999998,
+            "communication_services": 0.12712727051300002,
+            "financial_services": 0.0774230996865,
+            "utilities": 0.01004853,
+            "industrials": 0.04725015057,
+            "energy": 0.01767228,
+            "healthcare": 0.0431792101425
+          },
+          "coverage": 0.6200250753202999,
+          "unmapped_weight": 0.37997492467970007
+        },
+        "geography": {
+          "weights": {},
+          "coverage": 0.0,
+          "unmapped_weight": 1.0
+        }
+      }
+    }
+  },
+  "ASSUMPTION": {
+    "risk_free": 0.035,
+    "research": {
+      "benchmark": "VT",
+      "lookback_years": 5,
+      "cache_hours": 24,
+      "correlation_threshold": 0.9,
+      "candidate_weight": 0.05,
+      "min_observations": 60,
+      "var_confidence": 0.95
+    },
+    "score_anchors": {
+      "cost": {
+        "metric": "expense_ratio",
+        "weight": 0.25,
+        "good": 0,
+        "bad": 0.01
+      },
+      "diversification": {
+        "metric": "top10_concentration",
+        "weight": 0.2,
+        "good": 0.1,
+        "bad": 0.7
+      },
+      "risk": {
+        "metric": "volatility",
+        "weight": 0.2,
+        "good": 0.05,
+        "bad": 0.35
+      },
+      "liquidity_stability": {
+        "metric": "aum",
+        "weight": 0.15,
+        "good": 10000000000,
+        "bad": 0
+      },
+      "portfolio_fit": {
+        "metric": "volatility_change",
+        "weight": 0.15,
+        "good": -0.02,
+        "bad": 0.02
+      },
+      "client_alignment": {
+        "metric": "client_alignment",
+        "weight": 0.05,
+        "good": 5,
+        "bad": 1
+      }
+    },
+    "methodology": "assumptions.md; historical daily risk, total-return prices, no automatic buy/sell signals"
+  },
+  "TEAM DECISION": {
+    "role": "satellite",
+    "portfolio_status": "Configured weights; initial file is the draft example, verify actual positions",
+    "decision": "Pending team judgment"
+  },
+  "DATA QUALITY": {
+    "missing_metrics": [
+      "expense_ratio",
+      "holdings_count",
+      "client_alignment",
+      "geography",
+      "geography_largest_weight",
+      "geography_coverage"
+    ],
+    "warnings": [
+      "Expense ratio requires a verified decimal override; raw Yahoo field is not assumed to have reliable units."
+    ]
+  }
+}

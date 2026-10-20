@@ -1,0 +1,376 @@
+{
+  "FACT": {
+    "config_as_of": "2026-10-17",
+    "sources": [
+      {
+        "ticker": "VT",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:47.942792+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "ticker": "VOO",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:49.462003+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "ticker": "ACWI",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:50.031489+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "expense_ratio": {
+            "value": 0.0032,
+            "source": "https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf",
+            "as_of": "2026-10-10",
+            "note": "Manually verified public product page; prospectus fee, observation date"
+          },
+          "holdings_count": {
+            "value": 2196,
+            "source": "https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf",
+            "as_of": "2026-10-08",
+            "note": "Provider holdings date; retrieved 2026-10-10"
+          }
+        }
+      },
+      {
+        "ticker": "AAXJ",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:50.430484+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "expense_ratio": {
+            "value": 0.0072,
+            "source": "https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf",
+            "as_of": "2026-10-10",
+            "note": "Manually verified public product page; prospectus fee, observation date"
+          },
+          "holdings_count": {
+            "value": 950,
+            "source": "https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf",
+            "as_of": "2026-10-08",
+            "note": "Provider holdings date; retrieved 2026-10-10"
+          }
+        }
+      },
+      {
+        "ticker": "XLC",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:50.767387+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "ticker": "ESGV",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:51.159296+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "ticker": "EWT",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:51.651018+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "expense_ratio": {
+            "value": 0.0059,
+            "source": "https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf",
+            "as_of": "2026-10-10",
+            "note": "Manually verified public product page; prospectus fee, observation date"
+          },
+          "holdings_count": {
+            "value": 77,
+            "source": "https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf",
+            "as_of": "2026-10-08",
+            "note": "Provider holdings date; retrieved 2026-10-10"
+          }
+        }
+      },
+      {
+        "ticker": "GOVT",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:52.318897+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "effective_duration": {
+            "value": 5.69,
+            "source": "https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf",
+            "as_of": "2026-06-30",
+            "note": "iShares fact sheet \"Effective Duration\" field; fact sheet quarter-end date; retrieved 2026-10-16"
+          },
+          "weighted_avg_maturity": {
+            "value": 7.62,
+            "source": "https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf",
+            "as_of": "2026-06-30",
+            "note": "iShares fact sheet \"Weighted Avg Maturity\" field; fact sheet quarter-end date; retrieved 2026-10-16"
+          }
+        }
+      },
+      {
+        "ticker": "VWO",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T07:28:25.607484+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      }
+    ]
+  },
+  "CALCULATION": {
+    "scores": {
+      "etf_growth": [
+        {
+          "ticker": "VT",
+          "cost_score": null,
+          "diversification_score": 100.0,
+          "risk_score": 100.0,
+          "liquidity_score": 66.66666666666666,
+          "portfolio_fit_score": 83.33333333333334,
+          "client_alignment_score": null,
+          "total_score": null,
+          "observed_score": 91.02564102564105,
+          "coverage": 0.6499999999999999,
+          "sleeve": "growth"
+        },
+        {
+          "ticker": "VOO",
+          "cost_score": null,
+          "diversification_score": 66.66666666666666,
+          "risk_score": 83.33333333333334,
+          "liquidity_score": 100.0,
+          "portfolio_fit_score": 66.66666666666666,
+          "client_alignment_score": null,
+          "total_score": null,
+          "observed_score": 74.35897435897436,
+          "coverage": 0.6499999999999999,
+          "sleeve": "growth"
+        },
+        {
+          "ticker": "VWO",
+          "cost_score": null,
+          "diversification_score": 83.33333333333334,
+          "risk_score": 66.66666666666666,
+          "liquidity_score": 83.33333333333334,
+          "portfolio_fit_score": 100.0,
+          "client_alignment_score": null,
+          "total_score": null,
+          "observed_score": 84.61538461538463,
+          "coverage": 0.6499999999999999,
+          "sleeve": "growth"
+        },
+        {
+          "ticker": "XLC",
+          "cost_score": null,
+          "diversification_score": 0.0,
+          "risk_score": 33.33333333333333,
+          "liquidity_score": 50.0,
+          "portfolio_fit_score": 33.33333333333333,
+          "client_alignment_score": null,
+          "total_score": null,
+          "observed_score": 26.923076923076927,
+          "coverage": 0.6499999999999999,
+          "sleeve": "growth"
+        },
+        {
+          "ticker": "AAXJ",
+          "cost_score": 0.0,
+          "diversification_score": 33.33333333333333,
+          "risk_score": 16.666666666666664,
+          "liquidity_score": 0.0,
+          "portfolio_fit_score": 50.0,
+          "client_alignment_score": null,
+          "total_score": 27.777777777777775,
+          "observed_score": 27.777777777777775,
+          "coverage": 0.75,
+          "sleeve": "growth"
+        },
+        {
+          "ticker": "EWT",
+          "cost_score": 100.0,
+          "diversification_score": 16.666666666666664,
+          "risk_score": 0.0,
+          "liquidity_score": 16.666666666666664,
+          "portfolio_fit_score": 0.0,
+          "client_alignment_score": null,
+          "total_score": 17.77777777777778,
+          "observed_score": 17.77777777777778,
+          "coverage": 0.75,
+          "sleeve": "growth"
+        },
+        {
+          "ticker": "ESGV",
+          "cost_score": null,
+          "diversification_score": 50.0,
+          "risk_score": 50.0,
+          "liquidity_score": 33.33333333333333,
+          "portfolio_fit_score": 16.666666666666664,
+          "client_alignment_score": null,
+          "total_score": null,
+          "observed_score": 35.897435897435905,
+          "coverage": 0.6499999999999999,
+          "sleeve": "growth"
+        }
+      ],
+      "etf_bond": [
+        {
+          "ticker": "GOVT",
+          "cost_score": null,
+          "diversification_score": null,
+          "risk_score": null,
+          "liquidity_score": null,
+          "portfolio_fit_score": null,
+          "client_alignment_score": 100.0,
+          "total_score": null,
+          "observed_score": 100.0,
+          "coverage": 0.3,
+          "sleeve": "bond"
+        }
+      ]
+    },
+    "top_n_frequency_under_dirichlet_weights": {
+      "etf_growth": [
+        {
+          "ticker": "VT",
+          "base_score": 91.02564102564104,
+          "top5_frequency": 1.0,
+          "base_rank": 1.0
+        },
+        {
+          "ticker": "VOO",
+          "base_score": 74.35897435897435,
+          "top5_frequency": 1.0,
+          "base_rank": 3.0
+        },
+        {
+          "ticker": "VWO",
+          "base_score": 84.61538461538461,
+          "top5_frequency": 1.0,
+          "base_rank": 2.0
+        },
+        {
+          "ticker": "ESGV",
+          "base_score": 35.8974358974359,
+          "top5_frequency": 0.988,
+          "base_rank": 4.0
+        },
+        {
+          "ticker": "AAXJ",
+          "base_score": 27.777777777777775,
+          "top5_frequency": 0.562,
+          "base_rank": 5.0
+        },
+        {
+          "ticker": "XLC",
+          "base_score": 26.923076923076923,
+          "top5_frequency": 0.3926,
+          "base_rank": 6.0
+        },
+        {
+          "ticker": "EWT",
+          "base_score": 17.777777777777775,
+          "top5_frequency": 0.0574,
+          "base_rank": 7.0
+        }
+      ],
+      "etf_bond": "fewer than 2 securities; sensitivity not meaningful"
+    }
+  },
+  "ASSUMPTION": {
+    "method": {
+      "winsorize": [
+        0.01,
+        0.99
+      ],
+      "min_sector_size": 5,
+      "min_coverage": 0.75,
+      "financial_sectors": [
+        "financial_services",
+        "financials",
+        "financial"
+      ]
+    },
+    "weights": {
+      "stock": {
+        "risk": 0.2,
+        "quality": 0.25,
+        "valuation": 0.2,
+        "portfolio_fit": 0.25,
+        "technical": 0.1
+      },
+      "etf_growth": {
+        "cost": 0.1,
+        "diversification": 0.15,
+        "risk": 0.2,
+        "liquidity": 0.05,
+        "portfolio_fit": 0.25,
+        "client_alignment": 0.25
+      },
+      "etf_bond": {
+        "cost": 0.15,
+        "diversification": 0.1,
+        "risk": 0.2,
+        "liquidity": 0.1,
+        "portfolio_fit": 0.15,
+        "client_alignment": 0.3
+      }
+    },
+    "sensitivity": {
+      "draws": 5000,
+      "concentration": 50,
+      "top_n": 5,
+      "seed": 2026
+    },
+    "note": "Weights are team preferences; ranks are within sector; NaN never zero-filled."
+  },
+  "TEAM DECISION": {
+    "decision": "Pending team judgment; evidence only, no automatic buy/sell decision"
+  }
+}

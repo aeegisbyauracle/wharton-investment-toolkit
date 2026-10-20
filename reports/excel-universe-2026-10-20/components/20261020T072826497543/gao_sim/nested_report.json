@@ -1,0 +1,294 @@
+{
+  "FACT": {
+    "simulation_as_of": "2026-10-17",
+    "curve_as_of": "2026-10-17",
+    "curve_source": "ASSUMPTION - illustrative placeholder, replace with verified Treasury zero curve",
+    "seed": 2026,
+    "history_as_of": "2026-10-19",
+    "history_source": "Yahoo Finance via yfinance",
+    "history_months": 120
+  },
+  "CALCULATION": {
+    "summary": {
+      "as_of": "2026-10-17",
+      "outer_paths": 400,
+      "inner_paths": 1000,
+      "confidence_target": 0.95,
+      "share_of_states_meeting_target": 0.9975,
+      "floor_median": 225000.0,
+      "floor_low": 75000.0,
+      "floor_high": 400000.0,
+      "contribution_range_low_median_state": 231879.89542900294,
+      "contribution_range_high_median_state": 280403.5173101105,
+      "chosen_fraction_of_surplus": 0.5,
+      "rule": "floor moved into 2-year Treasuries at the 2031 curve; facility contribution = floor + fraction * surplus; rest = flexibility buffer"
+    },
+    "tradeoff": [
+      {
+        "fraction_of_surplus": 0.0,
+        "contribution_mean": 227812.5,
+        "contribution_p5": 75000.0,
+        "contribution_p95": 400000.0,
+        "buffer_mean": 66980.31627350433,
+        "buffer_p5": 10842.69685028324,
+        "buffer_p95": 117334.1613125695,
+        "p_buffer_at_least_cushion": 0.7116575
+      },
+      {
+        "fraction_of_surplus": 0.1,
+        "contribution_mean": 234510.53162735043,
+        "contribution_p5": 82022.79993354234,
+        "contribution_p95": 404827.40312608046,
+        "buffer_mean": 60282.28464615389,
+        "buffer_p5": 9758.427165254916,
+        "buffer_p95": 105600.74518131257,
+        "p_buffer_at_least_cushion": 0.649045
+      },
+      {
+        "fraction_of_surplus": 0.2,
+        "contribution_mean": 241208.5632547009,
+        "contribution_p5": 89045.59986708467,
+        "contribution_p95": 409654.806252161,
+        "buffer_mean": 53584.253018803465,
+        "buffer_p5": 8674.157480226593,
+        "buffer_p95": 93867.3290500556,
+        "p_buffer_at_least_cushion": 0.5629
+      },
+      {
+        "fraction_of_surplus": 0.3,
+        "contribution_mean": 247906.59488205131,
+        "contribution_p5": 96080.13730517312,
+        "contribution_p95": 414543.13359633955,
+        "buffer_mean": 46886.22139145303,
+        "buffer_p5": 7589.887795198268,
+        "buffer_p95": 82133.91291879865,
+        "p_buffer_at_least_cushion": 0.447835
+      },
+      {
+        "fraction_of_surplus": 0.4,
+        "contribution_mean": 254604.6265094017,
+        "contribution_p5": 102348.97589842284,
+        "contribution_p95": 420045.17726265476,
+        "buffer_mean": 40188.1897641026,
+        "buffer_p5": 6505.618110169944,
+        "buffer_p95": 70400.49678754169,
+        "p_buffer_at_least_cushion": 0.301915
+      },
+      {
+        "fraction_of_surplus": 0.5,
+        "contribution_mean": 261302.65813675217,
+        "contribution_p5": 108480.22846783043,
+        "contribution_p95": 426153.4328195092,
+        "buffer_mean": 33490.158136752165,
+        "buffer_p5": 5421.34842514162,
+        "buffer_p95": 58667.08065628475,
+        "p_buffer_at_least_cushion": 0.1403725
+      },
+      {
+        "fraction_of_surplus": 0.6,
+        "contribution_mean": 268000.6897641026,
+        "contribution_p5": 114715.16026864809,
+        "contribution_p95": 432607.33126659796,
+        "buffer_mean": 26792.126509401733,
+        "buffer_p5": 4337.078740113297,
+        "buffer_p95": 46933.6645250278,
+        "p_buffer_at_least_cushion": 0.030955
+      },
+      {
+        "fraction_of_surplus": 0.7,
+        "contribution_mean": 274698.721391453,
+        "contribution_p5": 121081.50249850431,
+        "contribution_p95": 439478.3842307177,
+        "buffer_mean": 20094.0948820513,
+        "buffer_p5": 3252.8090550849724,
+        "buffer_p95": 35200.24839377085,
+        "p_buffer_at_least_cushion": 0.00473
+      },
+      {
+        "fraction_of_surplus": 0.8,
+        "contribution_mean": 281396.7530188035,
+        "contribution_p5": 126188.32998430908,
+        "contribution_p95": 446827.9900237623,
+        "buffer_mean": 13396.06325470086,
+        "buffer_p5": 2168.539370056648,
+        "buffer_p95": 23466.832262513894,
+        "p_buffer_at_least_cushion": 0.0001425
+      },
+      {
+        "fraction_of_surplus": 0.9,
+        "contribution_mean": 288094.78464615386,
+        "contribution_p5": 131828.2642542418,
+        "contribution_p95": 454551.2089276071,
+        "buffer_mean": 6698.03162735043,
+        "buffer_p5": 1084.269685028324,
+        "buffer_p95": 11733.416131256947,
+        "p_buffer_at_least_cushion": 0.0
+      },
+      {
+        "fraction_of_surplus": 1.0,
+        "contribution_mean": 294792.81627350434,
+        "contribution_p5": 137413.94651546303,
+        "contribution_p95": 462605.9480131318,
+        "buffer_mean": 0.0,
+        "buffer_p5": 0.0,
+        "buffer_p95": 0.0,
+        "p_buffer_at_least_cushion": 0.0
+      }
+    ]
+  },
+  "ASSUMPTION": {
+    "simulation": {
+      "as_of": "2026-10-17",
+      "seed": 2026,
+      "simulations": 20000,
+      "start_year": 2027,
+      "end_year": 2033,
+      "history": {
+        "tickers": {
+          "equity": "VT",
+          "bond": "GOVT",
+          "yield10": "^TNX"
+        },
+        "lookback_years": 10,
+        "block_months": 6,
+        "demo": {
+          "as_of": "2026-10-09",
+          "months": 120,
+          "equity": {
+            "mean": 0.0065,
+            "vol": 0.045
+          },
+          "bond": {
+            "mean": 0.003,
+            "vol": 0.015
+          },
+          "equity_bond_corr": 0.15,
+          "dy10": {
+            "vol": 0.002
+          },
+          "bond_duration": 6.0
+        }
+      },
+      "curve_dynamics": {
+        "slope_sigma_annual": 0.004
+      },
+      "policies": {
+        "equity_weight": {
+          "2027": 0.6,
+          "2028": 0.6,
+          "2029": 0.6,
+          "2030": 0.6,
+          "2031": 0.4,
+          "2032": 0.2
+        },
+        "lock_order": "earliest"
+      },
+      "risk": {
+        "tail": 0.05,
+        "funding_certainty_target": 0.95
+      },
+      "nested": {
+        "from_year": 2031,
+        "outer_paths": 400,
+        "inner_paths": 1000,
+        "seed": 20310,
+        "floor_instrument_years": 2,
+        "floor_step": 25000,
+        "floor_max": 400000,
+        "confidence": 0.95,
+        "facility_fractions": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "chosen_fraction": 0.5,
+        "range_quantiles": [
+          0.05,
+          0.95
+        ],
+        "cushion": 50000
+      },
+      "stress": {
+        "as_of": "2026-10-17",
+        "baseline": {
+          "equity_return": 0.07,
+          "bond_return": 0.035
+        },
+        "scenarios": {
+          "crash_2008_style_2032": {
+            "year": 2032,
+            "equity": -0.37,
+            "bond": 0.05,
+            "level_shift": -0.015
+          },
+          "yields_2pct_2033": {
+            "curve_flat_2033": 0.02
+          },
+          "drawdown_2022_style_2032": {
+            "year": 2032,
+            "equity": -0.18,
+            "bond": -0.13,
+            "level_shift": 0.025
+          }
+        }
+      }
+    },
+    "liabilities": {
+      "as_of": "2026-10-17",
+      "base_year": 2026,
+      "inflation_rates": [
+        0.025,
+        0.04
+      ],
+      "contributions": {
+        "2027": 300000,
+        "2028": 150000
+      },
+      "liabilities": {
+        "first_year": 2033,
+        "count": 10,
+        "annual_payment": 50000
+      },
+      "curve": {
+        "as_of": "2026-10-17",
+        "source": "ASSUMPTION - illustrative placeholder, replace with verified Treasury zero curve",
+        "reference_year": 2027,
+        "maturities": [
+          0.5,
+          1,
+          2,
+          3,
+          5,
+          7,
+          10,
+          20,
+          30
+        ],
+        "rates": [
+          0.037,
+          0.0375,
+          0.038,
+          0.039,
+          0.04,
+          0.0415,
+          0.043,
+          0.047,
+          0.046
+        ],
+        "floor": 0.0
+      }
+    },
+    "rule": "floor moved into 2-year Treasuries at the 2031 curve; facility contribution = floor + fraction * surplus; rest = flexibility buffer"
+  },
+  "TEAM DECISION": {
+    "decision": "Pending team judgment; evidence only, no automatic buy/sell decision"
+  }
+}

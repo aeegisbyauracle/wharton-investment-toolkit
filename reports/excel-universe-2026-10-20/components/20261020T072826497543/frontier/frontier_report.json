@@ -1,0 +1,145 @@
+{
+  "FACT": {
+    "source": "Supplied Gao Case Study pages 2\u20134",
+    "retrieval_date": "2026-10-10 (local supplied files)",
+    "case": {
+      "contributions": {
+        "2027": 300000,
+        "2028": 150000
+      },
+      "valuation_year": 2033,
+      "payment_start": 2033,
+      "payment_count": 10,
+      "annual_payment": 50000
+    },
+    "missing_metrics": "No live market yield curve; all forward yields are assumptions"
+  },
+  "CALCULATION": [
+    {
+      "stock_weight": 0.0,
+      "expected_return": 0.04,
+      "volatility": 0.06,
+      "sharpe": 0.0833333333333333,
+      "reserve_success": 0.9793,
+      "reserve_cushion_success": 0.8913666666666666
+    },
+    {
+      "stock_weight": 0.1,
+      "expected_return": 0.044000000000000004,
+      "volatility": 0.05930935845210265,
+      "sharpe": 0.15174670970801793,
+      "reserve_success": 0.9871,
+      "reserve_cushion_success": 0.9217
+    },
+    {
+      "stock_weight": 0.2,
+      "expected_return": 0.048,
+      "volatility": 0.06278853398511547,
+      "sharpe": 0.20704417152153534,
+      "reserve_success": 0.9879333333333333,
+      "reserve_cushion_success": 0.9312333333333334
+    },
+    {
+      "stock_weight": 0.30000000000000004,
+      "expected_return": 0.052000000000000005,
+      "volatility": 0.06981690339738651,
+      "sharpe": 0.24349404188322066,
+      "reserve_success": 0.9844,
+      "reserve_cushion_success": 0.9281
+    },
+    {
+      "stock_weight": 0.4,
+      "expected_return": 0.056,
+      "volatility": 0.079458165093337,
+      "sharpe": 0.26429001947543035,
+      "reserve_success": 0.9766,
+      "reserve_cushion_success": 0.9159
+    },
+    {
+      "stock_weight": 0.5,
+      "expected_return": 0.06,
+      "volatility": 0.09088454214001411,
+      "sharpe": 0.2750742800847884,
+      "reserve_success": 0.9650666666666666,
+      "reserve_cushion_success": 0.9011333333333333
+    },
+    {
+      "stock_weight": 0.6000000000000001,
+      "expected_return": 0.064,
+      "volatility": 0.10350652153366957,
+      "sharpe": 0.28017558285510163,
+      "reserve_success": 0.9510666666666666,
+      "reserve_cushion_success": 0.8854
+    },
+    {
+      "stock_weight": 0.7000000000000001,
+      "expected_return": 0.068,
+      "volatility": 0.1169375901923757,
+      "sharpe": 0.28220181334087036,
+      "reserve_success": 0.9350666666666667,
+      "reserve_cushion_success": 0.8692333333333333
+    },
+    {
+      "stock_weight": 0.8,
+      "expected_return": 0.072,
+      "volatility": 0.1309289883868351,
+      "sharpe": 0.2825959358265411,
+      "reserve_success": 0.9200333333333334,
+      "reserve_cushion_success": 0.8537666666666667
+    },
+    {
+      "stock_weight": 0.9,
+      "expected_return": 0.07600000000000001,
+      "volatility": 0.1453189595338475,
+      "sharpe": 0.28213799583701493,
+      "reserve_success": 0.9053666666666667,
+      "reserve_cushion_success": 0.8374333333333334
+    },
+    {
+      "stock_weight": 1.0,
+      "expected_return": 0.08,
+      "volatility": 0.16,
+      "sharpe": 0.28125,
+      "reserve_success": 0.8889,
+      "reserve_cushion_success": 0.822
+    }
+  ],
+  "ASSUMPTION": {
+    "stock_return": 0.08,
+    "stock_volatility": 0.16,
+    "bond_return": 0.04,
+    "bond_volatility": 0.06,
+    "correlation": 0.2,
+    "risk_free_rate": 0.035,
+    "reserve_yield": 0.04,
+    "reserve_yields": [
+      0.03,
+      0.04,
+      0.05
+    ],
+    "cushion": 50000,
+    "simulations": 30000,
+    "seed": 2026,
+    "distribution": "normal",
+    "funding_certainty_target": 0.95,
+    "facility_thresholds": [
+      0,
+      50000,
+      100000,
+      125000,
+      150000,
+      200000
+    ],
+    "inflation_rates": [
+      0.025,
+      0.04
+    ],
+    "pledge_rounding": 25000,
+    "pledge_low_quantile": 0.05,
+    "pledge_high_quantile": 0.5,
+    "methodology": "assumptions.md; beginning-year flows; no WInS gains; six growth periods"
+  },
+  "TEAM DECISION": {
+    "interpretation": "Highest Sharpe is not automatically suitable. Compare reserve funding probability and flexibility; opportunity set includes dominated allocations."
+  }
+}

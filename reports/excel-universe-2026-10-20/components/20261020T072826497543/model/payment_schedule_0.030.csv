@@ -1,0 +1,11 @@
+year,years_from_valuation,payment,assumed_spot_yield,present_value,instrument
+2033,0,50000,0.03,50000.0,Immediate cash
+2034,1,50000,0.03,48543.689320388345,Idealized zero-coupon Treasury maturity
+2035,2,50000,0.03,47129.79545668772,Idealized zero-coupon Treasury maturity
+2036,3,50000,0.03,45757.08296765798,Idealized zero-coupon Treasury maturity
+2037,4,50000,0.03,44424.35239578444,Idealized zero-coupon Treasury maturity
+2038,5,50000,0.03,43130.439219208194,Idealized zero-coupon Treasury maturity
+2039,6,50000,0.03,41874.21283418271,Idealized zero-coupon Treasury maturity
+2040,7,50000,0.03,40654.57556716768,Idealized zero-coupon Treasury maturity
+2041,8,50000,0.03,39470.46171569677,Idealized zero-coupon Treasury maturity
+2042,9,50000,0.03,38320.83661718133,Idealized zero-coupon Treasury maturity

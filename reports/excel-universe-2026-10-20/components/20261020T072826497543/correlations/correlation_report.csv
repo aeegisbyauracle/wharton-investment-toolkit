@@ -1,0 +1,377 @@
+section,metric,value
+FACT,sources.0.ticker,VT
+FACT,sources.0.source,Yahoo Finance via yfinance
+FACT,sources.0.retrieved_at,2026-10-20T06:45:47.942792+00:00
+FACT,sources.0.cache_hit,True
+FACT,sources.0.first_price_date,2021-10-11
+FACT,sources.0.last_price_date,2026-10-19
+FACT,sources.0.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.0.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.0.synthetic,False
+FACT,sources.1.ticker,VOO
+FACT,sources.1.source,Yahoo Finance via yfinance
+FACT,sources.1.retrieved_at,2026-10-20T06:45:49.462003+00:00
+FACT,sources.1.cache_hit,True
+FACT,sources.1.first_price_date,2021-10-11
+FACT,sources.1.last_price_date,2026-10-19
+FACT,sources.1.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.1.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.1.synthetic,False
+FACT,sources.2.ticker,ACWI
+FACT,sources.2.source,Yahoo Finance via yfinance
+FACT,sources.2.retrieved_at,2026-10-20T06:45:50.031489+00:00
+FACT,sources.2.cache_hit,True
+FACT,sources.2.first_price_date,2021-10-11
+FACT,sources.2.last_price_date,2026-10-19
+FACT,sources.2.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.2.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.2.synthetic,False
+FACT,sources.2.manual_values.expense_ratio.value,0.0032
+FACT,sources.2.manual_values.expense_ratio.source,https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf
+FACT,sources.2.manual_values.expense_ratio.as_of,2026-10-10
+FACT,sources.2.manual_values.expense_ratio.note,"Manually verified public product page; prospectus fee, observation date"
+FACT,sources.2.manual_values.holdings_count.value,2196
+FACT,sources.2.manual_values.holdings_count.source,https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf
+FACT,sources.2.manual_values.holdings_count.as_of,2026-10-08
+FACT,sources.2.manual_values.holdings_count.note,Provider holdings date; retrieved 2026-10-10
+FACT,sources.3.ticker,AAXJ
+FACT,sources.3.source,Yahoo Finance via yfinance
+FACT,sources.3.retrieved_at,2026-10-20T06:45:50.430484+00:00
+FACT,sources.3.cache_hit,True
+FACT,sources.3.first_price_date,2021-10-11
+FACT,sources.3.last_price_date,2026-10-19
+FACT,sources.3.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.3.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.3.synthetic,False
+FACT,sources.3.manual_values.expense_ratio.value,0.0072
+FACT,sources.3.manual_values.expense_ratio.source,https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf
+FACT,sources.3.manual_values.expense_ratio.as_of,2026-10-10
+FACT,sources.3.manual_values.expense_ratio.note,"Manually verified public product page; prospectus fee, observation date"
+FACT,sources.3.manual_values.holdings_count.value,950
+FACT,sources.3.manual_values.holdings_count.source,https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf
+FACT,sources.3.manual_values.holdings_count.as_of,2026-10-08
+FACT,sources.3.manual_values.holdings_count.note,Provider holdings date; retrieved 2026-10-10
+FACT,sources.4.ticker,XLC
+FACT,sources.4.source,Yahoo Finance via yfinance
+FACT,sources.4.retrieved_at,2026-10-20T06:45:50.767387+00:00
+FACT,sources.4.cache_hit,True
+FACT,sources.4.first_price_date,2021-10-11
+FACT,sources.4.last_price_date,2026-10-19
+FACT,sources.4.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.4.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.4.synthetic,False
+FACT,sources.5.ticker,ESGV
+FACT,sources.5.source,Yahoo Finance via yfinance
+FACT,sources.5.retrieved_at,2026-10-20T06:45:51.159296+00:00
+FACT,sources.5.cache_hit,True
+FACT,sources.5.first_price_date,2021-10-11
+FACT,sources.5.last_price_date,2026-10-19
+FACT,sources.5.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.5.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.5.synthetic,False
+FACT,sources.6.ticker,EWT
+FACT,sources.6.source,Yahoo Finance via yfinance
+FACT,sources.6.retrieved_at,2026-10-20T06:45:51.651018+00:00
+FACT,sources.6.cache_hit,True
+FACT,sources.6.first_price_date,2021-10-11
+FACT,sources.6.last_price_date,2026-10-19
+FACT,sources.6.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.6.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.6.synthetic,False
+FACT,sources.6.manual_values.expense_ratio.value,0.0059
+FACT,sources.6.manual_values.expense_ratio.source,https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf
+FACT,sources.6.manual_values.expense_ratio.as_of,2026-10-10
+FACT,sources.6.manual_values.expense_ratio.note,"Manually verified public product page; prospectus fee, observation date"
+FACT,sources.6.manual_values.holdings_count.value,77
+FACT,sources.6.manual_values.holdings_count.source,https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf
+FACT,sources.6.manual_values.holdings_count.as_of,2026-10-08
+FACT,sources.6.manual_values.holdings_count.note,Provider holdings date; retrieved 2026-10-10
+FACT,sources.7.ticker,GOVT
+FACT,sources.7.source,Yahoo Finance via yfinance
+FACT,sources.7.retrieved_at,2026-10-20T06:45:52.318897+00:00
+FACT,sources.7.cache_hit,True
+FACT,sources.7.first_price_date,2021-10-11
+FACT,sources.7.last_price_date,2026-10-19
+FACT,sources.7.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.7.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.7.synthetic,False
+FACT,sources.7.manual_values.effective_duration.value,5.69
+FACT,sources.7.manual_values.effective_duration.source,https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf
+FACT,sources.7.manual_values.effective_duration.as_of,2026-06-30
+FACT,sources.7.manual_values.effective_duration.note,"iShares fact sheet ""Effective Duration"" field; fact sheet quarter-end date; retrieved 2026-10-16"
+FACT,sources.7.manual_values.weighted_avg_maturity.value,7.62
+FACT,sources.7.manual_values.weighted_avg_maturity.source,https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf
+FACT,sources.7.manual_values.weighted_avg_maturity.as_of,2026-06-30
+FACT,sources.7.manual_values.weighted_avg_maturity.note,"iShares fact sheet ""Weighted Avg Maturity"" field; fact sheet quarter-end date; retrieved 2026-10-16"
+FACT,sources.8.ticker,AAPL
+FACT,sources.8.source,Yahoo Finance via yfinance
+FACT,sources.8.retrieved_at,2026-10-20T06:45:52.585098+00:00
+FACT,sources.8.cache_hit,True
+FACT,sources.8.first_price_date,2021-10-11
+FACT,sources.8.last_price_date,2026-10-19
+FACT,sources.8.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.8.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.8.synthetic,False
+CALCULATION,pairs.0.first,VT
+CALCULATION,pairs.0.second,VOO
+CALCULATION,pairs.0.correlation,0.9693173453114369
+CALCULATION,pairs.0.potential_duplication,True
+CALCULATION,pairs.0.overlap,0.2082621
+CALCULATION,pairs.0.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.0.first_coverage,0.224507901
+CALCULATION,pairs.0.second_coverage,0.391068094
+CALCULATION,pairs.1.first,VT
+CALCULATION,pairs.1.second,ACWI
+CALCULATION,pairs.1.correlation,0.9980657086268726
+CALCULATION,pairs.1.potential_duplication,True
+CALCULATION,pairs.1.overlap,0.224507901
+CALCULATION,pairs.1.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.1.first_coverage,0.224507901
+CALCULATION,pairs.1.second_coverage,0.2529501015
+CALCULATION,pairs.2.first,VT
+CALCULATION,pairs.2.second,AAXJ
+CALCULATION,pairs.2.correlation,0.7761643639131696
+CALCULATION,pairs.2.potential_duplication,False
+CALCULATION,pairs.2.overlap,0.016245801
+CALCULATION,pairs.2.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.2.first_coverage,0.224507901
+CALCULATION,pairs.2.second_coverage,0.436411115
+CALCULATION,pairs.3.first,VT
+CALCULATION,pairs.3.second,XLC
+CALCULATION,pairs.3.correlation,0.7817761419745539
+CALCULATION,pairs.3.potential_duplication,False
+CALCULATION,pairs.3.overlap,0.0445001
+CALCULATION,pairs.3.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.3.first_coverage,0.224507901
+CALCULATION,pairs.3.second_coverage,0.736875597
+CALCULATION,pairs.4.first,VT
+CALCULATION,pairs.4.second,ESGV
+CALCULATION,pairs.4.correlation,0.965389428626956
+CALCULATION,pairs.4.potential_duplication,True
+CALCULATION,pairs.4.overlap,0.2082621
+CALCULATION,pairs.4.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.4.first_coverage,0.224507901
+CALCULATION,pairs.4.second_coverage,0.426114493
+CALCULATION,pairs.5.first,VT
+CALCULATION,pairs.5.second,EWT
+CALCULATION,pairs.5.correlation,0.7638112482591983
+CALCULATION,pairs.5.potential_duplication,False
+CALCULATION,pairs.5.overlap,0.016245801
+CALCULATION,pairs.5.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.5.first_coverage,0.224507901
+CALCULATION,pairs.5.second_coverage,0.49292240000000004
+CALCULATION,pairs.6.first,VT
+CALCULATION,pairs.6.second,GOVT
+CALCULATION,pairs.6.correlation,0.116568347768697
+CALCULATION,pairs.6.potential_duplication,False
+CALCULATION,pairs.6.overlap,
+CALCULATION,pairs.6.status,unavailable
+CALCULATION,pairs.7.first,VT
+CALCULATION,pairs.7.second,AAPL
+CALCULATION,pairs.7.correlation,0.6619315668965441
+CALCULATION,pairs.7.potential_duplication,False
+CALCULATION,pairs.7.overlap,
+CALCULATION,pairs.7.status,unavailable
+CALCULATION,pairs.8.first,VOO
+CALCULATION,pairs.8.second,ACWI
+CALCULATION,pairs.8.correlation,0.9722315890388211
+CALCULATION,pairs.8.potential_duplication,True
+CALCULATION,pairs.8.overlap,0.2343494015
+CALCULATION,pairs.8.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.8.first_coverage,0.391068094
+CALCULATION,pairs.8.second_coverage,0.2529501015
+CALCULATION,pairs.9.first,VOO
+CALCULATION,pairs.9.second,AAXJ
+CALCULATION,pairs.9.correlation,0.6564329791372931
+CALCULATION,pairs.9.potential_duplication,False
+CALCULATION,pairs.9.overlap,0
+CALCULATION,pairs.9.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.9.first_coverage,0.391068094
+CALCULATION,pairs.9.second_coverage,0.436411115
+CALCULATION,pairs.10.first,VOO
+CALCULATION,pairs.10.second,XLC
+CALCULATION,pairs.10.correlation,0.817957899002529
+CALCULATION,pairs.10.potential_duplication,False
+CALCULATION,pairs.10.overlap,0.079541001
+CALCULATION,pairs.10.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.10.first_coverage,0.391068094
+CALCULATION,pairs.10.second_coverage,0.736875597
+CALCULATION,pairs.11.first,VOO
+CALCULATION,pairs.11.second,ESGV
+CALCULATION,pairs.11.correlation,0.9931509636555809
+CALCULATION,pairs.11.potential_duplication,True
+CALCULATION,pairs.11.overlap,0.391068094
+CALCULATION,pairs.11.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.11.first_coverage,0.391068094
+CALCULATION,pairs.11.second_coverage,0.426114493
+CALCULATION,pairs.12.first,VOO
+CALCULATION,pairs.12.second,EWT
+CALCULATION,pairs.12.correlation,0.6908929007687961
+CALCULATION,pairs.12.potential_duplication,False
+CALCULATION,pairs.12.overlap,0
+CALCULATION,pairs.12.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.12.first_coverage,0.391068094
+CALCULATION,pairs.12.second_coverage,0.49292240000000004
+CALCULATION,pairs.13.first,VOO
+CALCULATION,pairs.13.second,GOVT
+CALCULATION,pairs.13.correlation,0.07616920399429022
+CALCULATION,pairs.13.potential_duplication,False
+CALCULATION,pairs.13.overlap,
+CALCULATION,pairs.13.status,unavailable
+CALCULATION,pairs.14.first,VOO
+CALCULATION,pairs.14.second,AAPL
+CALCULATION,pairs.14.correlation,0.7118468289370613
+CALCULATION,pairs.14.potential_duplication,False
+CALCULATION,pairs.14.overlap,
+CALCULATION,pairs.14.status,unavailable
+CALCULATION,pairs.15.first,ACWI
+CALCULATION,pairs.15.second,AAXJ
+CALCULATION,pairs.15.correlation,0.7753380120706482
+CALCULATION,pairs.15.potential_duplication,False
+CALCULATION,pairs.15.overlap,0.0186007
+CALCULATION,pairs.15.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.15.first_coverage,0.2529501015
+CALCULATION,pairs.15.second_coverage,0.436411115
+CALCULATION,pairs.16.first,ACWI
+CALCULATION,pairs.16.second,XLC
+CALCULATION,pairs.16.correlation,0.7855089369134061
+CALCULATION,pairs.16.potential_duplication,False
+CALCULATION,pairs.16.overlap,0.050451101
+CALCULATION,pairs.16.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.16.first_coverage,0.2529501015
+CALCULATION,pairs.16.second_coverage,0.736875597
+CALCULATION,pairs.17.first,ACWI
+CALCULATION,pairs.17.second,ESGV
+CALCULATION,pairs.17.correlation,0.967723387111381
+CALCULATION,pairs.17.potential_duplication,True
+CALCULATION,pairs.17.overlap,0.2343494015
+CALCULATION,pairs.17.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.17.first_coverage,0.2529501015
+CALCULATION,pairs.17.second_coverage,0.426114493
+CALCULATION,pairs.18.first,ACWI
+CALCULATION,pairs.18.second,EWT
+CALCULATION,pairs.18.correlation,0.7613313156344425
+CALCULATION,pairs.18.potential_duplication,False
+CALCULATION,pairs.18.overlap,0.0186007
+CALCULATION,pairs.18.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.18.first_coverage,0.2529501015
+CALCULATION,pairs.18.second_coverage,0.49292240000000004
+CALCULATION,pairs.19.first,ACWI
+CALCULATION,pairs.19.second,GOVT
+CALCULATION,pairs.19.correlation,0.11522159700150056
+CALCULATION,pairs.19.potential_duplication,False
+CALCULATION,pairs.19.overlap,
+CALCULATION,pairs.19.status,unavailable
+CALCULATION,pairs.20.first,ACWI
+CALCULATION,pairs.20.second,AAPL
+CALCULATION,pairs.20.correlation,0.6700185635168605
+CALCULATION,pairs.20.potential_duplication,False
+CALCULATION,pairs.20.overlap,
+CALCULATION,pairs.20.status,unavailable
+CALCULATION,pairs.21.first,AAXJ
+CALCULATION,pairs.21.second,XLC
+CALCULATION,pairs.21.correlation,0.492877047581538
+CALCULATION,pairs.21.potential_duplication,False
+CALCULATION,pairs.21.overlap,0
+CALCULATION,pairs.21.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.21.first_coverage,0.436411115
+CALCULATION,pairs.21.second_coverage,0.736875597
+CALCULATION,pairs.22.first,AAXJ
+CALCULATION,pairs.22.second,ESGV
+CALCULATION,pairs.22.correlation,0.6649145561816929
+CALCULATION,pairs.22.potential_duplication,False
+CALCULATION,pairs.22.overlap,0
+CALCULATION,pairs.22.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.22.first_coverage,0.436411115
+CALCULATION,pairs.22.second_coverage,0.426114493
+CALCULATION,pairs.23.first,AAXJ
+CALCULATION,pairs.23.second,EWT
+CALCULATION,pairs.23.correlation,0.833212532990088
+CALCULATION,pairs.23.potential_duplication,False
+CALCULATION,pairs.23.overlap,0.204303211
+CALCULATION,pairs.23.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.23.first_coverage,0.436411115
+CALCULATION,pairs.23.second_coverage,0.49292240000000004
+CALCULATION,pairs.24.first,AAXJ
+CALCULATION,pairs.24.second,GOVT
+CALCULATION,pairs.24.correlation,0.11352804346023171
+CALCULATION,pairs.24.potential_duplication,False
+CALCULATION,pairs.24.overlap,
+CALCULATION,pairs.24.status,unavailable
+CALCULATION,pairs.25.first,AAXJ
+CALCULATION,pairs.25.second,AAPL
+CALCULATION,pairs.25.correlation,0.4004811857212702
+CALCULATION,pairs.25.potential_duplication,False
+CALCULATION,pairs.25.overlap,
+CALCULATION,pairs.25.status,unavailable
+CALCULATION,pairs.26.first,XLC
+CALCULATION,pairs.26.second,ESGV
+CALCULATION,pairs.26.correlation,0.8290003379047779
+CALCULATION,pairs.26.potential_duplication,False
+CALCULATION,pairs.26.overlap,0.0873508
+CALCULATION,pairs.26.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.26.first_coverage,0.736875597
+CALCULATION,pairs.26.second_coverage,0.426114493
+CALCULATION,pairs.27.first,XLC
+CALCULATION,pairs.27.second,EWT
+CALCULATION,pairs.27.correlation,0.4780645464610461
+CALCULATION,pairs.27.potential_duplication,False
+CALCULATION,pairs.27.overlap,0
+CALCULATION,pairs.27.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.27.first_coverage,0.736875597
+CALCULATION,pairs.27.second_coverage,0.49292240000000004
+CALCULATION,pairs.28.first,XLC
+CALCULATION,pairs.28.second,GOVT
+CALCULATION,pairs.28.correlation,0.07827852588638674
+CALCULATION,pairs.28.potential_duplication,False
+CALCULATION,pairs.28.overlap,
+CALCULATION,pairs.28.status,unavailable
+CALCULATION,pairs.29.first,XLC
+CALCULATION,pairs.29.second,AAPL
+CALCULATION,pairs.29.correlation,0.6067775656324618
+CALCULATION,pairs.29.potential_duplication,False
+CALCULATION,pairs.29.overlap,
+CALCULATION,pairs.29.status,unavailable
+CALCULATION,pairs.30.first,ESGV
+CALCULATION,pairs.30.second,EWT
+CALCULATION,pairs.30.correlation,0.6964019916612417
+CALCULATION,pairs.30.potential_duplication,False
+CALCULATION,pairs.30.overlap,0
+CALCULATION,pairs.30.status,partial holdings overlap LOWER BOUND
+CALCULATION,pairs.30.first_coverage,0.426114493
+CALCULATION,pairs.30.second_coverage,0.49292240000000004
+CALCULATION,pairs.31.first,ESGV
+CALCULATION,pairs.31.second,GOVT
+CALCULATION,pairs.31.correlation,0.08939785159138072
+CALCULATION,pairs.31.potential_duplication,False
+CALCULATION,pairs.31.overlap,
+CALCULATION,pairs.31.status,unavailable
+CALCULATION,pairs.32.first,ESGV
+CALCULATION,pairs.32.second,AAPL
+CALCULATION,pairs.32.correlation,0.7107698194953711
+CALCULATION,pairs.32.potential_duplication,False
+CALCULATION,pairs.32.overlap,
+CALCULATION,pairs.32.status,unavailable
+CALCULATION,pairs.33.first,EWT
+CALCULATION,pairs.33.second,GOVT
+CALCULATION,pairs.33.correlation,0.09459205131316227
+CALCULATION,pairs.33.potential_duplication,False
+CALCULATION,pairs.33.overlap,
+CALCULATION,pairs.33.status,unavailable
+CALCULATION,pairs.34.first,EWT
+CALCULATION,pairs.34.second,AAPL
+CALCULATION,pairs.34.correlation,0.423165618908949
+CALCULATION,pairs.34.potential_duplication,False
+CALCULATION,pairs.34.overlap,
+CALCULATION,pairs.34.status,unavailable
+CALCULATION,pairs.35.first,GOVT
+CALCULATION,pairs.35.second,AAPL
+CALCULATION,pairs.35.correlation,0.06052674525688539
+CALCULATION,pairs.35.potential_duplication,False
+CALCULATION,pairs.35.overlap,
+CALCULATION,pairs.35.status,unavailable
+CALCULATION,observations,1255
+CALCULATION,start,2021-10-19 00:00:00
+CALCULATION,end,2026-10-19 00:00:00
+ASSUMPTION,threshold,0.9
+TEAM DECISION,interpretation,High correlation flags potential duplication to investigate; partial holdings overlap is a lower bound

@@ -1,0 +1,272 @@
+{
+  "FACT": {
+    "sources": [
+      {
+        "ticker": "VT",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:47.942792+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "ticker": "VOO",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:49.462003+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "ticker": "ACWI",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:50.031489+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "expense_ratio": {
+            "value": 0.0032,
+            "source": "https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf",
+            "as_of": "2026-10-10",
+            "note": "Manually verified public product page; prospectus fee, observation date"
+          },
+          "holdings_count": {
+            "value": 2196,
+            "source": "https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf",
+            "as_of": "2026-10-08",
+            "note": "Provider holdings date; retrieved 2026-10-10"
+          }
+        }
+      },
+      {
+        "ticker": "AAXJ",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:50.430484+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "expense_ratio": {
+            "value": 0.0072,
+            "source": "https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf",
+            "as_of": "2026-10-10",
+            "note": "Manually verified public product page; prospectus fee, observation date"
+          },
+          "holdings_count": {
+            "value": 950,
+            "source": "https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf",
+            "as_of": "2026-10-08",
+            "note": "Provider holdings date; retrieved 2026-10-10"
+          }
+        }
+      },
+      {
+        "ticker": "XLC",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:50.767387+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "ticker": "ESGV",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:51.159296+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "ticker": "EWT",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:51.651018+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "expense_ratio": {
+            "value": 0.0059,
+            "source": "https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf",
+            "as_of": "2026-10-10",
+            "note": "Manually verified public product page; prospectus fee, observation date"
+          },
+          "holdings_count": {
+            "value": 77,
+            "source": "https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf",
+            "as_of": "2026-10-08",
+            "note": "Provider holdings date; retrieved 2026-10-10"
+          }
+        }
+      },
+      {
+        "ticker": "GOVT",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:52.318897+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "effective_duration": {
+            "value": 5.69,
+            "source": "https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf",
+            "as_of": "2026-06-30",
+            "note": "iShares fact sheet \"Effective Duration\" field; fact sheet quarter-end date; retrieved 2026-10-16"
+          },
+          "weighted_avg_maturity": {
+            "value": 7.62,
+            "source": "https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf",
+            "as_of": "2026-06-30",
+            "note": "iShares fact sheet \"Weighted Avg Maturity\" field; fact sheet quarter-end date; retrieved 2026-10-16"
+          }
+        }
+      }
+    ],
+    "period_start": "2021-10-19",
+    "period_end": "2026-10-19",
+    "observations": 1255
+  },
+  "CALCULATION": {
+    "summary": {
+      "rebalanced": {
+        "start_value": 10000.0,
+        "final_value": 13612.611683071565,
+        "total_return": 0.3612611683071565,
+        "cagr": 0.06363338113647421,
+        "max_drawdown": -0.22217747697997214,
+        "volatility": 0.10430138619643875,
+        "sharpe": 0.3165081164744819,
+        "sortino": 0.4516520191497949
+      },
+      "buy_and_hold": {
+        "start_value": 10000.0,
+        "final_value": 13964.377236682534,
+        "total_return": 0.39643772366825347,
+        "cagr": 0.06907527492674803,
+        "max_drawdown": -0.22159502226554462,
+        "volatility": 0.10851881109017361,
+        "sharpe": 0.3555901388281917,
+        "sortino": 0.5077993894102186
+      }
+    },
+    "rebalance_frequency": "Q",
+    "rebalance_count": 20,
+    "rebalance_dates": [
+      "2022-01-03",
+      "2022-04-01",
+      "2022-07-01",
+      "2022-10-03",
+      "2023-01-03",
+      "2023-04-03",
+      "2023-07-03",
+      "2023-10-02",
+      "2024-01-02",
+      "2024-04-01",
+      "2024-07-01",
+      "2024-10-01",
+      "2025-01-02",
+      "2025-04-01",
+      "2025-07-01",
+      "2025-10-01",
+      "2026-01-02",
+      "2026-04-01",
+      "2026-07-01",
+      "2026-10-01"
+    ]
+  },
+  "ASSUMPTION": {
+    "weights": {
+      "VT": 0.24,
+      "VOO": 0.15,
+      "ACWI": 0.072,
+      "AAXJ": 0.048,
+      "XLC": 0.036,
+      "ESGV": 0.03,
+      "EWT": 0.024,
+      "GOVT": 0.4
+    },
+    "methodology": "Target weights allocated at window start; portfolio drifts with realized daily returns and resets to target weights at each calendar rebalance date. No forecast, no automatic buy/sell signal \u2014 mechanical calendar rebalancing against historical market data only.",
+    "risk_free_rate": 0.035
+  },
+  "TEAM DECISION": {
+    "configured_portfolio": [
+      {
+        "ticker": "VT",
+        "weight": 0.24,
+        "kind": "etf",
+        "role": "core"
+      },
+      {
+        "ticker": "VOO",
+        "weight": 0.15,
+        "kind": "etf",
+        "role": "core"
+      },
+      {
+        "ticker": "ACWI",
+        "weight": 0.072,
+        "kind": "etf",
+        "role": "core"
+      },
+      {
+        "ticker": "AAXJ",
+        "weight": 0.048,
+        "kind": "etf",
+        "role": "satellite"
+      },
+      {
+        "ticker": "XLC",
+        "weight": 0.036,
+        "kind": "etf",
+        "role": "satellite"
+      },
+      {
+        "ticker": "ESGV",
+        "weight": 0.03,
+        "kind": "etf",
+        "role": "satellite"
+      },
+      {
+        "ticker": "EWT",
+        "weight": 0.024,
+        "kind": "etf",
+        "role": "satellite"
+      },
+      {
+        "ticker": "GOVT",
+        "weight": 0.4,
+        "kind": "etf",
+        "role": "bond"
+      }
+    ],
+    "decision": "Pending team judgment"
+  }
+}

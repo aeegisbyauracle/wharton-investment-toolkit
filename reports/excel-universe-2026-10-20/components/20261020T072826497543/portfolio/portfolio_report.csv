@@ -1,0 +1,179 @@
+section,metric,value
+FACT,sources.0.ticker,VT
+FACT,sources.0.source,Yahoo Finance via yfinance
+FACT,sources.0.retrieved_at,2026-10-20T06:45:47.942792+00:00
+FACT,sources.0.cache_hit,True
+FACT,sources.0.first_price_date,2021-10-11
+FACT,sources.0.last_price_date,2026-10-19
+FACT,sources.0.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.0.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.0.synthetic,False
+FACT,sources.1.ticker,VOO
+FACT,sources.1.source,Yahoo Finance via yfinance
+FACT,sources.1.retrieved_at,2026-10-20T06:45:49.462003+00:00
+FACT,sources.1.cache_hit,True
+FACT,sources.1.first_price_date,2021-10-11
+FACT,sources.1.last_price_date,2026-10-19
+FACT,sources.1.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.1.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.1.synthetic,False
+FACT,sources.2.ticker,ACWI
+FACT,sources.2.source,Yahoo Finance via yfinance
+FACT,sources.2.retrieved_at,2026-10-20T06:45:50.031489+00:00
+FACT,sources.2.cache_hit,True
+FACT,sources.2.first_price_date,2021-10-11
+FACT,sources.2.last_price_date,2026-10-19
+FACT,sources.2.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.2.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.2.synthetic,False
+FACT,sources.2.manual_values.expense_ratio.value,0.0032
+FACT,sources.2.manual_values.expense_ratio.source,https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf
+FACT,sources.2.manual_values.expense_ratio.as_of,2026-10-10
+FACT,sources.2.manual_values.expense_ratio.note,"Manually verified public product page; prospectus fee, observation date"
+FACT,sources.2.manual_values.holdings_count.value,2196
+FACT,sources.2.manual_values.holdings_count.source,https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf
+FACT,sources.2.manual_values.holdings_count.as_of,2026-10-08
+FACT,sources.2.manual_values.holdings_count.note,Provider holdings date; retrieved 2026-10-10
+FACT,sources.3.ticker,AAXJ
+FACT,sources.3.source,Yahoo Finance via yfinance
+FACT,sources.3.retrieved_at,2026-10-20T06:45:50.430484+00:00
+FACT,sources.3.cache_hit,True
+FACT,sources.3.first_price_date,2021-10-11
+FACT,sources.3.last_price_date,2026-10-19
+FACT,sources.3.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.3.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.3.synthetic,False
+FACT,sources.3.manual_values.expense_ratio.value,0.0072
+FACT,sources.3.manual_values.expense_ratio.source,https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf
+FACT,sources.3.manual_values.expense_ratio.as_of,2026-10-10
+FACT,sources.3.manual_values.expense_ratio.note,"Manually verified public product page; prospectus fee, observation date"
+FACT,sources.3.manual_values.holdings_count.value,950
+FACT,sources.3.manual_values.holdings_count.source,https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf
+FACT,sources.3.manual_values.holdings_count.as_of,2026-10-08
+FACT,sources.3.manual_values.holdings_count.note,Provider holdings date; retrieved 2026-10-10
+FACT,sources.4.ticker,XLC
+FACT,sources.4.source,Yahoo Finance via yfinance
+FACT,sources.4.retrieved_at,2026-10-20T06:45:50.767387+00:00
+FACT,sources.4.cache_hit,True
+FACT,sources.4.first_price_date,2021-10-11
+FACT,sources.4.last_price_date,2026-10-19
+FACT,sources.4.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.4.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.4.synthetic,False
+FACT,sources.5.ticker,ESGV
+FACT,sources.5.source,Yahoo Finance via yfinance
+FACT,sources.5.retrieved_at,2026-10-20T06:45:51.159296+00:00
+FACT,sources.5.cache_hit,True
+FACT,sources.5.first_price_date,2021-10-11
+FACT,sources.5.last_price_date,2026-10-19
+FACT,sources.5.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.5.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.5.synthetic,False
+FACT,sources.6.ticker,EWT
+FACT,sources.6.source,Yahoo Finance via yfinance
+FACT,sources.6.retrieved_at,2026-10-20T06:45:51.651018+00:00
+FACT,sources.6.cache_hit,True
+FACT,sources.6.first_price_date,2021-10-11
+FACT,sources.6.last_price_date,2026-10-19
+FACT,sources.6.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.6.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.6.synthetic,False
+FACT,sources.6.manual_values.expense_ratio.value,0.0059
+FACT,sources.6.manual_values.expense_ratio.source,https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf
+FACT,sources.6.manual_values.expense_ratio.as_of,2026-10-10
+FACT,sources.6.manual_values.expense_ratio.note,"Manually verified public product page; prospectus fee, observation date"
+FACT,sources.6.manual_values.holdings_count.value,77
+FACT,sources.6.manual_values.holdings_count.source,https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf
+FACT,sources.6.manual_values.holdings_count.as_of,2026-10-08
+FACT,sources.6.manual_values.holdings_count.note,Provider holdings date; retrieved 2026-10-10
+FACT,sources.7.ticker,GOVT
+FACT,sources.7.source,Yahoo Finance via yfinance
+FACT,sources.7.retrieved_at,2026-10-20T06:45:52.318897+00:00
+FACT,sources.7.cache_hit,True
+FACT,sources.7.first_price_date,2021-10-11
+FACT,sources.7.last_price_date,2026-10-19
+FACT,sources.7.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.7.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.7.synthetic,False
+FACT,sources.7.manual_values.effective_duration.value,5.69
+FACT,sources.7.manual_values.effective_duration.source,https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf
+FACT,sources.7.manual_values.effective_duration.as_of,2026-06-30
+FACT,sources.7.manual_values.effective_duration.note,"iShares fact sheet ""Effective Duration"" field; fact sheet quarter-end date; retrieved 2026-10-16"
+FACT,sources.7.manual_values.weighted_avg_maturity.value,7.62
+FACT,sources.7.manual_values.weighted_avg_maturity.source,https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf
+FACT,sources.7.manual_values.weighted_avg_maturity.as_of,2026-06-30
+FACT,sources.7.manual_values.weighted_avg_maturity.note,"iShares fact sheet ""Weighted Avg Maturity"" field; fact sheet quarter-end date; retrieved 2026-10-16"
+CALCULATION,before.annualized_historical_arithmetic_return,0.06899865232833352
+CALCULATION,before.volatility,0.10451919977516226
+CALCULATION,before.sharpe,0.3309906452338223
+CALCULATION,before.diversification_ratio,1.2341638536303403
+CALCULATION,before.weight_hhi,0.25036
+CALCULATION,before.max_holding_weight,0.4
+CALCULATION,before.component_volatility.VT,0.0377962123824726
+CALCULATION,before.component_volatility.VOO,0.023917818347373797
+CALCULATION,before.component_volatility.ACWI,0.011348084070416636
+CALCULATION,before.component_volatility.AAXJ,0.007845724591372153
+CALCULATION,before.component_volatility.XLC,0.005957348625924764
+CALCULATION,before.component_volatility.ESGV,0.005251948659721818
+CALCULATION,before.component_volatility.EWT,0.004446126756896324
+CALCULATION,before.component_volatility.GOVT,0.007955936340984165
+CALCULATION,before.weights.VT,0.24
+CALCULATION,before.weights.VOO,0.15
+CALCULATION,before.weights.ACWI,0.072
+CALCULATION,before.weights.AAXJ,0.048
+CALCULATION,before.weights.XLC,0.036
+CALCULATION,before.weights.ESGV,0.03
+CALCULATION,before.weights.EWT,0.024
+CALCULATION,before.weights.GOVT,0.4
+CALCULATION,observations,1254
+CALCULATION,period_start,2021-10-20
+CALCULATION,period_end,2026-10-19
+CALCULATION,before_exposures.sectors.weights.realestate,0.01017840003
+CALCULATION,before_exposures.sectors.weights.consumer_cyclical,0.046793399640000004
+CALCULATION,before_exposures.sectors.weights.basic_materials,0.01691939952
+CALCULATION,before_exposures.sectors.weights.consumer_defensive,0.022370399724000005
+CALCULATION,before_exposures.sectors.weights.technology,0.21671159519999997
+CALCULATION,before_exposures.sectors.weights.communication_services,0.08118660053999999
+CALCULATION,before_exposures.sectors.weights.financial_services,0.08149799966999999
+CALCULATION,before_exposures.sectors.weights.utilities,0.0105774
+CALCULATION,before_exposures.sectors.weights.industrials,0.049737000600000005
+CALCULATION,before_exposures.sectors.weights.energy,0.0186024
+CALCULATION,before_exposures.sectors.weights.healthcare,0.04545180015
+CALCULATION,before_exposures.sectors.coverage,0.600026395074
+CALCULATION,before_exposures.sectors.unmapped_weight,0.399973604926
+CALCULATION,before_exposures.geography.coverage,0.0
+CALCULATION,before_exposures.geography.unmapped_weight,1.0
+ASSUMPTION,funding,Candidate purchase funded by proportional sales; daily constant-weight historical comparison
+ASSUMPTION,expected_volatility,"Historical covariance estimate, not a forecast"
+TEAM DECISION,configured_portfolio.0.ticker,VT
+TEAM DECISION,configured_portfolio.0.weight,0.24
+TEAM DECISION,configured_portfolio.0.kind,etf
+TEAM DECISION,configured_portfolio.0.role,core
+TEAM DECISION,configured_portfolio.1.ticker,VOO
+TEAM DECISION,configured_portfolio.1.weight,0.15
+TEAM DECISION,configured_portfolio.1.kind,etf
+TEAM DECISION,configured_portfolio.1.role,core
+TEAM DECISION,configured_portfolio.2.ticker,ACWI
+TEAM DECISION,configured_portfolio.2.weight,0.072
+TEAM DECISION,configured_portfolio.2.kind,etf
+TEAM DECISION,configured_portfolio.2.role,core
+TEAM DECISION,configured_portfolio.3.ticker,AAXJ
+TEAM DECISION,configured_portfolio.3.weight,0.048
+TEAM DECISION,configured_portfolio.3.kind,etf
+TEAM DECISION,configured_portfolio.3.role,satellite
+TEAM DECISION,configured_portfolio.4.ticker,XLC
+TEAM DECISION,configured_portfolio.4.weight,0.036
+TEAM DECISION,configured_portfolio.4.kind,etf
+TEAM DECISION,configured_portfolio.4.role,satellite
+TEAM DECISION,configured_portfolio.5.ticker,ESGV
+TEAM DECISION,configured_portfolio.5.weight,0.03
+TEAM DECISION,configured_portfolio.5.kind,etf
+TEAM DECISION,configured_portfolio.5.role,satellite
+TEAM DECISION,configured_portfolio.6.ticker,EWT
+TEAM DECISION,configured_portfolio.6.weight,0.024
+TEAM DECISION,configured_portfolio.6.kind,etf
+TEAM DECISION,configured_portfolio.6.role,satellite
+TEAM DECISION,configured_portfolio.7.ticker,GOVT
+TEAM DECISION,configured_portfolio.7.weight,0.4
+TEAM DECISION,configured_portfolio.7.kind,etf
+TEAM DECISION,configured_portfolio.7.role,bond

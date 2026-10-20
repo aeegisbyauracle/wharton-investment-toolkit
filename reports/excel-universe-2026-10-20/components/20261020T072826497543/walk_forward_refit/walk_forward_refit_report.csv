@@ -1,0 +1,314 @@
+section,metric,value
+FACT,sources.0.ticker,VT
+FACT,sources.0.source,Yahoo Finance via yfinance
+FACT,sources.0.retrieved_at,2026-10-20T06:45:47.942792+00:00
+FACT,sources.0.cache_hit,True
+FACT,sources.0.first_price_date,2021-10-11
+FACT,sources.0.last_price_date,2026-10-19
+FACT,sources.0.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.0.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.0.synthetic,False
+FACT,sources.1.ticker,VOO
+FACT,sources.1.source,Yahoo Finance via yfinance
+FACT,sources.1.retrieved_at,2026-10-20T06:45:49.462003+00:00
+FACT,sources.1.cache_hit,True
+FACT,sources.1.first_price_date,2021-10-11
+FACT,sources.1.last_price_date,2026-10-19
+FACT,sources.1.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.1.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.1.synthetic,False
+FACT,sources.2.ticker,ACWI
+FACT,sources.2.source,Yahoo Finance via yfinance
+FACT,sources.2.retrieved_at,2026-10-20T06:45:50.031489+00:00
+FACT,sources.2.cache_hit,True
+FACT,sources.2.first_price_date,2021-10-11
+FACT,sources.2.last_price_date,2026-10-19
+FACT,sources.2.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.2.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.2.synthetic,False
+FACT,sources.2.manual_values.expense_ratio.value,0.0032
+FACT,sources.2.manual_values.expense_ratio.source,https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf
+FACT,sources.2.manual_values.expense_ratio.as_of,2026-10-10
+FACT,sources.2.manual_values.expense_ratio.note,"Manually verified public product page; prospectus fee, observation date"
+FACT,sources.2.manual_values.holdings_count.value,2196
+FACT,sources.2.manual_values.holdings_count.source,https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf
+FACT,sources.2.manual_values.holdings_count.as_of,2026-10-08
+FACT,sources.2.manual_values.holdings_count.note,Provider holdings date; retrieved 2026-10-10
+FACT,sources.3.ticker,AAXJ
+FACT,sources.3.source,Yahoo Finance via yfinance
+FACT,sources.3.retrieved_at,2026-10-20T06:45:50.430484+00:00
+FACT,sources.3.cache_hit,True
+FACT,sources.3.first_price_date,2021-10-11
+FACT,sources.3.last_price_date,2026-10-19
+FACT,sources.3.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.3.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.3.synthetic,False
+FACT,sources.3.manual_values.expense_ratio.value,0.0072
+FACT,sources.3.manual_values.expense_ratio.source,https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf
+FACT,sources.3.manual_values.expense_ratio.as_of,2026-10-10
+FACT,sources.3.manual_values.expense_ratio.note,"Manually verified public product page; prospectus fee, observation date"
+FACT,sources.3.manual_values.holdings_count.value,950
+FACT,sources.3.manual_values.holdings_count.source,https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf
+FACT,sources.3.manual_values.holdings_count.as_of,2026-10-08
+FACT,sources.3.manual_values.holdings_count.note,Provider holdings date; retrieved 2026-10-10
+FACT,sources.4.ticker,XLC
+FACT,sources.4.source,Yahoo Finance via yfinance
+FACT,sources.4.retrieved_at,2026-10-20T06:45:50.767387+00:00
+FACT,sources.4.cache_hit,True
+FACT,sources.4.first_price_date,2021-10-11
+FACT,sources.4.last_price_date,2026-10-19
+FACT,sources.4.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.4.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.4.synthetic,False
+FACT,sources.5.ticker,ESGV
+FACT,sources.5.source,Yahoo Finance via yfinance
+FACT,sources.5.retrieved_at,2026-10-20T06:45:51.159296+00:00
+FACT,sources.5.cache_hit,True
+FACT,sources.5.first_price_date,2021-10-11
+FACT,sources.5.last_price_date,2026-10-19
+FACT,sources.5.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.5.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.5.synthetic,False
+FACT,sources.6.ticker,EWT
+FACT,sources.6.source,Yahoo Finance via yfinance
+FACT,sources.6.retrieved_at,2026-10-20T06:45:51.651018+00:00
+FACT,sources.6.cache_hit,True
+FACT,sources.6.first_price_date,2021-10-11
+FACT,sources.6.last_price_date,2026-10-19
+FACT,sources.6.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.6.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.6.synthetic,False
+FACT,sources.6.manual_values.expense_ratio.value,0.0059
+FACT,sources.6.manual_values.expense_ratio.source,https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf
+FACT,sources.6.manual_values.expense_ratio.as_of,2026-10-10
+FACT,sources.6.manual_values.expense_ratio.note,"Manually verified public product page; prospectus fee, observation date"
+FACT,sources.6.manual_values.holdings_count.value,77
+FACT,sources.6.manual_values.holdings_count.source,https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf
+FACT,sources.6.manual_values.holdings_count.as_of,2026-10-08
+FACT,sources.6.manual_values.holdings_count.note,Provider holdings date; retrieved 2026-10-10
+FACT,sources.7.ticker,GOVT
+FACT,sources.7.source,Yahoo Finance via yfinance
+FACT,sources.7.retrieved_at,2026-10-20T06:45:52.318897+00:00
+FACT,sources.7.cache_hit,True
+FACT,sources.7.first_price_date,2021-10-11
+FACT,sources.7.last_price_date,2026-10-19
+FACT,sources.7.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.7.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.7.synthetic,False
+FACT,sources.7.manual_values.effective_duration.value,5.69
+FACT,sources.7.manual_values.effective_duration.source,https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf
+FACT,sources.7.manual_values.effective_duration.as_of,2026-06-30
+FACT,sources.7.manual_values.effective_duration.note,"iShares fact sheet ""Effective Duration"" field; fact sheet quarter-end date; retrieved 2026-10-16"
+FACT,sources.7.manual_values.weighted_avg_maturity.value,7.62
+FACT,sources.7.manual_values.weighted_avg_maturity.source,https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf
+FACT,sources.7.manual_values.weighted_avg_maturity.as_of,2026-06-30
+FACT,sources.7.manual_values.weighted_avg_maturity.note,"iShares fact sheet ""Weighted Avg Maturity"" field; fact sheet quarter-end date; retrieved 2026-10-16"
+FACT,period_start,2023-10-19
+FACT,period_end,2026-10-19
+FACT,fold_count,7
+CALCULATION,summary.start_value,10000.0
+CALCULATION,summary.final_value,12060.468888569287
+CALCULATION,summary.total_return,0.20604688885692868
+CALCULATION,summary.cagr,0.0644253551438938
+CALCULATION,summary.max_drawdown,-0.032707916931941194
+CALCULATION,summary.volatility,0.04934465866072753
+CALCULATION,summary.sharpe,0.6015867627030297
+CALCULATION,summary.sortino,0.8599366663805527
+CALCULATION,folds.0.fold,1
+CALCULATION,folds.0.formation_start,2021-10-19
+CALCULATION,folds.0.formation_end,2023-10-18
+CALCULATION,folds.0.test_start,2023-10-19
+CALCULATION,folds.0.test_end,2024-04-18
+CALCULATION,folds.0.formation_observations,502
+CALCULATION,folds.0.start_value,10000.0
+CALCULATION,folds.0.final_value,10556.226192168284
+CALCULATION,folds.0.total_return,0.05562261921682832
+CALCULATION,folds.0.cagr,0.11475347704433836
+CALCULATION,folds.0.max_drawdown,-0.028228189074153254
+CALCULATION,folds.0.volatility,0.06163096018723183
+CALCULATION,folds.0.sharpe,1.2576716490520303
+CALCULATION,folds.0.sortino,1.8561365918689625
+CALCULATION,folds.0.weights.VT,0.0
+CALCULATION,folds.0.weights.VOO,0.06090598193548644
+CALCULATION,folds.0.weights.ACWI,0.0
+CALCULATION,folds.0.weights.AAXJ,0.020130860272876576
+CALCULATION,folds.0.weights.XLC,0.0
+CALCULATION,folds.0.weights.ESGV,6.773636243477084e-19
+CALCULATION,folds.0.weights.EWT,0.032776144926097525
+CALCULATION,folds.0.weights.GOVT,0.8861870128655396
+CALCULATION,folds.1.fold,2
+CALCULATION,folds.1.formation_start,2022-04-19
+CALCULATION,folds.1.formation_end,2024-04-18
+CALCULATION,folds.1.test_start,2024-04-19
+CALCULATION,folds.1.test_end,2024-10-18
+CALCULATION,folds.1.formation_observations,502
+CALCULATION,folds.1.start_value,10556.226192168284
+CALCULATION,folds.1.final_value,11284.548331830923
+CALCULATION,folds.1.total_return,0.0689945560472156
+CALCULATION,folds.1.cagr,0.14327312486531785
+CALCULATION,folds.1.max_drawdown,-0.016755330036376748
+CALCULATION,folds.1.volatility,0.04868458569389127
+CALCULATION,folds.1.sharpe,2.059046238325255
+CALCULATION,folds.1.sortino,3.189522940009032
+CALCULATION,folds.1.weights.VT,3.579393727152646e-18
+CALCULATION,folds.1.weights.VOO,0.04867633884144606
+CALCULATION,folds.1.weights.ACWI,0.0
+CALCULATION,folds.1.weights.AAXJ,0.054651074274468935
+CALCULATION,folds.1.weights.XLC,1.0994677519903147e-19
+CALCULATION,folds.1.weights.ESGV,2.2470429283369297e-19
+CALCULATION,folds.1.weights.EWT,0.0
+CALCULATION,folds.1.weights.GOVT,0.896672586884085
+CALCULATION,folds.2.fold,3
+CALCULATION,folds.2.formation_start,2022-10-19
+CALCULATION,folds.2.formation_end,2024-10-18
+CALCULATION,folds.2.test_start,2024-10-19
+CALCULATION,folds.2.test_end,2025-04-18
+CALCULATION,folds.2.formation_observations,502
+CALCULATION,folds.2.start_value,11284.548331830923
+CALCULATION,folds.2.final_value,11260.188848769092
+CALCULATION,folds.2.total_return,-0.0021586582241062136
+CALCULATION,folds.2.cagr,-0.004424464773833181
+CALCULATION,folds.2.max_drawdown,-0.030504010302757623
+CALCULATION,folds.2.volatility,0.06395463583693076
+CALCULATION,folds.2.sharpe,-0.5760033487986315
+CALCULATION,folds.2.sortino,-0.7873213685398975
+CALCULATION,folds.2.weights.VT,0.0
+CALCULATION,folds.2.weights.VOO,0.13908360912299036
+CALCULATION,folds.2.weights.ACWI,0.0
+CALCULATION,folds.2.weights.AAXJ,0.004074441518053817
+CALCULATION,folds.2.weights.XLC,3.8540938092597255e-18
+CALCULATION,folds.2.weights.ESGV,2.715681528149946e-18
+CALCULATION,folds.2.weights.EWT,2.711248155796835e-18
+CALCULATION,folds.2.weights.GOVT,0.8568419493589559
+CALCULATION,folds.3.fold,4
+CALCULATION,folds.3.formation_start,2023-04-19
+CALCULATION,folds.3.formation_end,2025-04-18
+CALCULATION,folds.3.test_start,2025-04-19
+CALCULATION,folds.3.test_end,2025-10-18
+CALCULATION,folds.3.formation_observations,501
+CALCULATION,folds.3.start_value,11260.188848769092
+CALCULATION,folds.3.final_value,12103.023665294113
+CALCULATION,folds.3.total_return,0.07485085977196149
+CALCULATION,folds.3.cagr,0.15868692525167072
+CALCULATION,folds.3.max_drawdown,-0.01234998561904399
+CALCULATION,folds.3.volatility,0.03798589672202433
+CALCULATION,folds.3.sharpe,2.945100982145054
+CALCULATION,folds.3.sortino,4.910895572005394
+CALCULATION,folds.3.weights.VT,3.304747545733158e-17
+CALCULATION,folds.3.weights.VOO,0.1177288727651374
+CALCULATION,folds.3.weights.ACWI,1.4507618307829452e-17
+CALCULATION,folds.3.weights.AAXJ,0.0
+CALCULATION,folds.3.weights.XLC,0.006826060376232403
+CALCULATION,folds.3.weights.ESGV,8.466709345120956e-19
+CALCULATION,folds.3.weights.EWT,2.3645539759918017e-18
+CALCULATION,folds.3.weights.GOVT,0.8754450668586302
+CALCULATION,folds.4.fold,5
+CALCULATION,folds.4.formation_start,2023-10-19
+CALCULATION,folds.4.formation_end,2025-10-18
+CALCULATION,folds.4.test_start,2025-10-19
+CALCULATION,folds.4.test_end,2026-04-18
+CALCULATION,folds.4.formation_observations,500
+CALCULATION,folds.4.start_value,12103.023665294113
+CALCULATION,folds.4.final_value,12224.748605248487
+CALCULATION,folds.4.total_return,0.010057399152529678
+CALCULATION,folds.4.cagr,0.020629545219240875
+CALCULATION,folds.4.max_drawdown,-0.02947490426378363
+CALCULATION,folds.4.volatility,0.037056484921832764
+CALCULATION,folds.4.sharpe,-0.3567243374446765
+CALCULATION,folds.4.sortino,-0.4685147368637369
+CALCULATION,folds.4.weights.VT,8.313944382706788e-19
+CALCULATION,folds.4.weights.VOO,0.07662971395372348
+CALCULATION,folds.4.weights.ACWI,6.594467499780558e-19
+CALCULATION,folds.4.weights.AAXJ,0.0058955437344714754
+CALCULATION,folds.4.weights.XLC,0.028958629112625388
+CALCULATION,folds.4.weights.ESGV,0.0
+CALCULATION,folds.4.weights.EWT,0.0
+CALCULATION,folds.4.weights.GOVT,0.8885161131991797
+CALCULATION,folds.5.fold,6
+CALCULATION,folds.5.formation_start,2024-04-19
+CALCULATION,folds.5.formation_end,2026-04-18
+CALCULATION,folds.5.test_start,2026-04-19
+CALCULATION,folds.5.test_end,2026-10-18
+CALCULATION,folds.5.formation_observations,499
+CALCULATION,folds.5.start_value,12224.748605248487
+CALCULATION,folds.5.final_value,12060.468888569287
+CALCULATION,folds.5.total_return,-0.013438289979122331
+CALCULATION,folds.5.cagr,-0.027229195915501103
+CALCULATION,folds.5.max_drawdown,-0.02836851973024468
+CALCULATION,folds.5.volatility,0.04087381658041078
+CALCULATION,folds.5.sharpe,-1.4886949565839598
+CALCULATION,folds.5.sortino,-1.9294486979603824
+CALCULATION,folds.5.weights.VT,0.0
+CALCULATION,folds.5.weights.VOO,0.07608928428949786
+CALCULATION,folds.5.weights.ACWI,0.0
+CALCULATION,folds.5.weights.AAXJ,9.988857056462701e-19
+CALCULATION,folds.5.weights.XLC,0.01374336969575907
+CALCULATION,folds.5.weights.ESGV,0.0
+CALCULATION,folds.5.weights.EWT,0.0
+CALCULATION,folds.5.weights.GOVT,0.9101673460147431
+CALCULATION,folds.6.fold,7
+CALCULATION,folds.6.formation_start,2024-10-19
+CALCULATION,folds.6.formation_end,2026-10-18
+CALCULATION,folds.6.test_start,2026-10-19
+CALCULATION,folds.6.test_end,2026-10-19
+CALCULATION,folds.6.formation_observations,498
+CALCULATION,folds.6.start_value,12060.468888569287
+CALCULATION,folds.6.final_value,12060.468888569287
+CALCULATION,folds.6.total_return,0.0
+CALCULATION,folds.6.cagr,
+CALCULATION,folds.6.max_drawdown,
+CALCULATION,folds.6.volatility,
+CALCULATION,folds.6.sharpe,
+CALCULATION,folds.6.sortino,
+CALCULATION,folds.6.weights.VT,1.441219461864427e-17
+CALCULATION,folds.6.weights.VOO,0.04535912857581927
+CALCULATION,folds.6.weights.ACWI,3.0416243347025416e-18
+CALCULATION,folds.6.weights.AAXJ,2.308093802380318e-18
+CALCULATION,folds.6.weights.XLC,0.02099628924724764
+CALCULATION,folds.6.weights.ESGV,8.116271144997396e-18
+CALCULATION,folds.6.weights.EWT,0.0
+CALCULATION,folds.6.weights.GOVT,0.9336445821769331
+CALCULATION,weight_turnover.0,0.045005788020137855
+CALCULATION,weight_turnover.1,0.0904072702815443
+CALCULATION,weight_turnover.2,0.025429177875906796
+CALCULATION,weight_turnover.3,0.04109915881141394
+CALCULATION,weight_turnover.4,0.021651232815563436
+CALCULATION,weight_turnover.5,0.03073015571367859
+CALCULATION,average_weight_turnover,0.042387130586374146
+ASSUMPTION,formation_years,2
+ASSUMPTION,test_months,6
+ASSUMPTION,methodology,"Each fold re-optimizes minimum-variance weights on a trailing formation window using only data strictly before that fold's test window, holds those weights through the test window with no mid-window rebalancing, then rolls forward; capital compounds across folds. Out-of-sample by construction — the optimizer never sees the data it is tested on."
+ASSUMPTION,risk_free_rate,0.035
+TEAM DECISION,configured_portfolio.0.ticker,VT
+TEAM DECISION,configured_portfolio.0.weight,0.24
+TEAM DECISION,configured_portfolio.0.kind,etf
+TEAM DECISION,configured_portfolio.0.role,core
+TEAM DECISION,configured_portfolio.1.ticker,VOO
+TEAM DECISION,configured_portfolio.1.weight,0.15
+TEAM DECISION,configured_portfolio.1.kind,etf
+TEAM DECISION,configured_portfolio.1.role,core
+TEAM DECISION,configured_portfolio.2.ticker,ACWI
+TEAM DECISION,configured_portfolio.2.weight,0.072
+TEAM DECISION,configured_portfolio.2.kind,etf
+TEAM DECISION,configured_portfolio.2.role,core
+TEAM DECISION,configured_portfolio.3.ticker,AAXJ
+TEAM DECISION,configured_portfolio.3.weight,0.048
+TEAM DECISION,configured_portfolio.3.kind,etf
+TEAM DECISION,configured_portfolio.3.role,satellite
+TEAM DECISION,configured_portfolio.4.ticker,XLC
+TEAM DECISION,configured_portfolio.4.weight,0.036
+TEAM DECISION,configured_portfolio.4.kind,etf
+TEAM DECISION,configured_portfolio.4.role,satellite
+TEAM DECISION,configured_portfolio.5.ticker,ESGV
+TEAM DECISION,configured_portfolio.5.weight,0.03
+TEAM DECISION,configured_portfolio.5.kind,etf
+TEAM DECISION,configured_portfolio.5.role,satellite
+TEAM DECISION,configured_portfolio.6.ticker,EWT
+TEAM DECISION,configured_portfolio.6.weight,0.024
+TEAM DECISION,configured_portfolio.6.kind,etf
+TEAM DECISION,configured_portfolio.6.role,satellite
+TEAM DECISION,configured_portfolio.7.ticker,GOVT
+TEAM DECISION,configured_portfolio.7.weight,0.4
+TEAM DECISION,configured_portfolio.7.kind,etf
+TEAM DECISION,configured_portfolio.7.role,bond
+TEAM DECISION,decision,Pending team judgment

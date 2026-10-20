@@ -1,0 +1,2 @@
+ticker,cost_score,diversification_score,risk_score,liquidity_score,portfolio_fit_score,client_alignment_score,total_score,observed_score,coverage,sleeve
+GOVT,,,,,,100.0,,100.0,0.3,bond

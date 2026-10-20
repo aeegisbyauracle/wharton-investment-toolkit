@@ -1,0 +1,262 @@
+section,metric,value
+FACT,config_as_of,2026-10-17
+FACT,sources.0.ticker,VT
+FACT,sources.0.source,Yahoo Finance via yfinance
+FACT,sources.0.retrieved_at,2026-10-20T06:45:47.942792+00:00
+FACT,sources.0.cache_hit,True
+FACT,sources.0.first_price_date,2021-10-11
+FACT,sources.0.last_price_date,2026-10-19
+FACT,sources.0.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.0.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.0.synthetic,False
+FACT,sources.1.ticker,VOO
+FACT,sources.1.source,Yahoo Finance via yfinance
+FACT,sources.1.retrieved_at,2026-10-20T06:45:49.462003+00:00
+FACT,sources.1.cache_hit,True
+FACT,sources.1.first_price_date,2021-10-11
+FACT,sources.1.last_price_date,2026-10-19
+FACT,sources.1.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.1.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.1.synthetic,False
+FACT,sources.2.ticker,ACWI
+FACT,sources.2.source,Yahoo Finance via yfinance
+FACT,sources.2.retrieved_at,2026-10-20T06:45:50.031489+00:00
+FACT,sources.2.cache_hit,True
+FACT,sources.2.first_price_date,2021-10-11
+FACT,sources.2.last_price_date,2026-10-19
+FACT,sources.2.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.2.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.2.synthetic,False
+FACT,sources.2.manual_values.expense_ratio.value,0.0032
+FACT,sources.2.manual_values.expense_ratio.source,https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf
+FACT,sources.2.manual_values.expense_ratio.as_of,2026-10-10
+FACT,sources.2.manual_values.expense_ratio.note,"Manually verified public product page; prospectus fee, observation date"
+FACT,sources.2.manual_values.holdings_count.value,2196
+FACT,sources.2.manual_values.holdings_count.source,https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf
+FACT,sources.2.manual_values.holdings_count.as_of,2026-10-08
+FACT,sources.2.manual_values.holdings_count.note,Provider holdings date; retrieved 2026-10-10
+FACT,sources.3.ticker,AAXJ
+FACT,sources.3.source,Yahoo Finance via yfinance
+FACT,sources.3.retrieved_at,2026-10-20T06:45:50.430484+00:00
+FACT,sources.3.cache_hit,True
+FACT,sources.3.first_price_date,2021-10-11
+FACT,sources.3.last_price_date,2026-10-19
+FACT,sources.3.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.3.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.3.synthetic,False
+FACT,sources.3.manual_values.expense_ratio.value,0.0072
+FACT,sources.3.manual_values.expense_ratio.source,https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf
+FACT,sources.3.manual_values.expense_ratio.as_of,2026-10-10
+FACT,sources.3.manual_values.expense_ratio.note,"Manually verified public product page; prospectus fee, observation date"
+FACT,sources.3.manual_values.holdings_count.value,950
+FACT,sources.3.manual_values.holdings_count.source,https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf
+FACT,sources.3.manual_values.holdings_count.as_of,2026-10-08
+FACT,sources.3.manual_values.holdings_count.note,Provider holdings date; retrieved 2026-10-10
+FACT,sources.4.ticker,XLC
+FACT,sources.4.source,Yahoo Finance via yfinance
+FACT,sources.4.retrieved_at,2026-10-20T06:45:50.767387+00:00
+FACT,sources.4.cache_hit,True
+FACT,sources.4.first_price_date,2021-10-11
+FACT,sources.4.last_price_date,2026-10-19
+FACT,sources.4.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.4.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.4.synthetic,False
+FACT,sources.5.ticker,ESGV
+FACT,sources.5.source,Yahoo Finance via yfinance
+FACT,sources.5.retrieved_at,2026-10-20T06:45:51.159296+00:00
+FACT,sources.5.cache_hit,True
+FACT,sources.5.first_price_date,2021-10-11
+FACT,sources.5.last_price_date,2026-10-19
+FACT,sources.5.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.5.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.5.synthetic,False
+FACT,sources.6.ticker,EWT
+FACT,sources.6.source,Yahoo Finance via yfinance
+FACT,sources.6.retrieved_at,2026-10-20T06:45:51.651018+00:00
+FACT,sources.6.cache_hit,True
+FACT,sources.6.first_price_date,2021-10-11
+FACT,sources.6.last_price_date,2026-10-19
+FACT,sources.6.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.6.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.6.synthetic,False
+FACT,sources.6.manual_values.expense_ratio.value,0.0059
+FACT,sources.6.manual_values.expense_ratio.source,https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf
+FACT,sources.6.manual_values.expense_ratio.as_of,2026-10-10
+FACT,sources.6.manual_values.expense_ratio.note,"Manually verified public product page; prospectus fee, observation date"
+FACT,sources.6.manual_values.holdings_count.value,77
+FACT,sources.6.manual_values.holdings_count.source,https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf
+FACT,sources.6.manual_values.holdings_count.as_of,2026-10-08
+FACT,sources.6.manual_values.holdings_count.note,Provider holdings date; retrieved 2026-10-10
+FACT,sources.7.ticker,GOVT
+FACT,sources.7.source,Yahoo Finance via yfinance
+FACT,sources.7.retrieved_at,2026-10-20T06:45:52.318897+00:00
+FACT,sources.7.cache_hit,True
+FACT,sources.7.first_price_date,2021-10-11
+FACT,sources.7.last_price_date,2026-10-19
+FACT,sources.7.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.7.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.7.synthetic,False
+FACT,sources.7.manual_values.effective_duration.value,5.69
+FACT,sources.7.manual_values.effective_duration.source,https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf
+FACT,sources.7.manual_values.effective_duration.as_of,2026-06-30
+FACT,sources.7.manual_values.effective_duration.note,"iShares fact sheet ""Effective Duration"" field; fact sheet quarter-end date; retrieved 2026-10-16"
+FACT,sources.7.manual_values.weighted_avg_maturity.value,7.62
+FACT,sources.7.manual_values.weighted_avg_maturity.source,https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf
+FACT,sources.7.manual_values.weighted_avg_maturity.as_of,2026-06-30
+FACT,sources.7.manual_values.weighted_avg_maturity.note,"iShares fact sheet ""Weighted Avg Maturity"" field; fact sheet quarter-end date; retrieved 2026-10-16"
+FACT,sources.8.ticker,VWO
+FACT,sources.8.source,Yahoo Finance via yfinance
+FACT,sources.8.retrieved_at,2026-10-20T07:28:25.607484+00:00
+FACT,sources.8.cache_hit,True
+FACT,sources.8.first_price_date,2021-10-11
+FACT,sources.8.last_price_date,2026-10-19
+FACT,sources.8.price_basis,adjusted total-return proxy; Close for technicals
+FACT,sources.8.fundamental_as_of,Provider-specific; retrieval time is not fiscal period
+FACT,sources.8.synthetic,False
+CALCULATION,scores.etf_growth.0.ticker,VT
+CALCULATION,scores.etf_growth.0.cost_score,
+CALCULATION,scores.etf_growth.0.diversification_score,100.0
+CALCULATION,scores.etf_growth.0.risk_score,100.0
+CALCULATION,scores.etf_growth.0.liquidity_score,66.66666666666666
+CALCULATION,scores.etf_growth.0.portfolio_fit_score,83.33333333333334
+CALCULATION,scores.etf_growth.0.client_alignment_score,
+CALCULATION,scores.etf_growth.0.total_score,
+CALCULATION,scores.etf_growth.0.observed_score,91.02564102564105
+CALCULATION,scores.etf_growth.0.coverage,0.6499999999999999
+CALCULATION,scores.etf_growth.0.sleeve,growth
+CALCULATION,scores.etf_growth.1.ticker,VOO
+CALCULATION,scores.etf_growth.1.cost_score,
+CALCULATION,scores.etf_growth.1.diversification_score,66.66666666666666
+CALCULATION,scores.etf_growth.1.risk_score,83.33333333333334
+CALCULATION,scores.etf_growth.1.liquidity_score,100.0
+CALCULATION,scores.etf_growth.1.portfolio_fit_score,66.66666666666666
+CALCULATION,scores.etf_growth.1.client_alignment_score,
+CALCULATION,scores.etf_growth.1.total_score,
+CALCULATION,scores.etf_growth.1.observed_score,74.35897435897436
+CALCULATION,scores.etf_growth.1.coverage,0.6499999999999999
+CALCULATION,scores.etf_growth.1.sleeve,growth
+CALCULATION,scores.etf_growth.2.ticker,VWO
+CALCULATION,scores.etf_growth.2.cost_score,
+CALCULATION,scores.etf_growth.2.diversification_score,83.33333333333334
+CALCULATION,scores.etf_growth.2.risk_score,66.66666666666666
+CALCULATION,scores.etf_growth.2.liquidity_score,83.33333333333334
+CALCULATION,scores.etf_growth.2.portfolio_fit_score,100.0
+CALCULATION,scores.etf_growth.2.client_alignment_score,
+CALCULATION,scores.etf_growth.2.total_score,
+CALCULATION,scores.etf_growth.2.observed_score,84.61538461538463
+CALCULATION,scores.etf_growth.2.coverage,0.6499999999999999
+CALCULATION,scores.etf_growth.2.sleeve,growth
+CALCULATION,scores.etf_growth.3.ticker,XLC
+CALCULATION,scores.etf_growth.3.cost_score,
+CALCULATION,scores.etf_growth.3.diversification_score,0.0
+CALCULATION,scores.etf_growth.3.risk_score,33.33333333333333
+CALCULATION,scores.etf_growth.3.liquidity_score,50.0
+CALCULATION,scores.etf_growth.3.portfolio_fit_score,33.33333333333333
+CALCULATION,scores.etf_growth.3.client_alignment_score,
+CALCULATION,scores.etf_growth.3.total_score,
+CALCULATION,scores.etf_growth.3.observed_score,26.923076923076927
+CALCULATION,scores.etf_growth.3.coverage,0.6499999999999999
+CALCULATION,scores.etf_growth.3.sleeve,growth
+CALCULATION,scores.etf_growth.4.ticker,AAXJ
+CALCULATION,scores.etf_growth.4.cost_score,0.0
+CALCULATION,scores.etf_growth.4.diversification_score,33.33333333333333
+CALCULATION,scores.etf_growth.4.risk_score,16.666666666666664
+CALCULATION,scores.etf_growth.4.liquidity_score,0.0
+CALCULATION,scores.etf_growth.4.portfolio_fit_score,50.0
+CALCULATION,scores.etf_growth.4.client_alignment_score,
+CALCULATION,scores.etf_growth.4.total_score,27.777777777777775
+CALCULATION,scores.etf_growth.4.observed_score,27.777777777777775
+CALCULATION,scores.etf_growth.4.coverage,0.75
+CALCULATION,scores.etf_growth.4.sleeve,growth
+CALCULATION,scores.etf_growth.5.ticker,EWT
+CALCULATION,scores.etf_growth.5.cost_score,100.0
+CALCULATION,scores.etf_growth.5.diversification_score,16.666666666666664
+CALCULATION,scores.etf_growth.5.risk_score,0.0
+CALCULATION,scores.etf_growth.5.liquidity_score,16.666666666666664
+CALCULATION,scores.etf_growth.5.portfolio_fit_score,0.0
+CALCULATION,scores.etf_growth.5.client_alignment_score,
+CALCULATION,scores.etf_growth.5.total_score,17.77777777777778
+CALCULATION,scores.etf_growth.5.observed_score,17.77777777777778
+CALCULATION,scores.etf_growth.5.coverage,0.75
+CALCULATION,scores.etf_growth.5.sleeve,growth
+CALCULATION,scores.etf_growth.6.ticker,ESGV
+CALCULATION,scores.etf_growth.6.cost_score,
+CALCULATION,scores.etf_growth.6.diversification_score,50.0
+CALCULATION,scores.etf_growth.6.risk_score,50.0
+CALCULATION,scores.etf_growth.6.liquidity_score,33.33333333333333
+CALCULATION,scores.etf_growth.6.portfolio_fit_score,16.666666666666664
+CALCULATION,scores.etf_growth.6.client_alignment_score,
+CALCULATION,scores.etf_growth.6.total_score,
+CALCULATION,scores.etf_growth.6.observed_score,35.897435897435905
+CALCULATION,scores.etf_growth.6.coverage,0.6499999999999999
+CALCULATION,scores.etf_growth.6.sleeve,growth
+CALCULATION,scores.etf_bond.0.ticker,GOVT
+CALCULATION,scores.etf_bond.0.cost_score,
+CALCULATION,scores.etf_bond.0.diversification_score,
+CALCULATION,scores.etf_bond.0.risk_score,
+CALCULATION,scores.etf_bond.0.liquidity_score,
+CALCULATION,scores.etf_bond.0.portfolio_fit_score,
+CALCULATION,scores.etf_bond.0.client_alignment_score,100.0
+CALCULATION,scores.etf_bond.0.total_score,
+CALCULATION,scores.etf_bond.0.observed_score,100.0
+CALCULATION,scores.etf_bond.0.coverage,0.3
+CALCULATION,scores.etf_bond.0.sleeve,bond
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.0.ticker,VT
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.0.base_score,91.02564102564104
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.0.top5_frequency,1.0
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.0.base_rank,1.0
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.1.ticker,VOO
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.1.base_score,74.35897435897435
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.1.top5_frequency,1.0
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.1.base_rank,3.0
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.2.ticker,VWO
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.2.base_score,84.61538461538461
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.2.top5_frequency,1.0
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.2.base_rank,2.0
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.3.ticker,ESGV
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.3.base_score,35.8974358974359
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.3.top5_frequency,0.988
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.3.base_rank,4.0
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.4.ticker,AAXJ
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.4.base_score,27.777777777777775
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.4.top5_frequency,0.562
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.4.base_rank,5.0
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.5.ticker,XLC
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.5.base_score,26.923076923076923
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.5.top5_frequency,0.3926
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.5.base_rank,6.0
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.6.ticker,EWT
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.6.base_score,17.777777777777775
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.6.top5_frequency,0.0574
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_growth.6.base_rank,7.0
+CALCULATION,top_n_frequency_under_dirichlet_weights.etf_bond,fewer than 2 securities; sensitivity not meaningful
+ASSUMPTION,method.winsorize.0,0.01
+ASSUMPTION,method.winsorize.1,0.99
+ASSUMPTION,method.min_sector_size,5
+ASSUMPTION,method.min_coverage,0.75
+ASSUMPTION,method.financial_sectors.0,financial_services
+ASSUMPTION,method.financial_sectors.1,financials
+ASSUMPTION,method.financial_sectors.2,financial
+ASSUMPTION,weights.stock.risk,0.2
+ASSUMPTION,weights.stock.quality,0.25
+ASSUMPTION,weights.stock.valuation,0.2
+ASSUMPTION,weights.stock.portfolio_fit,0.25
+ASSUMPTION,weights.stock.technical,0.1
+ASSUMPTION,weights.etf_growth.cost,0.1
+ASSUMPTION,weights.etf_growth.diversification,0.15
+ASSUMPTION,weights.etf_growth.risk,0.2
+ASSUMPTION,weights.etf_growth.liquidity,0.05
+ASSUMPTION,weights.etf_growth.portfolio_fit,0.25
+ASSUMPTION,weights.etf_growth.client_alignment,0.25
+ASSUMPTION,weights.etf_bond.cost,0.15
+ASSUMPTION,weights.etf_bond.diversification,0.1
+ASSUMPTION,weights.etf_bond.risk,0.2
+ASSUMPTION,weights.etf_bond.liquidity,0.1
+ASSUMPTION,weights.etf_bond.portfolio_fit,0.15
+ASSUMPTION,weights.etf_bond.client_alignment,0.3
+ASSUMPTION,sensitivity.draws,5000
+ASSUMPTION,sensitivity.concentration,50
+ASSUMPTION,sensitivity.top_n,5
+ASSUMPTION,sensitivity.seed,2026
+ASSUMPTION,note,Weights are team preferences; ranks are within sector; NaN never zero-filled.
+TEAM DECISION,decision,"Pending team judgment; evidence only, no automatic buy/sell decision"

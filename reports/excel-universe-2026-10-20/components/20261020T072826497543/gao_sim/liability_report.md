@@ -1,0 +1,199 @@
+# Liability engine: annuity-due reserve and Treasury defeasance cost
+
+Generated 2026-10-20T07:28:28.265442+00:00. Rates are decimals; dollar amounts are USD.
+
+## FACT
+
+| Field | Value |
+| --- | --- |
+| simulation_as_of | 2026-10-17 |
+| curve_as_of | 2026-10-17 |
+| curve_source | ASSUMPTION - illustrative placeholder, replace with verified Treasury zero curve |
+| seed | 2026 |
+| schedule.0.year | 2033 |
+| schedule.0.amount | 50,000 |
+| schedule.1.year | 2034 |
+| schedule.1.amount | 50,000 |
+| schedule.2.year | 2035 |
+| schedule.2.amount | 50,000 |
+| schedule.3.year | 2036 |
+| schedule.3.amount | 50,000 |
+| schedule.4.year | 2037 |
+| schedule.4.amount | 50,000 |
+| schedule.5.year | 2038 |
+| schedule.5.amount | 50,000 |
+| schedule.6.year | 2039 |
+| schedule.6.amount | 50,000 |
+| schedule.7.year | 2040 |
+| schedule.7.amount | 50,000 |
+| schedule.8.year | 2041 |
+| schedule.8.amount | 50,000 |
+| schedule.9.year | 2042 |
+| schedule.9.amount | 50,000 |
+
+## CALCULATION
+
+| Field | Value |
+| --- | --- |
+| pv_start_2033_on_config_forward_curve | 410,261.52 |
+| defeasance_cost_by_purchase_year.0.purchase_year | 2027 |
+| defeasance_cost_by_purchase_year.0.curve_as_of | 2026-10-17 |
+| defeasance_cost_by_purchase_year.0.nominal_cost | 322,836.23 |
+| defeasance_cost_by_purchase_year.0.face_total | 500,000 |
+| defeasance_cost_by_purchase_year.0.cost_2026_dollars_infl_0.025 | 314,962.18 |
+| defeasance_cost_by_purchase_year.0.cost_2026_dollars_infl_0.04 | 310,419.45 |
+| defeasance_cost_by_purchase_year.1.purchase_year | 2028 |
+| defeasance_cost_by_purchase_year.1.curve_as_of | 2026-10-17 |
+| defeasance_cost_by_purchase_year.1.nominal_cost | 334,942.59 |
+| defeasance_cost_by_purchase_year.1.face_total | 500,000 |
+| defeasance_cost_by_purchase_year.1.cost_2026_dollars_infl_0.025 | 318,803.18 |
+| defeasance_cost_by_purchase_year.1.cost_2026_dollars_infl_0.04 | 309,673.25 |
+| defeasance_cost_by_purchase_year.2.purchase_year | 2029 |
+| defeasance_cost_by_purchase_year.2.curve_as_of | 2026-10-17 |
+| defeasance_cost_by_purchase_year.2.nominal_cost | 347,837.96 |
+| defeasance_cost_by_purchase_year.2.face_total | 500,000 |
+| defeasance_cost_by_purchase_year.2.cost_2026_dollars_infl_0.025 | 323,002.13 |
+| defeasance_cost_by_purchase_year.2.cost_2026_dollars_infl_0.04 | 309,226.68 |
+| defeasance_cost_by_purchase_year.3.purchase_year | 2030 |
+| defeasance_cost_by_purchase_year.3.curve_as_of | 2026-10-17 |
+| defeasance_cost_by_purchase_year.3.nominal_cost | 362,100.32 |
+| defeasance_cost_by_purchase_year.3.face_total | 500,000 |
+| defeasance_cost_by_purchase_year.3.cost_2026_dollars_infl_0.025 | 328,045.02 |
+| defeasance_cost_by_purchase_year.3.cost_2026_dollars_infl_0.04 | 309,524.87 |
+| defeasance_cost_by_purchase_year.4.purchase_year | 2031 |
+| defeasance_cost_by_purchase_year.4.curve_as_of | 2026-10-17 |
+| defeasance_cost_by_purchase_year.4.nominal_cost | 376,946.96 |
+| defeasance_cost_by_purchase_year.4.face_total | 500,000 |
+| defeasance_cost_by_purchase_year.4.cost_2026_dollars_infl_0.025 | 333,166.19 |
+| defeasance_cost_by_purchase_year.4.cost_2026_dollars_infl_0.04 | 309,822.92 |
+| defeasance_cost_by_purchase_year.5.purchase_year | 2032 |
+| defeasance_cost_by_purchase_year.5.curve_as_of | 2026-10-17 |
+| defeasance_cost_by_purchase_year.5.nominal_cost | 392,779.64 |
+| defeasance_cost_by_purchase_year.5.face_total | 500,000 |
+| defeasance_cost_by_purchase_year.5.cost_2026_dollars_infl_0.025 | 338,692.65 |
+| defeasance_cost_by_purchase_year.5.cost_2026_dollars_infl_0.04 | 310,419.45 |
+| defeasance_cost_by_purchase_year.6.purchase_year | 2033 |
+| defeasance_cost_by_purchase_year.6.curve_as_of | 2026-10-17 |
+| defeasance_cost_by_purchase_year.6.nominal_cost | 410,261.52 |
+| defeasance_cost_by_purchase_year.6.face_total | 500,000 |
+| defeasance_cost_by_purchase_year.6.cost_2026_dollars_infl_0.025 | 345,138.76 |
+| defeasance_cost_by_purchase_year.6.cost_2026_dollars_infl_0.04 | 311,765.04 |
+| pv_flat_curves.0.flat_rate | 0.02 |
+| pv_flat_curves.0.pv_at_2033 | 458,111.84 |
+| pv_flat_curves.0.pv_at_2033_real | 385,393.56 |
+| pv_flat_curves.1.flat_rate | 0.03 |
+| pv_flat_curves.1.pv_at_2033 | 439,305.45 |
+| pv_flat_curves.1.pv_at_2033_real | 369,572.4 |
+| pv_flat_curves.2.flat_rate | 0.04 |
+| pv_flat_curves.2.pv_at_2033 | 421,766.58 |
+| pv_flat_curves.2.pv_at_2033_real | 354,817.56 |
+| pv_flat_curves.3.flat_rate | 0.05 |
+| pv_flat_curves.3.pv_at_2033 | 405,391.08 |
+| pv_flat_curves.3.pv_at_2033_real | 341,041.43 |
+
+## ASSUMPTION
+
+| Field | Value |
+| --- | --- |
+| simulation.as_of | 2026-10-17 |
+| simulation.seed | 2026 |
+| simulation.simulations | 20000 |
+| simulation.start_year | 2027 |
+| simulation.end_year | 2033 |
+| simulation.history.tickers.equity | VT |
+| simulation.history.tickers.bond | GOVT |
+| simulation.history.tickers.yield10 | ^TNX |
+| simulation.history.lookback_years | 10 |
+| simulation.history.block_months | 6 |
+| simulation.history.demo.as_of | 2026-10-09 |
+| simulation.history.demo.months | 120 |
+| simulation.history.demo.equity.mean | 0.0065 |
+| simulation.history.demo.equity.vol | 0.045 |
+| simulation.history.demo.bond.mean | 0.003 |
+| simulation.history.demo.bond.vol | 0.015 |
+| simulation.history.demo.equity_bond_corr | 0.15 |
+| simulation.history.demo.dy10.vol | 0.002 |
+| simulation.history.demo.bond_duration | 6 |
+| simulation.curve_dynamics.slope_sigma_annual | 0.004 |
+| simulation.policies.equity_weight.2027 | 0.6 |
+| simulation.policies.equity_weight.2028 | 0.6 |
+| simulation.policies.equity_weight.2029 | 0.6 |
+| simulation.policies.equity_weight.2030 | 0.6 |
+| simulation.policies.equity_weight.2031 | 0.4 |
+| simulation.policies.equity_weight.2032 | 0.2 |
+| simulation.policies.lock_order | earliest |
+| simulation.risk.tail | 0.05 |
+| simulation.risk.funding_certainty_target | 0.95 |
+| simulation.nested.from_year | 2031 |
+| simulation.nested.outer_paths | 400 |
+| simulation.nested.inner_paths | 1000 |
+| simulation.nested.seed | 20310 |
+| simulation.nested.floor_instrument_years | 2 |
+| simulation.nested.floor_step | 25000 |
+| simulation.nested.floor_max | 400000 |
+| simulation.nested.confidence | 0.95 |
+| simulation.nested.facility_fractions.0 | 0 |
+| simulation.nested.facility_fractions.1 | 0.1 |
+| simulation.nested.facility_fractions.2 | 0.2 |
+| simulation.nested.facility_fractions.3 | 0.3 |
+| simulation.nested.facility_fractions.4 | 0.4 |
+| simulation.nested.facility_fractions.5 | 0.5 |
+| simulation.nested.facility_fractions.6 | 0.6 |
+| simulation.nested.facility_fractions.7 | 0.7 |
+| simulation.nested.facility_fractions.8 | 0.8 |
+| simulation.nested.facility_fractions.9 | 0.9 |
+| simulation.nested.facility_fractions.10 | 1 |
+| simulation.nested.chosen_fraction | 0.5 |
+| simulation.nested.range_quantiles.0 | 0.05 |
+| simulation.nested.range_quantiles.1 | 0.95 |
+| simulation.nested.cushion | 50000 |
+| simulation.stress.as_of | 2026-10-17 |
+| simulation.stress.baseline.equity_return | 0.07 |
+| simulation.stress.baseline.bond_return | 0.035 |
+| simulation.stress.scenarios.crash_2008_style_2032.year | 2032 |
+| simulation.stress.scenarios.crash_2008_style_2032.equity | -0.37 |
+| simulation.stress.scenarios.crash_2008_style_2032.bond | 0.05 |
+| simulation.stress.scenarios.crash_2008_style_2032.level_shift | -0.015 |
+| simulation.stress.scenarios.yields_2pct_2033.curve_flat_2033 | 0.02 |
+| simulation.stress.scenarios.drawdown_2022_style_2032.year | 2032 |
+| simulation.stress.scenarios.drawdown_2022_style_2032.equity | -0.18 |
+| simulation.stress.scenarios.drawdown_2022_style_2032.bond | -0.13 |
+| simulation.stress.scenarios.drawdown_2022_style_2032.level_shift | 0.025 |
+| liabilities.as_of | 2026-10-17 |
+| liabilities.base_year | 2026 |
+| liabilities.inflation_rates.0 | 0.025 |
+| liabilities.inflation_rates.1 | 0.04 |
+| liabilities.contributions.2027 | 300000 |
+| liabilities.contributions.2028 | 150000 |
+| liabilities.liabilities.first_year | 2033 |
+| liabilities.liabilities.count | 10 |
+| liabilities.liabilities.annual_payment | 50000 |
+| liabilities.curve.as_of | 2026-10-17 |
+| liabilities.curve.source | ASSUMPTION - illustrative placeholder, replace with verified Treasury zero curve |
+| liabilities.curve.reference_year | 2027 |
+| liabilities.curve.maturities.0 | 0.5 |
+| liabilities.curve.maturities.1 | 1 |
+| liabilities.curve.maturities.2 | 2 |
+| liabilities.curve.maturities.3 | 3 |
+| liabilities.curve.maturities.4 | 5 |
+| liabilities.curve.maturities.5 | 7 |
+| liabilities.curve.maturities.6 | 10 |
+| liabilities.curve.maturities.7 | 20 |
+| liabilities.curve.maturities.8 | 30 |
+| liabilities.curve.rates.0 | 0.037 |
+| liabilities.curve.rates.1 | 0.0375 |
+| liabilities.curve.rates.2 | 0.038 |
+| liabilities.curve.rates.3 | 0.039 |
+| liabilities.curve.rates.4 | 0.04 |
+| liabilities.curve.rates.5 | 0.0415 |
+| liabilities.curve.rates.6 | 0.043 |
+| liabilities.curve.rates.7 | 0.047 |
+| liabilities.curve.rates.8 | 0.046 |
+| liabilities.curve.floor | 0 |
+
+## TEAM DECISION
+
+| Field | Value |
+| --- | --- |
+| decision | Pending team judgment; evidence only, no automatic buy/sell decision |
+

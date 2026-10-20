@@ -1,0 +1,445 @@
+{
+  "FACT": {
+    "sources": [
+      {
+        "ticker": "VT",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:47.942792+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "ticker": "VOO",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:49.462003+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "ticker": "ACWI",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:50.031489+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "expense_ratio": {
+            "value": 0.0032,
+            "source": "https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf",
+            "as_of": "2026-10-10",
+            "note": "Manually verified public product page; prospectus fee, observation date"
+          },
+          "holdings_count": {
+            "value": 2196,
+            "source": "https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf",
+            "as_of": "2026-10-08",
+            "note": "Provider holdings date; retrieved 2026-10-10"
+          }
+        }
+      },
+      {
+        "ticker": "AAXJ",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:50.430484+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "expense_ratio": {
+            "value": 0.0072,
+            "source": "https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf",
+            "as_of": "2026-10-10",
+            "note": "Manually verified public product page; prospectus fee, observation date"
+          },
+          "holdings_count": {
+            "value": 950,
+            "source": "https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf",
+            "as_of": "2026-10-08",
+            "note": "Provider holdings date; retrieved 2026-10-10"
+          }
+        }
+      },
+      {
+        "ticker": "XLC",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:50.767387+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "ticker": "ESGV",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:51.159296+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "ticker": "EWT",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:51.651018+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "expense_ratio": {
+            "value": 0.0059,
+            "source": "https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf",
+            "as_of": "2026-10-10",
+            "note": "Manually verified public product page; prospectus fee, observation date"
+          },
+          "holdings_count": {
+            "value": 77,
+            "source": "https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf",
+            "as_of": "2026-10-08",
+            "note": "Provider holdings date; retrieved 2026-10-10"
+          }
+        }
+      },
+      {
+        "ticker": "GOVT",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:52.318897+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "effective_duration": {
+            "value": 5.69,
+            "source": "https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf",
+            "as_of": "2026-06-30",
+            "note": "iShares fact sheet \"Effective Duration\" field; fact sheet quarter-end date; retrieved 2026-10-16"
+          },
+          "weighted_avg_maturity": {
+            "value": 7.62,
+            "source": "https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf",
+            "as_of": "2026-06-30",
+            "note": "iShares fact sheet \"Weighted Avg Maturity\" field; fact sheet quarter-end date; retrieved 2026-10-16"
+          }
+        }
+      },
+      {
+        "ticker": "VWO",
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T07:28:25.607484+00:00",
+        "cache_hit": false,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      }
+    ]
+  },
+  "CALCULATION": {
+    "pairs": [
+      {
+        "first": "VT",
+        "second": "VOO",
+        "correlation": 0.9693173453114369,
+        "potential_duplication": true,
+        "overlap": 0.2082621,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.224507901,
+        "second_coverage": 0.391068094
+      },
+      {
+        "first": "VT",
+        "second": "VWO",
+        "correlation": 0.8062081708816614,
+        "potential_duplication": false,
+        "overlap": 0.016245801,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.224507901,
+        "second_coverage": 0.2723162969
+      },
+      {
+        "first": "VT",
+        "second": "XLC",
+        "correlation": 0.7817761419745539,
+        "potential_duplication": false,
+        "overlap": 0.0445001,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.224507901,
+        "second_coverage": 0.736875597
+      },
+      {
+        "first": "VT",
+        "second": "GOVT",
+        "correlation": 0.116568347768697,
+        "potential_duplication": false,
+        "overlap": null,
+        "status": "unavailable"
+      },
+      {
+        "first": "VT",
+        "second": "AAXJ",
+        "correlation": 0.7761643639131696,
+        "potential_duplication": false,
+        "overlap": 0.016245801,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.224507901,
+        "second_coverage": 0.436411115
+      },
+      {
+        "first": "VT",
+        "second": "EWT",
+        "correlation": 0.7638112482591983,
+        "potential_duplication": false,
+        "overlap": 0.016245801,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.224507901,
+        "second_coverage": 0.49292240000000004
+      },
+      {
+        "first": "VT",
+        "second": "ESGV",
+        "correlation": 0.965389428626956,
+        "potential_duplication": true,
+        "overlap": 0.2082621,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.224507901,
+        "second_coverage": 0.426114493
+      },
+      {
+        "first": "VOO",
+        "second": "VWO",
+        "correlation": 0.6881642610178371,
+        "potential_duplication": false,
+        "overlap": 0,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.391068094,
+        "second_coverage": 0.2723162969
+      },
+      {
+        "first": "VOO",
+        "second": "XLC",
+        "correlation": 0.817957899002529,
+        "potential_duplication": false,
+        "overlap": 0.079541001,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.391068094,
+        "second_coverage": 0.736875597
+      },
+      {
+        "first": "VOO",
+        "second": "GOVT",
+        "correlation": 0.07616920399429022,
+        "potential_duplication": false,
+        "overlap": null,
+        "status": "unavailable"
+      },
+      {
+        "first": "VOO",
+        "second": "AAXJ",
+        "correlation": 0.6564329791372931,
+        "potential_duplication": false,
+        "overlap": 0,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.391068094,
+        "second_coverage": 0.436411115
+      },
+      {
+        "first": "VOO",
+        "second": "EWT",
+        "correlation": 0.6908929007687961,
+        "potential_duplication": false,
+        "overlap": 0,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.391068094,
+        "second_coverage": 0.49292240000000004
+      },
+      {
+        "first": "VOO",
+        "second": "ESGV",
+        "correlation": 0.9931509636555809,
+        "potential_duplication": true,
+        "overlap": 0.391068094,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.391068094,
+        "second_coverage": 0.426114493
+      },
+      {
+        "first": "VWO",
+        "second": "XLC",
+        "correlation": 0.5389711899803953,
+        "potential_duplication": false,
+        "overlap": 0,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.2723162969,
+        "second_coverage": 0.736875597
+      },
+      {
+        "first": "VWO",
+        "second": "GOVT",
+        "correlation": 0.11527769204880585,
+        "potential_duplication": false,
+        "overlap": null,
+        "status": "unavailable"
+      },
+      {
+        "first": "VWO",
+        "second": "AAXJ",
+        "correlation": 0.960719838764883,
+        "potential_duplication": true,
+        "overlap": 0.24351489799999998,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.2723162969,
+        "second_coverage": 0.436411115
+      },
+      {
+        "first": "VWO",
+        "second": "EWT",
+        "correlation": 0.8002389913032054,
+        "potential_duplication": false,
+        "overlap": 0.1936004995,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.2723162969,
+        "second_coverage": 0.49292240000000004
+      },
+      {
+        "first": "VWO",
+        "second": "ESGV",
+        "correlation": 0.6921738116874022,
+        "potential_duplication": false,
+        "overlap": 0,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.2723162969,
+        "second_coverage": 0.426114493
+      },
+      {
+        "first": "XLC",
+        "second": "GOVT",
+        "correlation": 0.07827852588638674,
+        "potential_duplication": false,
+        "overlap": null,
+        "status": "unavailable"
+      },
+      {
+        "first": "XLC",
+        "second": "AAXJ",
+        "correlation": 0.492877047581538,
+        "potential_duplication": false,
+        "overlap": 0,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.736875597,
+        "second_coverage": 0.436411115
+      },
+      {
+        "first": "XLC",
+        "second": "EWT",
+        "correlation": 0.4780645464610461,
+        "potential_duplication": false,
+        "overlap": 0,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.736875597,
+        "second_coverage": 0.49292240000000004
+      },
+      {
+        "first": "XLC",
+        "second": "ESGV",
+        "correlation": 0.8290003379047779,
+        "potential_duplication": false,
+        "overlap": 0.0873508,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.736875597,
+        "second_coverage": 0.426114493
+      },
+      {
+        "first": "GOVT",
+        "second": "AAXJ",
+        "correlation": 0.11352804346023174,
+        "potential_duplication": false,
+        "overlap": null,
+        "status": "unavailable"
+      },
+      {
+        "first": "GOVT",
+        "second": "EWT",
+        "correlation": 0.09459205131316226,
+        "potential_duplication": false,
+        "overlap": null,
+        "status": "unavailable"
+      },
+      {
+        "first": "GOVT",
+        "second": "ESGV",
+        "correlation": 0.08939785159138075,
+        "potential_duplication": false,
+        "overlap": null,
+        "status": "unavailable"
+      },
+      {
+        "first": "AAXJ",
+        "second": "EWT",
+        "correlation": 0.833212532990088,
+        "potential_duplication": false,
+        "overlap": 0.204303211,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.436411115,
+        "second_coverage": 0.49292240000000004
+      },
+      {
+        "first": "AAXJ",
+        "second": "ESGV",
+        "correlation": 0.6649145561816929,
+        "potential_duplication": false,
+        "overlap": 0,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.436411115,
+        "second_coverage": 0.426114493
+      },
+      {
+        "first": "EWT",
+        "second": "ESGV",
+        "correlation": 0.6964019916612416,
+        "potential_duplication": false,
+        "overlap": 0,
+        "status": "partial holdings overlap LOWER BOUND",
+        "first_coverage": 0.49292240000000004,
+        "second_coverage": 0.426114493
+      }
+    ],
+    "observations": 1255,
+    "start": "2021-10-19 00:00:00",
+    "end": "2026-10-19 00:00:00"
+  },
+  "ASSUMPTION": {
+    "threshold": 0.9
+  },
+  "TEAM DECISION": {
+    "interpretation": "High correlation flags potential duplication to investigate; partial holdings overlap is a lower bound"
+  }
+}

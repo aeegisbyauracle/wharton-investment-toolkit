@@ -1,0 +1,101 @@
+section,metric,value
+FACT,source,Supplied Gao Case Study pages 2–4
+FACT,retrieval_date,2026-10-10 (local supplied files)
+FACT,case.contributions.2027,300000
+FACT,case.contributions.2028,150000
+FACT,case.valuation_year,2033
+FACT,case.payment_start,2033
+FACT,case.payment_count,10
+FACT,case.annual_payment,50000
+FACT,missing_metrics,No live market yield curve; all forward yields are assumptions
+CALCULATION,reserve_sensitivity.0.yield,0.03
+CALCULATION,reserve_sensitivity.0.required_reserve,439305.4460939552
+CALCULATION,reserve_sensitivity.0.saving_vs_cash,60694.553906044806
+CALCULATION,reserve_sensitivity.0.break_even_reserve,-0.004235939068948299
+CALCULATION,reserve_sensitivity.0.break_even_with_cushion,0.01488292323515402
+CALCULATION,reserve_sensitivity.1.yield,0.04
+CALCULATION,reserve_sensitivity.1.required_reserve,421766.5805264614
+CALCULATION,reserve_sensitivity.1.saving_vs_cash,78233.41947353858
+CALCULATION,reserve_sensitivity.1.break_even_reserve,-0.011371921910642149
+CALCULATION,reserve_sensitivity.1.break_even_with_cushion,0.008369364808568721
+CALCULATION,reserve_sensitivity.2.yield,0.05
+CALCULATION,reserve_sensitivity.2.required_reserve,405391.08378220256
+CALCULATION,reserve_sensitivity.2.saving_vs_cash,94608.91621779744
+CALCULATION,reserve_sensitivity.2.break_even_reserve,-0.0182605981494295
+CALCULATION,reserve_sensitivity.2.break_even_with_cushion,0.0021037099139672123
+CALCULATION,future_values.0.return,0.04
+CALCULATION,future_values.0.value,562093.6409088002
+CALCULATION,future_values.0.draft_value,562094
+CALCULATION,future_values.0.difference_from_draft,-0.35909119981806725
+CALCULATION,future_values.1.return,0.05
+CALCULATION,future_values.1.value,593470.9265625002
+CALCULATION,future_values.1.draft_value,593471
+CALCULATION,future_values.1.difference_from_draft,-0.07343749981373549
+CALCULATION,future_values.2.return,0.06
+CALCULATION,future_values.2.value,626289.5703168001
+CALCULATION,future_values.2.draft_value,626290
+CALCULATION,future_values.2.difference_from_draft,-0.42968319985084236
+CALCULATION,future_values.3.return,0.07
+CALCULATION,future_values.3.value,660601.8651597002
+CALCULATION,future_values.3.draft_value,660602
+CALCULATION,future_values.3.difference_from_draft,-0.13484029984101653
+CALCULATION,draft_reserve_audit.0.yield,0.03
+CALCULATION,draft_reserve_audit.0.draft,439305
+CALCULATION,draft_reserve_audit.0.recalculated,439305.4460939552
+CALCULATION,draft_reserve_audit.0.difference,0.44609395519364625
+CALCULATION,draft_reserve_audit.1.yield,0.04
+CALCULATION,draft_reserve_audit.1.draft,421767
+CALCULATION,draft_reserve_audit.1.recalculated,421766.5805264614
+CALCULATION,draft_reserve_audit.1.difference,-0.4194735385826789
+CALCULATION,draft_reserve_audit.2.yield,0.05
+CALCULATION,draft_reserve_audit.2.draft,405391
+CALCULATION,draft_reserve_audit.2.recalculated,405391.08378220256
+CALCULATION,draft_reserve_audit.2.difference,0.0837822025641799
+CALCULATION,ladder_cost,421766.5805264614
+ASSUMPTION,stock_return,0.08
+ASSUMPTION,stock_volatility,0.16
+ASSUMPTION,bond_return,0.04
+ASSUMPTION,bond_volatility,0.06
+ASSUMPTION,correlation,0.2
+ASSUMPTION,risk_free_rate,0.035
+ASSUMPTION,reserve_yield,0.04
+ASSUMPTION,reserve_yields.0,0.03
+ASSUMPTION,reserve_yields.1,0.04
+ASSUMPTION,reserve_yields.2,0.05
+ASSUMPTION,cushion,50000
+ASSUMPTION,simulations,30000
+ASSUMPTION,seed,2026
+ASSUMPTION,distribution,normal
+ASSUMPTION,funding_certainty_target,0.95
+ASSUMPTION,facility_thresholds.0,0
+ASSUMPTION,facility_thresholds.1,50000
+ASSUMPTION,facility_thresholds.2,100000
+ASSUMPTION,facility_thresholds.3,125000
+ASSUMPTION,facility_thresholds.4,150000
+ASSUMPTION,facility_thresholds.5,200000
+ASSUMPTION,inflation_rates.0,0.025
+ASSUMPTION,inflation_rates.1,0.04
+ASSUMPTION,pledge_rounding,25000
+ASSUMPTION,pledge_low_quantile,0.05
+ASSUMPTION,pledge_high_quantile,0.5
+ASSUMPTION,methodology,assumptions.md; beginning-year flows; no WInS gains; six growth periods
+TEAM DECISION,strategies.glide.2027,0.6
+TEAM DECISION,strategies.glide.2028,0.6
+TEAM DECISION,strategies.glide.2029,0.6
+TEAM DECISION,strategies.glide.2030,0.6
+TEAM DECISION,strategies.glide.2031,0.4
+TEAM DECISION,strategies.glide.2032,0.2
+TEAM DECISION,strategies.constant_60_40.2027,0.6
+TEAM DECISION,strategies.constant_60_40.2028,0.6
+TEAM DECISION,strategies.constant_60_40.2029,0.6
+TEAM DECISION,strategies.constant_60_40.2030,0.6
+TEAM DECISION,strategies.constant_60_40.2031,0.6
+TEAM DECISION,strategies.constant_60_40.2032,0.6
+TEAM DECISION,strategies.high_equity.2027,0.9
+TEAM DECISION,strategies.high_equity.2028,0.9
+TEAM DECISION,strategies.high_equity.2029,0.9
+TEAM DECISION,strategies.high_equity.2030,0.9
+TEAM DECISION,strategies.high_equity.2031,0.9
+TEAM DECISION,strategies.high_equity.2032,0.9
+TEAM DECISION,cushion,50000
+TEAM DECISION,funding_certainty_target,0.95

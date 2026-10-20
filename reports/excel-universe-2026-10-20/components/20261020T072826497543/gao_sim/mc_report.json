@@ -1,0 +1,214 @@
+{
+  "FACT": {
+    "simulation_as_of": "2026-10-17",
+    "curve_as_of": "2026-10-17",
+    "curve_source": "ASSUMPTION - illustrative placeholder, replace with verified Treasury zero curve",
+    "seed": 2026,
+    "history_as_of": "2026-10-19",
+    "history_source": "Yahoo Finance via yfinance",
+    "history_months": 120
+  },
+  "CALCULATION": [
+    {
+      "strategy": "lock_early_treasury_ladder",
+      "as_of": "2026-10-17",
+      "paths": 20000,
+      "p_all_10_funded": 1.0,
+      "p_funded_std_error": 0.0,
+      "meets_certainty_target": true,
+      "expected_shortfall_unconditional": 0.0,
+      "expected_shortfall_given_shortfall": 0.0,
+      "cvar_5pct_surplus": 119153.1664183477,
+      "surplus_mean": 177007.3490018827,
+      "surplus_p5": 129059.05531250444,
+      "surplus_p25": 156442.22002901396,
+      "surplus_p50": 176042.42653922716,
+      "surplus_p75": 196695.72571491916,
+      "surplus_p95": 228153.62997229653,
+      "surplus_mean_2026usd_infl_0.025": 148910.1290695617,
+      "surplus_p50_2026usd_infl_0.025": 148098.3733471785,
+      "expected_shortfall_2026usd_infl_0.025": 0.0,
+      "surplus_mean_2026usd_infl_0.04": 134511.03757420514,
+      "surplus_p50_2026usd_infl_0.04": 133777.77580647438,
+      "expected_shortfall_2026usd_infl_0.04": 0.0
+    },
+    {
+      "strategy": "grow_then_buy_reserve_2033",
+      "as_of": "2026-10-17",
+      "paths": 20000,
+      "p_all_10_funded": 0.9986,
+      "p_funded_std_error": 0.000264389863648359,
+      "meets_certainty_target": true,
+      "expected_shortfall_unconditional": 27.14327047758365,
+      "expected_shortfall_given_shortfall": 19388.050341131177,
+      "cvar_5pct_surplus": 75523.24195239243,
+      "surplus_mean": 278419.90521469724,
+      "surplus_p5": 111334.03815016674,
+      "surplus_p25": 203199.9810133236,
+      "surplus_p50": 272525.5649589008,
+      "surplus_p75": 346923.63931715663,
+      "surplus_p95": 464912.96259507927,
+      "surplus_mean_2026usd_infl_0.025": 234224.98701234558,
+      "surplus_p50_2026usd_infl_0.025": 229266.2834713913,
+      "expected_shortfall_2026usd_infl_0.025": 22.83468981925724,
+      "surplus_mean_2026usd_infl_0.04": 211576.24552267848,
+      "surplus_p50_2026usd_infl_0.04": 207097.03136522474,
+      "expected_shortfall_2026usd_infl_0.04": 20.62665474447749
+    }
+  ],
+  "ASSUMPTION": {
+    "simulation": {
+      "as_of": "2026-10-17",
+      "seed": 2026,
+      "simulations": 20000,
+      "start_year": 2027,
+      "end_year": 2033,
+      "history": {
+        "tickers": {
+          "equity": "VT",
+          "bond": "GOVT",
+          "yield10": "^TNX"
+        },
+        "lookback_years": 10,
+        "block_months": 6,
+        "demo": {
+          "as_of": "2026-10-09",
+          "months": 120,
+          "equity": {
+            "mean": 0.0065,
+            "vol": 0.045
+          },
+          "bond": {
+            "mean": 0.003,
+            "vol": 0.015
+          },
+          "equity_bond_corr": 0.15,
+          "dy10": {
+            "vol": 0.002
+          },
+          "bond_duration": 6.0
+        }
+      },
+      "curve_dynamics": {
+        "slope_sigma_annual": 0.004
+      },
+      "policies": {
+        "equity_weight": {
+          "2027": 0.6,
+          "2028": 0.6,
+          "2029": 0.6,
+          "2030": 0.6,
+          "2031": 0.4,
+          "2032": 0.2
+        },
+        "lock_order": "earliest"
+      },
+      "risk": {
+        "tail": 0.05,
+        "funding_certainty_target": 0.95
+      },
+      "nested": {
+        "from_year": 2031,
+        "outer_paths": 400,
+        "inner_paths": 1000,
+        "seed": 20310,
+        "floor_instrument_years": 2,
+        "floor_step": 25000,
+        "floor_max": 400000,
+        "confidence": 0.95,
+        "facility_fractions": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "chosen_fraction": 0.5,
+        "range_quantiles": [
+          0.05,
+          0.95
+        ],
+        "cushion": 50000
+      },
+      "stress": {
+        "as_of": "2026-10-17",
+        "baseline": {
+          "equity_return": 0.07,
+          "bond_return": 0.035
+        },
+        "scenarios": {
+          "crash_2008_style_2032": {
+            "year": 2032,
+            "equity": -0.37,
+            "bond": 0.05,
+            "level_shift": -0.015
+          },
+          "yields_2pct_2033": {
+            "curve_flat_2033": 0.02
+          },
+          "drawdown_2022_style_2032": {
+            "year": 2032,
+            "equity": -0.18,
+            "bond": -0.13,
+            "level_shift": 0.025
+          }
+        }
+      }
+    },
+    "liabilities": {
+      "as_of": "2026-10-17",
+      "base_year": 2026,
+      "inflation_rates": [
+        0.025,
+        0.04
+      ],
+      "contributions": {
+        "2027": 300000,
+        "2028": 150000
+      },
+      "liabilities": {
+        "first_year": 2033,
+        "count": 10,
+        "annual_payment": 50000
+      },
+      "curve": {
+        "as_of": "2026-10-17",
+        "source": "ASSUMPTION - illustrative placeholder, replace with verified Treasury zero curve",
+        "reference_year": 2027,
+        "maturities": [
+          0.5,
+          1,
+          2,
+          3,
+          5,
+          7,
+          10,
+          20,
+          30
+        ],
+        "rates": [
+          0.037,
+          0.0375,
+          0.038,
+          0.039,
+          0.04,
+          0.0415,
+          0.043,
+          0.047,
+          0.046
+        ],
+        "floor": 0.0
+      }
+    },
+    "method": "Joint circular block bootstrap of monthly returns; stochastic 2033 curve = forward curve + bootstrapped 10y yield level + random-walk slope; surplus = free assets after reserve; shortfall = negative surplus; lock strategy's reserve cost is the unlocked remainder"
+  },
+  "TEAM DECISION": {
+    "decision": "Pending team judgment; evidence only, no automatic buy/sell decision"
+  }
+}

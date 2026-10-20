@@ -1,0 +1,247 @@
+{
+  "FACT": {
+    "sources": [
+      {
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:47.942792+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:49.462003+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T07:28:25.607484+00:00",
+        "cache_hit": false,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:50.767387+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      },
+      {
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:52.318897+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "effective_duration": {
+            "value": 5.69,
+            "source": "https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf",
+            "as_of": "2026-06-30",
+            "note": "iShares fact sheet \"Effective Duration\" field; fact sheet quarter-end date; retrieved 2026-10-16"
+          },
+          "weighted_avg_maturity": {
+            "value": 7.62,
+            "source": "https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf",
+            "as_of": "2026-06-30",
+            "note": "iShares fact sheet \"Weighted Avg Maturity\" field; fact sheet quarter-end date; retrieved 2026-10-16"
+          }
+        }
+      },
+      {
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:50.430484+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "expense_ratio": {
+            "value": 0.0072,
+            "source": "https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf",
+            "as_of": "2026-10-10",
+            "note": "Manually verified public product page; prospectus fee, observation date"
+          },
+          "holdings_count": {
+            "value": 950,
+            "source": "https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf",
+            "as_of": "2026-10-08",
+            "note": "Provider holdings date; retrieved 2026-10-10"
+          }
+        }
+      },
+      {
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:51.651018+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {
+          "expense_ratio": {
+            "value": 0.0059,
+            "source": "https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf",
+            "as_of": "2026-10-10",
+            "note": "Manually verified public product page; prospectus fee, observation date"
+          },
+          "holdings_count": {
+            "value": 77,
+            "source": "https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf",
+            "as_of": "2026-10-08",
+            "note": "Provider holdings date; retrieved 2026-10-10"
+          }
+        }
+      },
+      {
+        "source": "Yahoo Finance via yfinance",
+        "retrieved_at": "2026-10-20T06:45:51.159296+00:00",
+        "cache_hit": true,
+        "first_price_date": "2021-10-11",
+        "last_price_date": "2026-10-19",
+        "price_basis": "adjusted total-return proxy; Close for technicals",
+        "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
+        "synthetic": false,
+        "manual_values": {}
+      }
+    ]
+  },
+  "CALCULATION": {
+    "weekly_observations": 155,
+    "ledoit_wolf_shrinkage_delta": 0.03310654996188145,
+    "basket_volatility_annualized": 0.1264850448503872,
+    "risk_contributions": [
+      {
+        "ticker": "VT",
+        "weight": 0.125,
+        "marginal_contribution": 0.1254705081494747,
+        "risk_contribution": 0.015683813518684336,
+        "pct_of_risk": 0.12399737484566599
+      },
+      {
+        "ticker": "VOO",
+        "weight": 0.125,
+        "marginal_contribution": 0.1242198318974726,
+        "risk_contribution": 0.015527478987184075,
+        "pct_of_risk": 0.1227613826247265
+      },
+      {
+        "ticker": "VWO",
+        "weight": 0.125,
+        "marginal_contribution": 0.13215673173295275,
+        "risk_contribution": 0.016519591466619094,
+        "pct_of_risk": 0.13060509632707398
+      },
+      {
+        "ticker": "XLC",
+        "weight": 0.125,
+        "marginal_contribution": 0.11163184892385036,
+        "risk_contribution": 0.013953981115481295,
+        "pct_of_risk": 0.11032119356076253
+      },
+      {
+        "ticker": "GOVT",
+        "weight": 0.125,
+        "marginal_contribution": 0.005548973783275508,
+        "risk_contribution": 0.0006936217229094385,
+        "pct_of_risk": 0.005483823986700474
+      },
+      {
+        "ticker": "AAXJ",
+        "weight": 0.125,
+        "marginal_contribution": 0.16474265100566196,
+        "risk_contribution": 0.020592831375707745,
+        "pct_of_risk": 0.1628084284593959
+      },
+      {
+        "ticker": "EWT",
+        "weight": 0.125,
+        "marginal_contribution": 0.2101493239255093,
+        "risk_contribution": 0.026268665490688663,
+        "pct_of_risk": 0.2076819873982774
+      },
+      {
+        "ticker": "ESGV",
+        "weight": 0.125,
+        "marginal_contribution": 0.1379604893849003,
+        "risk_contribution": 0.017245061173112537,
+        "pct_of_risk": 0.13634071279739715
+      }
+    ],
+    "factor_regression": {
+      "alpha_monthly": 0.0020314650989666097,
+      "alpha_annualized": 0.024651806156531064,
+      "betas": {
+        "mkt_rf": 0.826058629944541,
+        "smb": -0.09040253402966815,
+        "hml": -0.021621584876836096,
+        "rmw": -0.09899331965861509,
+        "cma": 0.2300223791878363,
+        "mom": 0.03377754734862701
+      },
+      "r_squared": 0.8618882067230038,
+      "observations": 36,
+      "material_tilts": [
+        "mkt_rf: beta +0.83 (equity market exposure)",
+        "cma: beta +0.23 (tilted toward conservative-investment firms)"
+      ],
+      "period_start": "2023-09",
+      "period_end": "2026-08"
+    }
+  },
+  "ASSUMPTION": {
+    "weights": "EQUAL WEIGHT across the analysed tickers; not your actual holdings",
+    "config": {
+      "wins_csv": {
+        "drift_threshold": 0.01
+      },
+      "risk": {
+        "lookback_weeks": 156,
+        "min_observations": 104,
+        "shrinkage_target": "scaled_identity"
+      },
+      "factors": {
+        "five_factor_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip",
+        "momentum_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_CSV.zip",
+        "retrieved_at": "2026-10-16",
+        "cache_hours": 168,
+        "lookback_months": 36,
+        "min_observations": 24
+      },
+      "bonds": {
+        "reserve_yield_source": "config/strategy.yaml#model.reserve_yield"
+      }
+    },
+    "methodology": "Ledoit-Wolf shrinkage of the weekly covariance (not a forecast); monthly Fama-French 5-factor + momentum regression, a separate series."
+  },
+  "TEAM DECISION": {
+    "decision": "Pending team judgment"
+  },
+  "DATA QUALITY": {
+    "warnings": []
+  }
+}

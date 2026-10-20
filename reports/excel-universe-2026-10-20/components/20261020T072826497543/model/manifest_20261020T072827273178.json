@@ -1,0 +1,289 @@
+{
+  "created_at": "2026-10-20T07:28:27.272853+00:00",
+  "command": "model --root /Users/anshu/Desktop/wharton-investment-toolkit --output reports/excel-universe-2026-10-20/components/20261020T072826497543/model",
+  "python": "3.13.13",
+  "versions": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "yfinance": "1.7.0",
+    "PyYAML": "6.0.3"
+  },
+  "settings": {
+    "strategy": {
+      "case": {
+        "contributions": {
+          "2027": 300000,
+          "2028": 150000
+        },
+        "valuation_year": 2033,
+        "payment_start": 2033,
+        "payment_count": 10,
+        "annual_payment": 50000
+      },
+      "model": {
+        "stock_return": 0.08,
+        "stock_volatility": 0.16,
+        "bond_return": 0.04,
+        "bond_volatility": 0.06,
+        "correlation": 0.2,
+        "risk_free_rate": 0.035,
+        "reserve_yield": 0.04,
+        "reserve_yields": [
+          0.03,
+          0.04,
+          0.05
+        ],
+        "cushion": 50000,
+        "simulations": 30000,
+        "seed": 2026,
+        "distribution": "normal",
+        "funding_certainty_target": 0.95,
+        "facility_thresholds": [
+          0,
+          50000,
+          100000,
+          125000,
+          150000,
+          200000
+        ],
+        "inflation_rates": [
+          0.025,
+          0.04
+        ],
+        "pledge_rounding": 25000,
+        "pledge_low_quantile": 0.05,
+        "pledge_high_quantile": 0.5
+      },
+      "strategies": {
+        "glide": {
+          "2027": 0.6,
+          "2028": 0.6,
+          "2029": 0.6,
+          "2030": 0.6,
+          "2031": 0.4,
+          "2032": 0.2
+        },
+        "constant_60_40": {
+          "2027": 0.6,
+          "2028": 0.6,
+          "2029": 0.6,
+          "2030": 0.6,
+          "2031": 0.6,
+          "2032": 0.6
+        },
+        "high_equity": {
+          "2027": 0.9,
+          "2028": 0.9,
+          "2029": 0.9,
+          "2030": 0.9,
+          "2031": 0.9,
+          "2032": 0.9
+        }
+      },
+      "stress": {
+        "late_years": [
+          2031,
+          2032
+        ],
+        "scenarios": {
+          "dot_com_style": {
+            "stock": -0.22,
+            "bond": 0.08
+          },
+          "financial_crisis_style": {
+            "stock": -0.37,
+            "bond": 0.05
+          },
+          "covid_style": {
+            "stock": -0.34,
+            "bond": 0.03
+          }
+        }
+      },
+      "research": {
+        "benchmark": "VT",
+        "lookback_years": 5,
+        "cache_hours": 24,
+        "correlation_threshold": 0.9,
+        "candidate_weight": 0.05,
+        "min_observations": 60,
+        "var_confidence": 0.95
+      }
+    },
+    "scoring": {
+      "etf_rules": {
+        "core": {
+          "expense_ratio_lt": 0.0025,
+          "history_years_gte": 5,
+          "top10_concentration_lt": 0.4,
+          "aum_gte": null
+        },
+        "satellite": {
+          "expense_ratio_lt": 0.0025,
+          "history_years_gte": 5,
+          "aum_gte": null,
+          "client_alignment_gte": 1
+        },
+        "bond": {
+          "expense_ratio_lt": 0.0025,
+          "history_years_gte": 5,
+          "aum_gte": null
+        }
+      },
+      "pass_fail": {
+        "max_failed_rules": 0
+      },
+      "stock_rules": {
+        "volatility_lt": 0.35,
+        "max_drawdown_gte": -0.5,
+        "sharpe_gte": 0,
+        "return_on_equity_gte": 0.1,
+        "profit_margin_gte": 0,
+        "fcf_yield_gte": 0,
+        "debt_equity_lt": 2.0,
+        "revenue_growth_gte": 0
+      },
+      "stock": {
+        "risk": {
+          "metric": "volatility",
+          "weight": 0.25,
+          "good": 0.1,
+          "bad": 0.5
+        },
+        "quality": {
+          "metric": "return_on_equity",
+          "weight": 0.25,
+          "good": 0.25,
+          "bad": 0
+        },
+        "valuation": {
+          "metric": "fcf_yield",
+          "weight": 0.25,
+          "good": 0.08,
+          "bad": 0
+        },
+        "portfolio_fit": {
+          "metric": "volatility_change",
+          "weight": 0.2,
+          "good": -0.02,
+          "bad": 0.02
+        },
+        "technical_conditions": {
+          "metric": "price_to_sma200",
+          "weight": 0.05,
+          "good": -0.1,
+          "bad": 0.3
+        }
+      },
+      "etf": {
+        "cost": {
+          "metric": "expense_ratio",
+          "weight": 0.25,
+          "good": 0,
+          "bad": 0.01
+        },
+        "diversification": {
+          "metric": "top10_concentration",
+          "weight": 0.2,
+          "good": 0.1,
+          "bad": 0.7
+        },
+        "risk": {
+          "metric": "volatility",
+          "weight": 0.2,
+          "good": 0.05,
+          "bad": 0.35
+        },
+        "liquidity_stability": {
+          "metric": "aum",
+          "weight": 0.15,
+          "good": 10000000000,
+          "bad": 0
+        },
+        "portfolio_fit": {
+          "metric": "volatility_change",
+          "weight": 0.15,
+          "good": -0.02,
+          "bad": 0.02
+        },
+        "client_alignment": {
+          "metric": "client_alignment",
+          "weight": 0.05,
+          "good": 5,
+          "bad": 1
+        }
+      }
+    }
+  },
+  "configs": {
+    "advanced_risk.yaml": {
+      "sha256": "45e5812b1c79d32782b15b4965a8e513aa2885310641fc6593ec3520718ace60",
+      "content": "# Assumptions for src/advanced_risk.py. Decimal rates. Each number is either a\n# fixed modeling choice (commented why), a cited source, or a TEAM placeholder.\n\ndata:\n  lookback_weeks: 156 # 3y weekly, matches config/wins_analytics.yaml risk window\n  min_observations: 104\n\ngarch:\n  min_observations: 500 # ~2y of daily data; GARCH(1,1) is unstable on less\n  horizon_days: 21 # ~1 trading month forecast horizon; modeling choice\n\nblack_litterman:\n  tau: 0.05 # scalar on prior covariance; He & Litterman (1999) convention range 0.01-0.1, not calibrated\n  risk_aversion: 2.5 # delta in pi = delta*Sigma*w. ASSUMPTION, a common default; not estimated from market data.\n  market_weights: null # null => use config/portfolio.csv weights as the equilibrium proxy. NOT true market-cap\n  # weights; replace with a {ticker: weight} map if the team wants a cap-weighted reference.\n  # Views are TEAM inputs and each REQUIRES provenance. None are shipped: add real J.P. Morgan\n  # Long-Term Capital Market Assumptions figures only after reading them from the source.\n  # - assets: {VT: 1.0}          # absolute view on VT; relative view e.g. {VT: 1.0, GOVT: -1.0}\n  #   return: 0.07               # annual decimal return (or return spread for a relative view)\n  #   confidence: 0.5            # (0, 1]; Idzorek convention: 1 = trust the view fully\n  #   source: \"JPM LTCMA 2026, Table X\"\n  #   as_of: \"2026-10-16\"\n  views: []\n\noptimization:\n  cvar_confidence: 0.95\n  frontier_points: 15\n  # PLACEHOLDER constraints until the IPS is final (Nov 6). Team decision, not derived from the case.\n  max_position_weight: 0.45\n  sleeve_tolerance: 0.10 # each role sleeve (core/satellite/bond) may move +/-10pp from config/portfolio.csv\n  michaud:\n    resamples: 200\n    frontier_points: 10\n    seed: 2026\n"
+    },
+    "gates.yaml": {
+      "sha256": "7d8960d42ecb5e1b01aa7aa0f68420beb1215cc667e9869b9429569e9a669539",
+      "content": "# SINGLE source of truth for ETF hard gates and the WInS order checker.\n# Rates are DECIMALS (0.0025 = 0.25%). Dollar amounts are USD.\n# Gates produce PASS / FAIL / UNKNOWN / NOT_APPLICABLE evidence; they never recommend a trade.\nas_of: '2026-10-17' # date these thresholds were last confirmed by the team\nsource: Team instruction 2026-10-17 (gates); WInS limits = team reading of competition guide, re-verify\n\netf_gates:\n  top10_concentration: {op: lt, limit: 0.45, applies_to: all} # hard gate: must score BELOW 45%\n  expense_ratio: {op: lte, limit: 0.0025, applies_to: all} # <= 0.25%\n  aum: {op: gte, limit: 100000000, applies_to: all} # >= $100M\n  history_years:\n    op: gte\n    limit: 5\n    applies_to_asset_classes: [equity] # equity ETFs ONLY\n    exempt_subtypes: [treasury_target_maturity] # e.g. iShares iBonds Term Treasury series\n\nwins_checker:\n  min_price: 5.0 # price >= $5\n  max_order_to_daily_volume: 2.0 # order size <= 2x daily volume (literal team rule)\n  trade_limit: 200 # 200-trade counter\n  trade_warn_at: 180\n  approved_security_types: [common_stock, etf, adr] # ASSUMPTION: confirm against the official IPS\n  fx_exposure:\n    home_currency: USD\n    foreign_weight_flag: 0.20 # flag (not fail) if >=20% non-USD exposure\n"
+    },
+    "liabilities.yaml": {
+      "sha256": "719f760e24ca225433fdf2a18ec70d496817146a0cfd70cdbdbc5a9fb3b3c6a7",
+      "content": "# Gao case cash flows and yield curve. USD nominal. All flows occur at the START of the stated year.\n# Sign convention in code: contributions are inflows (+), payments are liabilities (positive PV\n# magnitude); surplus = assets - PV(liabilities), so surplus < 0 is a shortfall.\nas_of: '2026-10-17'\nbase_year: 2026 # \"2026 dollars\": real = nominal / (1+inflation)^(year - base_year)\ninflation_rates: [0.025, 0.04] # first entry is the primary deflator in summaries\n\ncontributions: {2027: 300000, 2028: 150000}\n\nliabilities:\n  first_year: 2033\n  count: 10 # annuity due: start of 2033 ... start of 2042\n  annual_payment: 50000\n\n# ASSUMPTION / PLACEHOLDER: illustrative Treasury zero-coupon curve, NOT a verified market quote.\n# Replace with a dated Treasury curve (source + as_of) before relying on any dollar figure.\n# Treated as the spot curve as of the start of reference_year; annual compounding.\ncurve:\n  as_of: '2026-10-17'\n  source: ASSUMPTION - illustrative placeholder, replace with verified Treasury zero curve\n  reference_year: 2027\n  maturities: [0.5, 1, 2, 3, 5, 7, 10, 20, 30]\n  rates: [0.0370, 0.0375, 0.0380, 0.0390, 0.0400, 0.0415, 0.0430, 0.0470, 0.0460]\n  floor: 0.0 # stochastic curves are floored at this rate\n"
+    },
+    "overrides.yaml": {
+      "sha256": "be32a44403621ca5c5920f760b659a626b3fb90c21de2c45304ec39af17082b2",
+      "content": "# Verified overrides only; all rates are DECIMALS (0.0025 = 0.25%).\n# Every override requires value, source, as_of. Empty by design.\n# Example (replace with your verified observations):\n# EWT:\n#   expense_ratio: {value: 0.0059, source: \"provider URL\", as_of: \"YYYY-MM-DD\"}\n#   client_alignment: {value: 3, source: \"Team assessment\", as_of: \"YYYY-MM-DD\"}\n# Mapping values supported: holdings, sectors, geography; holdings_complete: true\n# marks a VERIFIED full holdings list. Partial holdings only give a lower bound.\n{}\n"
+    },
+    "portfolio.csv": {
+      "sha256": "de47e5102891d26ff0aa51ebbb5b3425f85bd8fdce3ef0813f4bc60a0322bb14",
+      "content": "ticker,weight,kind,role\nVT,0.24,etf,core\nVOO,0.15,etf,core\nACWI,0.072,etf,core\nAAXJ,0.048,etf,satellite\nXLC,0.036,etf,satellite\nESGV,0.030,etf,satellite\nEWT,0.024,etf,satellite\nGOVT,0.40,etf,bond\n"
+    },
+    "scoring.yaml": {
+      "sha256": "95da9bcb6c38ee4b629624aa4d3fb7c3c133f11e9fd19506c00e5a00382dbe8c",
+      "content": "# Illustrative editable weights and anchors; NOT validated predictors of returns.\n# Score = clip(100*(x-bad)/(good-bad),0,100).\n# Missing categories stay missing. Total is withheld unless every weighted input exists.\n# observed_score renormalizes AVAILABLE weights and always shows coverage.\netf_rules:\n  core: {expense_ratio_lt: 0.0025, history_years_gte: 5, top10_concentration_lt: 0.4, aum_gte: null}\n  satellite: {expense_ratio_lt: 0.0025, history_years_gte: 5, aum_gte: null, client_alignment_gte: 1}\n  bond: {expense_ratio_lt: 0.0025, history_years_gte: 5, aum_gte: null}\n# 'Large assets' has no numerical threshold in the draft; null means UNDEFINED.\n# Pass/fail screen. A ticker's result is FAIL when failed tests > max_failed_rules, INCOMPLETE\n# when nothing failed but some test could not be evaluated (UNKNOWN/UNDEFINED), else PASS.\n# It is a mechanical threshold screen for the team to read, not a recommendation.\npass_fail: {max_failed_rules: 0}\n# PLACEHOLDER thresholds so stocks have tests like ETFs do; the team has not set these. Edit freely.\n# Suffix lt means value < limit, gte means value >= limit. null = UNDEFINED.\nstock_rules:\n  volatility_lt: 0.35\n  max_drawdown_gte: -0.5\n  sharpe_gte: 0\n  return_on_equity_gte: 0.10\n  profit_margin_gte: 0\n  fcf_yield_gte: 0\n  debt_equity_lt: 2.0\n  revenue_growth_gte: 0\nstock:\n  risk: {metric: volatility, weight: 0.25, good: 0.1, bad: 0.5}\n  quality: {metric: return_on_equity, weight: 0.25, good: 0.25, bad: 0}\n  valuation: {metric: fcf_yield, weight: 0.25, good: 0.08, bad: 0}\n  portfolio_fit: {metric: volatility_change, weight: 0.20, good: -0.02, bad: 0.02}\n  technical_conditions: {metric: price_to_sma200, weight: 0.05, good: -0.1, bad: 0.3}\netf:\n  cost: {metric: expense_ratio, weight: 0.25, good: 0, bad: 0.01}\n  diversification: {metric: top10_concentration, weight: 0.20, good: 0.1, bad: 0.7}\n  risk: {metric: volatility, weight: 0.20, good: 0.05, bad: 0.35}\n  liquidity_stability: {metric: aum, weight: 0.15, good: 10000000000, bad: 0}\n  portfolio_fit: {metric: volatility_change, weight: 0.15, good: -0.02, bad: 0.02}\n  client_alignment: {metric: client_alignment, weight: 0.05, good: 5, bad: 1}\n"
+    },
+    "scoring_model.yaml": {
+      "sha256": "4e5cf01ad1ee985e1fc81c41b27c0aa1b01591293070aaa5dda602404f698cbf",
+      "content": "# Percentile-rank scoring model. Weights are TEAM PREFERENCES, not validated return predictors.\n# Every weight set must sum to 1 (enforced in src/scoring_model.py and tests).\nas_of: '2026-10-17'\n\nmethod:\n  winsorize: [0.01, 0.99] # clip each metric to its 1st/99th percentile before ranking\n  min_sector_size: 5 # smaller sectors fall back to universe-wide ranks (flagged)\n  min_coverage: 0.75 # total score withheld if available category weight < this; NaN never zero-filled\n  financial_sectors: [financial_services, financials, financial]\n\nstock_weights: {risk: 0.20, quality: 0.25, valuation: 0.20, portfolio_fit: 0.25, technical: 0.10}\n\n# ETF sleeves. Growth = equity ETFs; bond = bond-sleeve ETFs (own weights).\netf_growth_weights:\n  cost: 0.10\n  diversification: 0.15\n  risk: 0.20\n  liquidity: 0.05\n  portfolio_fit: 0.25\n  client_alignment: 0.25\n# ASSUMPTION (team decision pending): bond-sleeve weights; client_alignment = maturity match.\netf_bond_weights:\n  cost: 0.15\n  diversification: 0.10\n  risk: 0.20\n  liquidity: 0.10\n  portfolio_fit: 0.15\n  client_alignment: 0.30\n\nbond_alignment:\n  target_years: [2033, 2042] # liability payment window\n  tolerance_years: 5 # alignment decays linearly to 0 at this distance outside the window\n\nsensitivity:\n  draws: 5000\n  concentration: 50 # Dirichlet alpha = concentration * base weights\n  top_n: 5\n  seed: 2026\n"
+    },
+    "simulation.yaml": {
+      "sha256": "83fcc24d58528033d3fdfba37cf6c2b058990b136828c289a36bd7ef862b5d4f",
+      "content": "# Monte Carlo / nested / stress settings for the Gao funding engine. Rates are DECIMALS.\n# Every random draw uses a fixed seed. Dates below are as-of dates for the assumptions.\nas_of: '2026-10-17'\nseed: 2026\nsimulations: 20000\nstart_year: 2027\nend_year: 2033 # reserve is bought / defeased at the START of this year\n\nhistory:\n  # Monthly total returns are bootstrapped jointly (rows resampled together) so asset\n  # correlation and the bond/yield link survive. Live data needs yfinance; --demo is synthetic.\n  tickers: {equity: VT, bond: GOVT, yield10: '^TNX'} # ^TNX is quoted in percent\n  lookback_years: 10\n  block_months: 6 # circular block bootstrap\n  demo:\n    as_of: '2026-10-09'\n    months: 120\n    equity: {mean: 0.0065, vol: 0.045}\n    bond: {mean: 0.0030, vol: 0.015}\n    equity_bond_corr: 0.15\n    dy10: {vol: 0.0020} # monthly 10y yield change; bond return = carry - duration*dy10\n    bond_duration: 6.0\n\ncurve_dynamics:\n  slope_sigma_annual: 0.004 # random-walk slope (long minus short) shock per year, ASSUMPTION\n  # level shifts come from bootstrapped monthly 10y yield changes, cumulated to each year start\n\npolicies:\n  # equity weight for growth assets in the year starting at the key (glide down toward 2033)\n  equity_weight: {2027: 0.6, 2028: 0.6, 2029: 0.6, 2030: 0.6, 2031: 0.4, 2032: 0.2}\n  lock_order: earliest # Treasury ladder rungs are bought earliest-payment-first\n\nrisk:\n  tail: 0.05 # expected shortfall tail for surplus (mean of worst 5% outcomes)\n  funding_certainty_target: 0.95 # proposed team threshold, not an official rule\n\nnested:\n  from_year: 2031\n  outer_paths: 400\n  inner_paths: 1000\n  seed: 20310\n  floor_instrument_years: 2 # announced floor moves into 2-year Treasuries\n  floor_step: 25000\n  floor_max: 400000\n  confidence: 0.95\n  facility_fractions: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]\n  chosen_fraction: 0.5 # fraction of surplus (above floor) contributed; rest = flexibility buffer\n  range_quantiles: [0.05, 0.95]\n  cushion: 50000\n\nstress:\n  # STYLIZED shocks, not verified historical total returns. as_of = when the team chose them.\n  as_of: '2026-10-17'\n  baseline: {equity_return: 0.07, bond_return: 0.035} # deterministic baseline path, ASSUMPTION\n  scenarios:\n    crash_2008_style_2032:\n      year: 2032\n      equity: -0.37\n      bond: 0.05\n      level_shift: -0.015 # yields fell in a flight to quality\n    yields_2pct_2033:\n      curve_flat_2033: 0.02\n    drawdown_2022_style_2032:\n      year: 2032\n      equity: -0.18\n      bond: -0.13\n      level_shift: 0.025 # stocks AND bonds fall as yields rise\n"
+    },
+    "source_documents.yaml": {
+      "sha256": "e1b94bebffbae12a6e9a8b20e1cb1592d3b024fac07cce8f07d91f4853526e83",
+      "content": "sources:\n- filename: 2026_WGY_Competition Guide-FINAL (1).pdf\n  sha256: 3638e84692ed0d826660a65e89cad0ce7eea8c1907b6a8f00ce02c0d51fb7add\n  role: official supplied requirement\n  reviewed: '2026-10-10'\n- filename: 2026_WGY_Investment Policy-FINAL (1).pdf\n  sha256: d4aeaca75c2875fb7c6b59833f94606b729404ad0d983e34e7fe13188800df6a\n  role: official supplied requirement\n  reviewed: '2026-10-10'\n- filename: 2026_WGY_Competition Inforgraphic-FINAL (1).pdf\n  sha256: 2827f92a989d6d72fbc253d80d975eb06bd00c86f631e83850ae17eec544ed10\n  role: official supplied requirement\n  reviewed: '2026-10-10'\n- filename: 2026_WGY_Gao Case Study-FINAL (1).pdf\n  sha256: bfb653cb9d530322b41d5290748e552d30e2db97798fa6dfb78fb80e2e1fead7\n  role: official supplied requirement\n  reviewed: '2026-10-10'\n- filename: 2026_WGY_Trading Notes Analysis-FINAL (1).pdf\n  sha256: 72bbc4a90ba02dd17dcacc0bea4339fb261f6aa33483784a275d7b3083d05d52\n  role: official supplied requirement\n  reviewed: '2026-10-10'\n- filename: Laura Gao Investment Strategy (1).docx\n  sha256: 5754da58ed7f93e7c093d29566343f5eea496dfe15eb19ac298107dedf9710e3\n  role: team draft\n  reviewed: '2026-10-10'\n"
+    },
+    "strategy.yaml": {
+      "sha256": "ec68412c8fa9eb4b86dfa1afb6d00ff590091ebad668098c3540a1b9bec688c5",
+      "content": "# Decimal rates, USD nominal amounts. Beginning-of-year cash flows.\ncase:\n  contributions: {2027: 300000, 2028: 150000}\n  valuation_year: 2033\n  payment_start: 2033\n  payment_count: 10\n  annual_payment: 50000\nmodel:\n  stock_return: 0.08\n  stock_volatility: 0.16\n  bond_return: 0.04\n  bond_volatility: 0.06\n  correlation: 0.2\n  risk_free_rate: 0.035\n  reserve_yield: 0.04\n  reserve_yields: [0.03, 0.04, 0.05]\n  cushion: 50000\n  simulations: 30000\n  seed: 2026\n  distribution: normal\n  funding_certainty_target: 0.95 # Proposed team threshold; not an official numeric rule.\n  facility_thresholds: [0, 50000, 100000, 125000, 150000, 200000]\n  inflation_rates: [0.025, 0.04]\n  pledge_rounding: 25000\n  pledge_low_quantile: 0.05\n  pledge_high_quantile: 0.5\nstrategies:\n  glide: {2027: 0.6, 2028: 0.6, 2029: 0.6, 2030: 0.6, 2031: 0.4, 2032: 0.2}\n  constant_60_40: {2027: 0.6, 2028: 0.6, 2029: 0.6, 2030: 0.6, 2031: 0.6, 2032: 0.6}\n  high_equity: {2027: 0.9, 2028: 0.9, 2029: 0.9, 2030: 0.9, 2031: 0.9, 2032: 0.9}\nstress:\n  # Draft stylized shocks, NOT independently verified historical total returns.\n  late_years: [2031, 2032]\n  scenarios:\n    dot_com_style: {stock: -0.22, bond: 0.08}\n    financial_crisis_style: {stock: -0.37, bond: 0.05}\n    covid_style: {stock: -0.34, bond: 0.03}\nresearch:\n  benchmark: VT\n  lookback_years: 5\n  cache_hours: 24\n  correlation_threshold: 0.9\n  candidate_weight: 0.05\n  min_observations: 60\n  var_confidence: 0.95\n"
+    },
+    "tickers.csv": {
+      "sha256": "582362ca95a38e6327673bda3d49c09f153c10b4085c66ee71080ddca16cfa68",
+      "content": "ticker,kind,role\nVT,etf,core\nVOO,etf,core\nACWI,etf,core\nAAXJ,etf,satellite\nXLC,etf,satellite\nESGV,etf,satellite\nEWT,etf,satellite\nGOVT,etf,bond\nAAPL,stock,core\n"
+    },
+    "verified_fund_data.yaml": {
+      "sha256": "78bc8be7abf338f6fe3ea6a89d389f6e6d019412f92c406a38cd4e99ce8bea55",
+      "content": "# Dated provider observations, manually verified during project setup. Refresh separately from price cache.\nEWT:\n  expense_ratio:\n    value: 0.0059\n    source: https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf\n    as_of: '2026-10-10'\n    note: Manually verified public product page; prospectus fee, observation date\n  holdings_count:\n    value: 77\n    source: https://www.ishares.com/us/products/239686/ishares-msci-taiwan-etf\n    as_of: '2026-10-08'\n    note: Provider holdings date; retrieved 2026-10-10\nAAXJ:\n  expense_ratio:\n    value: 0.0072\n    source: https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf\n    as_of: '2026-10-10'\n    note: Manually verified public product page; prospectus fee, observation date\n  holdings_count:\n    value: 950\n    source: https://www.ishares.com/us/products/239601/ishares-msci-all-country-asia-ex-japan-etf\n    as_of: '2026-10-08'\n    note: Provider holdings date; retrieved 2026-10-10\nACWI:\n  expense_ratio:\n    value: 0.0032\n    source: https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf\n    as_of: '2026-10-10'\n    note: Manually verified public product page; prospectus fee, observation date\n  holdings_count:\n    value: 2196\n    source: https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf\n    as_of: '2026-10-08'\n    note: Provider holdings date; retrieved 2026-10-10\nGOVT:\n  effective_duration:\n    value: 5.69\n    source: https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf\n    as_of: '2026-06-30'\n    note: iShares fact sheet \"Effective Duration\" field; fact sheet quarter-end date; retrieved 2026-10-16\n  weighted_avg_maturity:\n    value: 7.62\n    source: https://www.ishares.com/us/literature/fact-sheet/govt-ishares-u-s-treasury-bond-etf-fund-fact-sheet-en-us.pdf\n    as_of: '2026-06-30'\n    note: iShares fact sheet \"Weighted Avg Maturity\" field; fact sheet quarter-end date; retrieved 2026-10-16\n"
+    },
+    "wins_analytics.yaml": {
+      "sha256": "64ed11b64333a18aa380c2bfcb0a3ba342da37b61cd44dcd386ae63e9e99296b",
+      "content": "# Assumptions for src/wins_analytics.py. Decimal rates. Every number below is\n# either a fixed modeling choice (commented why) or a cited external source.\n#\n# ASSUMED WInS EXPORT SCHEMA (not yet verified against a real WInS download \u2014\n# no sample was available when this was written; update parse_wins_export()\n# and this comment together once a real export is on hand):\n#   holdings.csv:     ticker, quantity, price, as_of_date\n#   transactions.csv: date, ticker, action (BUY/SELL), quantity, price\nwins_csv:\n  drift_threshold: 0.01 # 1pp absolute drift before a rebalancing trade is flagged; team convention, not WInS-specified\n\nrisk:\n  lookback_weeks: 156 # 3 calendar years of weekly observations, per the brief's \"3y weekly returns\"\n  min_observations: 104 # >=2y of weekly data required before trusting a shrunk covariance estimate\n  shrinkage_target: scaled_identity # Ledoit & Wolf (2004) \"A Well-Conditioned Estimator for Large-Dimensional\n  # Covariance Matrices\" (J. Multivariate Analysis), shrinkage toward mu*I, mu = trace(S)/N \u2014 the same\n  # formulation implemented by sklearn.covariance.LedoitWolf. NOT the constant-correlation variant\n  # from Ledoit & Wolf (2003); that target was not implemented here.\n\nfactors:\n  # Kenneth R. French Data Library (Dartmouth Tuck), https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html\n  # Monthly frequency used for BOTH files: the 5-factor set publishes Daily/Monthly/Annual (no Weekly),\n  # and the momentum factor publishes Daily/Monthly only (no Weekly) \u2014 so monthly is the finest frequency\n  # common to both, and is used for the whole factor regression. This is a DIFFERENT frequency from the\n  # weekly return series used for Ledoit-Wolf risk (separate job, separate data).\n  five_factor_url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_5_Factors_2x3_CSV.zip\n  momentum_url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_CSV.zip\n  retrieved_at: '2026-10-16' # date these URLs were confirmed live by the team\n  cache_hours: 168 # 1 week; factor files update monthly, no need to refetch more often\n  lookback_months: 36 # 3y monthly regression window; team convention, matches the 3y used for risk\n  min_observations: 24 # >=2y of monthly data required before trusting factor betas\n\nbonds:\n  # Portfolio currently holds GOVT (iShares U.S. Treasury Bond ETF) as its only bond-role position, a fund \u2014\n  # fund-level effective duration is a published characteristic, not something computable from price history,\n  # so it is stored as a verified override in config/verified_fund_data.yaml (effective_duration,\n  # weighted_avg_maturity), same pattern as expense_ratio. The liability-side duration is NOT a separate\n  # assumption here \u2014 it is computed directly from config/strategy.yaml's reserve ladder via\n  # reserve_model.reserve_schedule(), reusing the existing model rather than re-specifying it.\n  reserve_yield_source: config/strategy.yaml#model.reserve_yield # liability-duration discount rate comes from here, not duplicated\n"
+    }
+  },
+  "sources": [],
+  "outputs": {
+    "reserve_sensitivity.csv": "bfba1d11583f850353594d4779c59d0f13471e5ccf889269baf5436b335641f8",
+    "future_value.csv": "e90b7a41035488026ca90ec64831341ae7834a0b1554997142df6cec4499f284",
+    "inflation.csv": "e6164b27f2ef259f9b18f6a19581b64076f063e07bdbf5c37dc6119e81f0ae1b",
+    "treasury_ladder.csv": "49edb7d4f4730792f5a382131948a3e45893cbcbb2ad4009c9b702cbbc50dd7d",
+    "payment_schedule_0.030.csv": "8e603ba09d40795f2c5bad053c1794abded5fe80fb2885bdceb71570b06b7da7",
+    "payment_schedule_0.040.csv": "49edb7d4f4730792f5a382131948a3e45893cbcbb2ad4009c9b702cbbc50dd7d",
+    "payment_schedule_0.050.csv": "15c9d43db852afbcc0bcf91b9d2b86416f18ed437abbcdca7411e6e8556c5a2f",
+    "funding_model.json": "833dbb6eb19eb5d9afc42edc71ecd3c27421fff739d4be119b965ba9ce92325b",
+    "funding_model.md": "88585bbf206ad18299014ca674fe45418cc431742d14628e8268c5aed1b5ea53",
+    "funding_model.csv": "06bf302a0748f6452add0134beffa08cdbd5278aa8e7a660e976a4221296d165",
+    "reserve_sensitivity.png": "b0cc676738f4ad36cdba86efe37b26c5b1e4d084f3773281bea260fcf31bb282"
+  },
+  "immutable_run_archive": "/Users/anshu/Desktop/wharton-investment-toolkit/reports/excel-universe-2026-10-20/components/20261020T072826497543/model/runs/20261020T072827273178"
+}

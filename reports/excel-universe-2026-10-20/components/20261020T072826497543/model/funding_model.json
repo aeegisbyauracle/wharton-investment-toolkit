@@ -1,0 +1,154 @@
+{
+  "FACT": {
+    "source": "Supplied Gao Case Study pages 2\u20134",
+    "retrieval_date": "2026-10-10 (local supplied files)",
+    "case": {
+      "contributions": {
+        "2027": 300000,
+        "2028": 150000
+      },
+      "valuation_year": 2033,
+      "payment_start": 2033,
+      "payment_count": 10,
+      "annual_payment": 50000
+    },
+    "missing_metrics": "No live market yield curve; all forward yields are assumptions"
+  },
+  "CALCULATION": {
+    "reserve_sensitivity": [
+      {
+        "yield": 0.03,
+        "required_reserve": 439305.4460939552,
+        "saving_vs_cash": 60694.553906044806,
+        "break_even_reserve": -0.004235939068948299,
+        "break_even_with_cushion": 0.01488292323515402
+      },
+      {
+        "yield": 0.04,
+        "required_reserve": 421766.5805264614,
+        "saving_vs_cash": 78233.41947353858,
+        "break_even_reserve": -0.011371921910642149,
+        "break_even_with_cushion": 0.008369364808568721
+      },
+      {
+        "yield": 0.05,
+        "required_reserve": 405391.08378220256,
+        "saving_vs_cash": 94608.91621779744,
+        "break_even_reserve": -0.0182605981494295,
+        "break_even_with_cushion": 0.0021037099139672123
+      }
+    ],
+    "future_values": [
+      {
+        "return": 0.04,
+        "value": 562093.6409088002,
+        "draft_value": 562094,
+        "difference_from_draft": -0.35909119981806725
+      },
+      {
+        "return": 0.05,
+        "value": 593470.9265625002,
+        "draft_value": 593471,
+        "difference_from_draft": -0.07343749981373549
+      },
+      {
+        "return": 0.06,
+        "value": 626289.5703168001,
+        "draft_value": 626290,
+        "difference_from_draft": -0.42968319985084236
+      },
+      {
+        "return": 0.07,
+        "value": 660601.8651597002,
+        "draft_value": 660602,
+        "difference_from_draft": -0.13484029984101653
+      }
+    ],
+    "draft_reserve_audit": [
+      {
+        "yield": 0.03,
+        "draft": 439305,
+        "recalculated": 439305.4460939552,
+        "difference": 0.44609395519364625
+      },
+      {
+        "yield": 0.04,
+        "draft": 421767,
+        "recalculated": 421766.5805264614,
+        "difference": -0.4194735385826789
+      },
+      {
+        "yield": 0.05,
+        "draft": 405391,
+        "recalculated": 405391.08378220256,
+        "difference": 0.0837822025641799
+      }
+    ],
+    "ladder_cost": 421766.5805264614
+  },
+  "ASSUMPTION": {
+    "stock_return": 0.08,
+    "stock_volatility": 0.16,
+    "bond_return": 0.04,
+    "bond_volatility": 0.06,
+    "correlation": 0.2,
+    "risk_free_rate": 0.035,
+    "reserve_yield": 0.04,
+    "reserve_yields": [
+      0.03,
+      0.04,
+      0.05
+    ],
+    "cushion": 50000,
+    "simulations": 30000,
+    "seed": 2026,
+    "distribution": "normal",
+    "funding_certainty_target": 0.95,
+    "facility_thresholds": [
+      0,
+      50000,
+      100000,
+      125000,
+      150000,
+      200000
+    ],
+    "inflation_rates": [
+      0.025,
+      0.04
+    ],
+    "pledge_rounding": 25000,
+    "pledge_low_quantile": 0.05,
+    "pledge_high_quantile": 0.5,
+    "methodology": "assumptions.md; beginning-year flows; no WInS gains; six growth periods"
+  },
+  "TEAM DECISION": {
+    "strategies": {
+      "glide": {
+        "2027": 0.6,
+        "2028": 0.6,
+        "2029": 0.6,
+        "2030": 0.6,
+        "2031": 0.4,
+        "2032": 0.2
+      },
+      "constant_60_40": {
+        "2027": 0.6,
+        "2028": 0.6,
+        "2029": 0.6,
+        "2030": 0.6,
+        "2031": 0.6,
+        "2032": 0.6
+      },
+      "high_equity": {
+        "2027": 0.9,
+        "2028": 0.9,
+        "2029": 0.9,
+        "2030": 0.9,
+        "2031": 0.9,
+        "2032": 0.9
+      }
+    },
+    "cushion": 50000,
+    "funding_certainty_target": 0.95
+  }
+}

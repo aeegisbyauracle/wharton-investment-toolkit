@@ -1,0 +1,287 @@
+{
+  "FACT": {
+    "simulation_as_of": "2026-10-17",
+    "curve_as_of": "2026-10-17",
+    "curve_source": "ASSUMPTION - illustrative placeholder, replace with verified Treasury zero curve",
+    "seed": 2026,
+    "schedule": [
+      {
+        "year": 2033,
+        "amount": 50000.0
+      },
+      {
+        "year": 2034,
+        "amount": 50000.0
+      },
+      {
+        "year": 2035,
+        "amount": 50000.0
+      },
+      {
+        "year": 2036,
+        "amount": 50000.0
+      },
+      {
+        "year": 2037,
+        "amount": 50000.0
+      },
+      {
+        "year": 2038,
+        "amount": 50000.0
+      },
+      {
+        "year": 2039,
+        "amount": 50000.0
+      },
+      {
+        "year": 2040,
+        "amount": 50000.0
+      },
+      {
+        "year": 2041,
+        "amount": 50000.0
+      },
+      {
+        "year": 2042,
+        "amount": 50000.0
+      }
+    ]
+  },
+  "CALCULATION": {
+    "pv_start_2033_on_config_forward_curve": 410261.52152872225,
+    "defeasance_cost_by_purchase_year": [
+      {
+        "purchase_year": 2027,
+        "curve_as_of": "2026-10-17",
+        "nominal_cost": 322836.23142256134,
+        "face_total": 500000.0,
+        "cost_2026_dollars_infl_0.025": 314962.17699762085,
+        "cost_2026_dollars_infl_0.04": 310419.4532909244
+      },
+      {
+        "purchase_year": 2028,
+        "curve_as_of": "2026-10-17",
+        "nominal_cost": 334942.5901009075,
+        "face_total": 500000.0,
+        "cost_2026_dollars_infl_0.025": 318803.1791561285,
+        "cost_2026_dollars_infl_0.04": 309673.252682052
+      },
+      {
+        "purchase_year": 2029,
+        "curve_as_of": "2026-10-17",
+        "nominal_cost": 347837.96052885015,
+        "face_total": 500000.0,
+        "cost_2026_dollars_infl_0.025": 323002.12524261716,
+        "cost_2026_dollars_infl_0.04": 309226.68031766516
+      },
+      {
+        "purchase_year": 2030,
+        "curve_as_of": "2026-10-17",
+        "nominal_cost": 362100.3225453939,
+        "face_total": 500000.0,
+        "cost_2026_dollars_infl_0.025": 328045.02069219894,
+        "cost_2026_dollars_infl_0.04": 309524.8732850182
+      },
+      {
+        "purchase_year": 2031,
+        "curve_as_of": "2026-10-17",
+        "nominal_cost": 376946.95870022604,
+        "face_total": 500000.0,
+        "cost_2026_dollars_infl_0.025": 333166.18564856244,
+        "cost_2026_dollars_infl_0.04": 309822.9231662136
+      },
+      {
+        "purchase_year": 2032,
+        "curve_as_of": "2026-10-17",
+        "nominal_cost": 392779.63796013745,
+        "face_total": 500000.0,
+        "cost_2026_dollars_infl_0.025": 338692.65082612826,
+        "cost_2026_dollars_infl_0.04": 310419.4532909244
+      },
+      {
+        "purchase_year": 2033,
+        "curve_as_of": "2026-10-17",
+        "nominal_cost": 410261.52152872225,
+        "face_total": 500000.0,
+        "cost_2026_dollars_infl_0.025": 345138.7553545418,
+        "cost_2026_dollars_infl_0.04": 311765.0382810578
+      }
+    ],
+    "pv_flat_curves": [
+      {
+        "flat_rate": 0.02,
+        "pv_at_2033": 458111.835318354,
+        "pv_at_2033_real": 385393.56083359173
+      },
+      {
+        "flat_rate": 0.03,
+        "pv_at_2033": 439305.4460939552,
+        "pv_at_2033_real": 369572.3993816576
+      },
+      {
+        "flat_rate": 0.04,
+        "pv_at_2033": 421766.58052646136,
+        "pv_at_2033_real": 354817.5615169234
+      },
+      {
+        "flat_rate": 0.05,
+        "pv_at_2033": 405391.0837822026,
+        "pv_at_2033_real": 341041.4253987568
+      }
+    ]
+  },
+  "ASSUMPTION": {
+    "simulation": {
+      "as_of": "2026-10-17",
+      "seed": 2026,
+      "simulations": 20000,
+      "start_year": 2027,
+      "end_year": 2033,
+      "history": {
+        "tickers": {
+          "equity": "VT",
+          "bond": "GOVT",
+          "yield10": "^TNX"
+        },
+        "lookback_years": 10,
+        "block_months": 6,
+        "demo": {
+          "as_of": "2026-10-09",
+          "months": 120,
+          "equity": {
+            "mean": 0.0065,
+            "vol": 0.045
+          },
+          "bond": {
+            "mean": 0.003,
+            "vol": 0.015
+          },
+          "equity_bond_corr": 0.15,
+          "dy10": {
+            "vol": 0.002
+          },
+          "bond_duration": 6.0
+        }
+      },
+      "curve_dynamics": {
+        "slope_sigma_annual": 0.004
+      },
+      "policies": {
+        "equity_weight": {
+          "2027": 0.6,
+          "2028": 0.6,
+          "2029": 0.6,
+          "2030": 0.6,
+          "2031": 0.4,
+          "2032": 0.2
+        },
+        "lock_order": "earliest"
+      },
+      "risk": {
+        "tail": 0.05,
+        "funding_certainty_target": 0.95
+      },
+      "nested": {
+        "from_year": 2031,
+        "outer_paths": 400,
+        "inner_paths": 1000,
+        "seed": 20310,
+        "floor_instrument_years": 2,
+        "floor_step": 25000,
+        "floor_max": 400000,
+        "confidence": 0.95,
+        "facility_fractions": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ],
+        "chosen_fraction": 0.5,
+        "range_quantiles": [
+          0.05,
+          0.95
+        ],
+        "cushion": 50000
+      },
+      "stress": {
+        "as_of": "2026-10-17",
+        "baseline": {
+          "equity_return": 0.07,
+          "bond_return": 0.035
+        },
+        "scenarios": {
+          "crash_2008_style_2032": {
+            "year": 2032,
+            "equity": -0.37,
+            "bond": 0.05,
+            "level_shift": -0.015
+          },
+          "yields_2pct_2033": {
+            "curve_flat_2033": 0.02
+          },
+          "drawdown_2022_style_2032": {
+            "year": 2032,
+            "equity": -0.18,
+            "bond": -0.13,
+            "level_shift": 0.025
+          }
+        }
+      }
+    },
+    "liabilities": {
+      "as_of": "2026-10-17",
+      "base_year": 2026,
+      "inflation_rates": [
+        0.025,
+        0.04
+      ],
+      "contributions": {
+        "2027": 300000,
+        "2028": 150000
+      },
+      "liabilities": {
+        "first_year": 2033,
+        "count": 10,
+        "annual_payment": 50000
+      },
+      "curve": {
+        "as_of": "2026-10-17",
+        "source": "ASSUMPTION - illustrative placeholder, replace with verified Treasury zero curve",
+        "reference_year": 2027,
+        "maturities": [
+          0.5,
+          1,
+          2,
+          3,
+          5,
+          7,
+          10,
+          20,
+          30
+        ],
+        "rates": [
+          0.037,
+          0.0375,
+          0.038,
+          0.039,
+          0.04,
+          0.0415,
+          0.043,
+          0.047,
+          0.046
+        ],
+        "floor": 0.0
+      }
+    }
+  },
+  "TEAM DECISION": {
+    "decision": "Pending team judgment; evidence only, no automatic buy/sell decision"
+  }
+}

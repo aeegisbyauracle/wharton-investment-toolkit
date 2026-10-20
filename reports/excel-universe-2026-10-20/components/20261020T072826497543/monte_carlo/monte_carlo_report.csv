@@ -1,0 +1,156 @@
+section,metric,value
+FACT,source,Supplied Gao Case Study pages 2–4
+FACT,retrieval_date,2026-10-10 (local supplied files)
+FACT,case.contributions.2027,300000
+FACT,case.contributions.2028,150000
+FACT,case.valuation_year,2033
+FACT,case.payment_start,2033
+FACT,case.payment_count,10
+FACT,case.annual_payment,50000
+FACT,missing_metrics,No live market yield curve; all forward yields are assumptions
+CALCULATION,summary.0.strategy,glide
+CALCULATION,summary.0.simulations,30000
+CALCULATION,summary.0.seed,2026
+CALCULATION,summary.0.reserve_required,421766.5805264614
+CALCULATION,summary.0.reserve_success,0.9598
+CALCULATION,summary.0.reserve_cushion_success,0.8940666666666667
+CALCULATION,summary.0.reserve_success_mc_standard_error,0.0011340775987559231
+CALCULATION,summary.0.meets_team_certainty_target,True
+CALCULATION,summary.0.portfolio_p5,431662.54481806734
+CALCULATION,summary.0.facility_p5,0.0
+CALCULATION,summary.0.portfolio_p10,468427.333036995
+CALCULATION,summary.0.facility_p10,0.0
+CALCULATION,summary.0.portfolio_p25,534572.8126958869
+CALCULATION,summary.0.facility_p25,62806.23216942549
+CALCULATION,summary.0.portfolio_p50,615907.3677703806
+CALCULATION,summary.0.facility_p50,144140.7872439192
+CALCULATION,summary.0.portfolio_p75,706887.7788659134
+CALCULATION,summary.0.facility_p75,235121.19833945192
+CALCULATION,summary.0.portfolio_p90,796282.6455067781
+CALCULATION,summary.0.facility_p90,324516.06498031673
+CALCULATION,summary.0.portfolio_p95,853878.8855736974
+CALCULATION,summary.0.facility_p95,382112.3050472359
+CALCULATION,summary.0.facility_at_least_0,1.0
+CALCULATION,summary.0.facility_at_least_50000,0.7835333333333333
+CALCULATION,summary.0.facility_at_least_100000,0.6386
+CALCULATION,summary.0.facility_at_least_125000,0.5592333333333334
+CALCULATION,summary.0.facility_at_least_150000,0.48283333333333334
+CALCULATION,summary.0.facility_at_least_200000,0.3378333333333333
+CALCULATION,summary.0.facility_positive,0.8940666666666667
+CALCULATION,summary.1.strategy,constant_60_40
+CALCULATION,summary.1.simulations,30000
+CALCULATION,summary.1.seed,2026
+CALCULATION,summary.1.reserve_required,421766.5805264614
+CALCULATION,summary.1.reserve_success,0.9510666666666666
+CALCULATION,summary.1.reserve_cushion_success,0.8854
+CALCULATION,summary.1.reserve_success_mc_standard_error,0.0012455100992795718
+CALCULATION,summary.1.meets_team_certainty_target,True
+CALCULATION,summary.1.portfolio_p5,422646.0675335754
+CALCULATION,summary.1.facility_p5,0.0
+CALCULATION,summary.1.portfolio_p10,462457.66479463223
+CALCULATION,summary.1.facility_p10,0.0
+CALCULATION,summary.1.portfolio_p25,535744.8506710798
+CALCULATION,summary.1.facility_p25,63978.27014461838
+CALCULATION,summary.1.portfolio_p50,627776.6206905711
+CALCULATION,summary.1.facility_p50,156010.04016410967
+CALCULATION,summary.1.portfolio_p75,729018.017977241
+CALCULATION,summary.1.facility_p75,257251.43745077957
+CALCULATION,summary.1.portfolio_p90,834111.3848857014
+CALCULATION,summary.1.facility_p90,362344.80435924
+CALCULATION,summary.1.portfolio_p95,902075.63067248
+CALCULATION,summary.1.facility_p95,430309.05014601856
+CALCULATION,summary.1.facility_at_least_0,1.0
+CALCULATION,summary.1.facility_at_least_50000,0.7830666666666667
+CALCULATION,summary.1.facility_at_least_100000,0.6565666666666666
+CALCULATION,summary.1.facility_at_least_125000,0.5873
+CALCULATION,summary.1.facility_at_least_150000,0.5166333333333334
+CALCULATION,summary.1.facility_at_least_200000,0.38183333333333336
+CALCULATION,summary.1.facility_positive,0.8854
+CALCULATION,summary.2.strategy,high_equity
+CALCULATION,summary.2.simulations,30000
+CALCULATION,summary.2.seed,2026
+CALCULATION,summary.2.reserve_required,421766.5805264614
+CALCULATION,summary.2.reserve_success,0.9053666666666667
+CALCULATION,summary.2.reserve_cushion_success,0.8374333333333334
+CALCULATION,summary.2.reserve_success_mc_standard_error,0.0016899493636946205
+CALCULATION,summary.2.meets_team_certainty_target,False
+CALCULATION,summary.2.portfolio_p5,372767.5892231776
+CALCULATION,summary.2.facility_p5,0.0
+CALCULATION,summary.2.portfolio_p10,426307.4195170078
+CALCULATION,summary.2.facility_p10,0.0
+CALCULATION,summary.2.portfolio_p25,524149.97689659765
+CALCULATION,summary.2.facility_p25,52383.396370136266
+CALCULATION,summary.2.portfolio_p50,655958.6133993341
+CALCULATION,summary.2.facility_p50,184192.03287287272
+CALCULATION,summary.2.portfolio_p75,809371.077668719
+CALCULATION,summary.2.facility_p75,337604.49714225763
+CALCULATION,summary.2.portfolio_p90,973938.3945193989
+CALCULATION,summary.2.facility_p90,502171.81399293744
+CALCULATION,summary.2.portfolio_p95,1083836.1552281813
+CALCULATION,summary.2.facility_p95,612069.5747017199
+CALCULATION,summary.2.facility_at_least_0,1.0
+CALCULATION,summary.2.facility_at_least_50000,0.7539666666666667
+CALCULATION,summary.2.facility_at_least_100000,0.6627333333333333
+CALCULATION,summary.2.facility_at_least_125000,0.6155
+CALCULATION,summary.2.facility_at_least_150000,0.5671666666666667
+CALCULATION,summary.2.facility_at_least_200000,0.47
+CALCULATION,summary.2.facility_positive,0.8374333333333334
+CALCULATION,draft_audit.0.strategy,glide
+CALCULATION,draft_audit.0.median_difference_from_draft,907.3677703805733
+CALCULATION,draft_audit.0.reserve_probability_difference_from_draft,-0.0011999999999999789
+CALCULATION,draft_audit.0.facility_median_difference_from_draft,1140.7872439192142
+CALCULATION,draft_audit.1.strategy,constant_60_40
+CALCULATION,draft_audit.1.median_difference_from_draft,1776.6206905711442
+CALCULATION,draft_audit.1.reserve_probability_difference_from_draft,6.666666666665932e-05
+CALCULATION,draft_audit.1.facility_median_difference_from_draft,1010.0401641096687
+CALCULATION,draft_audit.2.strategy,high_equity
+CALCULATION,draft_audit.2.median_difference_from_draft,1958.6133993341355
+CALCULATION,draft_audit.2.reserve_probability_difference_from_draft,0.0013666666666666272
+CALCULATION,draft_audit.2.facility_median_difference_from_draft,2192.032872872718
+ASSUMPTION,stock_return,0.08
+ASSUMPTION,stock_volatility,0.16
+ASSUMPTION,bond_return,0.04
+ASSUMPTION,bond_volatility,0.06
+ASSUMPTION,correlation,0.2
+ASSUMPTION,risk_free_rate,0.035
+ASSUMPTION,reserve_yield,0.04
+ASSUMPTION,reserve_yields.0,0.03
+ASSUMPTION,reserve_yields.1,0.04
+ASSUMPTION,reserve_yields.2,0.05
+ASSUMPTION,cushion,50000
+ASSUMPTION,simulations,30000
+ASSUMPTION,seed,2026
+ASSUMPTION,distribution,normal
+ASSUMPTION,funding_certainty_target,0.95
+ASSUMPTION,facility_thresholds.0,0
+ASSUMPTION,facility_thresholds.1,50000
+ASSUMPTION,facility_thresholds.2,100000
+ASSUMPTION,facility_thresholds.3,125000
+ASSUMPTION,facility_thresholds.4,150000
+ASSUMPTION,facility_thresholds.5,200000
+ASSUMPTION,inflation_rates.0,0.025
+ASSUMPTION,inflation_rates.1,0.04
+ASSUMPTION,pledge_rounding,25000
+ASSUMPTION,pledge_low_quantile,0.05
+ASSUMPTION,pledge_high_quantile,0.5
+ASSUMPTION,methodology,assumptions.md; beginning-year flows; no WInS gains; six growth periods
+TEAM DECISION,strategies.glide.2027,0.6
+TEAM DECISION,strategies.glide.2028,0.6
+TEAM DECISION,strategies.glide.2029,0.6
+TEAM DECISION,strategies.glide.2030,0.6
+TEAM DECISION,strategies.glide.2031,0.4
+TEAM DECISION,strategies.glide.2032,0.2
+TEAM DECISION,strategies.constant_60_40.2027,0.6
+TEAM DECISION,strategies.constant_60_40.2028,0.6
+TEAM DECISION,strategies.constant_60_40.2029,0.6
+TEAM DECISION,strategies.constant_60_40.2030,0.6
+TEAM DECISION,strategies.constant_60_40.2031,0.6
+TEAM DECISION,strategies.constant_60_40.2032,0.6
+TEAM DECISION,strategies.high_equity.2027,0.9
+TEAM DECISION,strategies.high_equity.2028,0.9
+TEAM DECISION,strategies.high_equity.2029,0.9
+TEAM DECISION,strategies.high_equity.2030,0.9
+TEAM DECISION,strategies.high_equity.2031,0.9
+TEAM DECISION,strategies.high_equity.2032,0.9
+TEAM DECISION,cushion,50000
+TEAM DECISION,funding_certainty_target,0.95
