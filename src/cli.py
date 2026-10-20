@@ -11,7 +11,15 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from . import config, etf_analysis, portfolio_analysis, scoring, stock_analysis, unified
+from . import (
+    config,
+    etf_analysis,
+    gao_cli,
+    portfolio_analysis,
+    scoring,
+    stock_analysis,
+    unified,
+)
 from .data_provider import (
     DemoProvider,
     YahooProvider,
@@ -61,6 +69,7 @@ def parser():
         "walk-forward",
         "wins-analytics",
         "report",
+        *gao_cli.GAO_COMMANDS,
     ):
         s = sub.add_parser(name)
         s.add_argument(
@@ -77,6 +86,7 @@ def parser():
         )
         s.add_argument("--refresh", action="store_true")
         s.add_argument("--overrides", type=Path)
+        gao_cli.add_arguments(name, s)
         if name in ("stock", "etf"):
             s.add_argument("ticker")
         if name in ("etf", "report"):
@@ -647,6 +657,7 @@ def main(argv=None):
             "walk-forward",
             "wins-analytics",
             "report",
+            *gao_cli.RESEARCH_COMMANDS,
         )
         out = args.output or args.root / "reports" / (
             "demo" if args.demo else "live" if research_command else "models"
@@ -657,6 +668,13 @@ def main(argv=None):
             " ".join(sys.argv if argv is None else argv),
             {"strategy": s, "scoring": sc},
         )
+        if args.command in gao_cli.GAO_COMMANDS:
+            code = gao_cli.run(
+                args, report, Research(args, s, sc, report) if research_command else None
+            )
+            report.finish()
+            print(f"Reports: {report.out.resolve()}")
+            return code
         if research_command:
             research = Research(args, s, sc, report)
             if args.command in ("stock", "etf"):

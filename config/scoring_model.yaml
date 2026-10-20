@@ -1,0 +1,38 @@
+# Percentile-rank scoring model. Weights are TEAM PREFERENCES, not validated return predictors.
+# Every weight set must sum to 1 (enforced in src/scoring_model.py and tests).
+as_of: '2026-10-17'
+
+method:
+  winsorize: [0.01, 0.99] # clip each metric to its 1st/99th percentile before ranking
+  min_sector_size: 5 # smaller sectors fall back to universe-wide ranks (flagged)
+  min_coverage: 0.75 # total score withheld if available category weight < this; NaN never zero-filled
+  financial_sectors: [financial_services, financials, financial]
+
+stock_weights: {risk: 0.20, quality: 0.25, valuation: 0.20, portfolio_fit: 0.25, technical: 0.10}
+
+# ETF sleeves. Growth = equity ETFs; bond = bond-sleeve ETFs (own weights).
+etf_growth_weights:
+  cost: 0.10
+  diversification: 0.15
+  risk: 0.20
+  liquidity: 0.05
+  portfolio_fit: 0.25
+  client_alignment: 0.25
+# ASSUMPTION (team decision pending): bond-sleeve weights; client_alignment = maturity match.
+etf_bond_weights:
+  cost: 0.15
+  diversification: 0.10
+  risk: 0.20
+  liquidity: 0.10
+  portfolio_fit: 0.15
+  client_alignment: 0.30
+
+bond_alignment:
+  target_years: [2033, 2042] # liability payment window
+  tolerance_years: 5 # alignment decays linearly to 0 at this distance outside the window
+
+sensitivity:
+  draws: 5000
+  concentration: 50 # Dirichlet alpha = concentration * base weights
+  top_n: 5
+  seed: 2026

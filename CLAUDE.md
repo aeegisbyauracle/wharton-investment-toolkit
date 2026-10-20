@@ -10,7 +10,7 @@ Transparent research/evidence toolkit for the Laura Gao investment case (Wharton
 
 | Module | Purpose |
 |---|---|
-| `cli.py` | argparse entry point (`wharton` console script / `python -m src.cli`). `Research` class holds shared per-run state (portfolio, overrides, settings, `security_sections`). Each subcommand branch in `main()` builds report sections via `Reporter`. Also holds `report_tickers`, `detect_kind`, `basket_analytics`, `run_components`, `correlation_outputs` (shared by `compare`/`correlations`/`report`). |
+| `cli.py` | argparse entry point (`wharton` console script / `python -m src.cli`). `Research` class holds shared per-run state (portfolio, overrides, settings, `security_sections`). Each subcommand branch in `main()` builds report sections via `Reporter`. Also holds `report_tickers`, `detect_kind`, `basket_analytics`, `run_components`, `correlation_outputs` (shared by `compare`/`correlations`/`report`). Gao commands are dispatched to `gao_cli.run`. |
 | `unified.py` | Presentation only for the `report` command: `build_markdown()`, `to_html()`, `kind_frames()` (stock/ETF table split, drops all-empty columns). Never scores or ranks. |
 | `config.py` | Loads `config/*.{csv,yaml}`, validates (e.g. weights must sum to 1). |
 | `data_provider.py` | `DemoProvider` (deterministic synthetic data, no network — used in tests/`--demo`) and `YahooProvider` (live `yfinance`, no API key, disk-cached under `data_cache/`, `refresh=True` bypasses cache; stores `quote_type`/`name` facts). `read_overrides`/`with_overrides` apply manual fact overrides with required provenance (`source`, `as_of`). |
@@ -19,6 +19,7 @@ Transparent research/evidence toolkit for the Laura Gao investment case (Wharton
 | `portfolio_analysis.py`, `etf_analysis.py`, `stock_analysis.py`, `scoring.py`, `stress_testing.py`, `reserve_model.py`, `monte_carlo.py`, `technicals.py` | Per-domain analysis called from the matching CLI subcommand. `scoring.py` has `score()`, `rules()` and `verdict()` (PASS/FAIL/INCOMPLETE). |
 | `walk_forward.py` | Two walk-forward backtest modes (see below). |
 | `wins_analytics.py` | Holdings drift/trade suggestions, Ledoit-Wolf shrunk covariance, Euler risk contributions, Fama-French factor regression — `wins-analytics` subcommand; the risk/factor functions are also reused by `report`. |
+| `gao_cli.py`, `gates.py`, `scoring_model.py`, `liabilities.py`, `gao_sim.py`, `nested_sim.py`, `gao_stress.py`, `trading_note.py` | The Gao engine (see below). |
 
 ## Unified report (`report` command) — the main entry point
 
@@ -49,7 +50,7 @@ Behavior to know:
 
 ## Other subcommands
 
-`stock`, `etf`, `screen <csv>`, `portfolio [--candidate T --weight W]`, `correlations`, `compare T1 T2 …` (tickers must be in `config/tickers.csv`), `model`, `monte-carlo`, `stress`, `frontier`, `pledge --value V`, `walk-forward`, `wins-analytics --holdings file.csv` (needs a WInS export; not part of `report`). `report` is the superset for ticker lists; `wins-analytics` and `pledge` remain separate.
+`stock`, `etf`, `screen <csv>`, `portfolio [--candidate T --weight W]`, `correlations`, `compare T1 T2 …` (tickers must be in `config/tickers.csv`), `model`, `monte-carlo`, `stress`, `frontier`, `pledge --value V`, `walk-forward`, `wins-analytics --holdings file.csv` (needs a WInS export; not part of `report`), plus the Gao commands below. `report` is the superset for ticker lists; `wins-analytics`, `pledge` and the Gao commands remain separate.
 
 ## Walk-forward (`src/walk_forward.py`)
 
@@ -57,6 +58,30 @@ Ported/adapted from the `PairsTradingStrategy` walk-forward engine (`flextradein
 
 - `simulate()` — fixed target weights from `config/portfolio.csv`, drifting daily, resetting to target on calendar boundaries (`M`/`Q`/`Y`, pandas `PeriodIndex` freq — **use `"Y"` not `"A"`**, this pandas version rejects `"A"`). Parallel buy-and-hold path for comparison. `--rebalance`/`--start-value` flags.
 - `refit_walk_forward()` — real walk-forward: rolling formation window (`--formation-years`, default 2) re-fits long-only minimum-variance weights (`min_variance_weights`, scipy SLSQP — **must pass analytic `jac=`**, finite-difference gradients silently "converge" at the equal-weight start without moving), held fixed through the following test window (`--test-months`, default 6), folds compound capital forward into one stitched equity curve. `make_folds()` guarantees formation strictly precedes test (no lookahead). Weight turnover between folds (L1 distance) is the overfitting diagnostic, analogous to the pairs-strategy's Jaccard pair-overlap.
+
+## Gao engine (gates, scoring, liabilities, simulation)
+
+Added 2026-10-17. All dated assumptions live in `config/{gates,scoring_model,liabilities,simulation}.yaml`, each with an `as_of`. Commands (all demo-capable, all emit FACT/CALCULATION/ASSUMPTION/TEAM DECISION reports):
+
+```bash
+python -m src.cli gao-gates --demo                      # ETF hard gates over config/tickers.csv
+python -m src.cli gao-score --demo                      # percentile scores + Dirichlet top-5 sensitivity
+python -m src.cli gao-sim --demo --stage all            # liabilities | mc | nested | stress | all
+python -m src.cli trading-note VT --side buy --quantity 100 --price 120 --sleeve core \
+  --rationale "<human text>" [--daily-volume N] [--record-trade] --demo
+```
+
+| Module | Rules to preserve |
+|---|---|
+| `gates.py` + `config/gates.yaml` | **Only** place for gate numbers. top10 concentration `< 45%`; expense `<= 0.25%`; AUM `>= $100M`; history `>= 5y` for **equity ETFs only** (bond ETFs and `treasury_target_maturity` subtype are NOT_APPLICABLE). Missing metric = UNKNOWN, never PASS. WInS checker: price `>= $5`, order `<= 2x` daily volume, 200-trade counter (`TradeCounter`, file `trade_log/trade_counter.json`, only written with `--record-trade`), approved types, FX flag (flag, not block). Yahoo provider has no volume: `--daily-volume` is user-supplied. top10 gate applies to ALL ETFs (iBond Treasury ETFs will fail it unless `exempt_subtypes` is added — team call). |
+| `scoring_model.py` + `config/scoring_model.yaml` | Winsorize 1/99 then percentile rank **within sector** (sector < 5 names falls back to universe, flagged). NaN is never zero-filled: categories average available components; total renormalises over available weight and is withheld below `min_coverage` 0.75. Quality = ROE, margin, inverse D/E; valuation = FCF yield, inverse fwd P/E (earnings yield; P/E <= 0 ranks worst). Financials drop D/E and FCF yield. Negative equity: ROE excluded (NaN), leverage ranked worst. Weights (must sum to 1, validated on load): stock risk .20 / quality .25 / valuation .20 / fit .25 / technical .10; ETF growth cost .10 / divers .15 / risk .20 / liquidity .05 / fit .25 / client .25; bond sleeve has separate weights (ASSUMPTION) with client_alignment = maturity match to 2033-2042. `weight_sensitivity` = Dirichlet draws, reports top-5 frequency. |
+| `liabilities.py` + `config/liabilities.yaml` | Contributions $300k start-2027, $150k start-2028; ten $50k annuity-due payments start-2033..2042. **All flows are start-of-year**; maturity m = pay year − valuation year (m=0 undiscounted). `pv`, `rung_costs`, `defeasance_table` (Treasuries bought each year 2027-2033 on the forward curve implied by today's). Real $ = nominal / (1+π)^(year − 2026), π in {2.5%, 4%}. **The yield curve in config is an illustrative placeholder — replace with a dated Treasury curve before citing dollars.** |
+| `gao_sim.py` | Joint circular block bootstrap of monthly (equity, bond, Δ10y yield) rows; stochastic curve = forward curve + cumulated bootstrapped level + random-walk slope, floored at 0. Strategies on identical scenarios: `run_lock` (Treasury ladder, earliest rung first, from first contribution) vs `run_grow` (buy reserve 2033). Surplus = free assets after reserve (negative = shortfall); in the lock strategy `cost` is the unlocked remainder. Expected shortfall reported both as E[max(0,−S)] and CVaR 5% of surplus. `--demo` history is synthetic; live uses yfinance (VT, GOVT, ^TNX). |
+| `nested_sim.py` | From 2031 states: shared inner draw; announced floor F moved to 2-year Treasuries (PV = F·DF₂ᵧ at the 2031 curve); floor = largest grid value (step $25k) with P(reserve funded after paying F) ≥ 95%; contribution = F + φ·max(0, surplus), rest = buffer; φ sweep gives the trade-off plot. |
+| `gao_stress.py` | Deterministic baseline path + 2008-style crash (2032), 2% flat curve (2033), 2022-style stock+bond drawdown (2032); nominal and 2026 $. Shock sizes are stylized assumptions, not verified replays. |
+| `trading_note.py` | Snapshots scores, gate results, WInS check, sleeve, rationale and config hashes at trade time; `snapshot_sha256` + `verify_note`. Rationale is always human-supplied (never generated); reflection ≤ 100 words. Never invent trades. |
+
+Testing notes: use `python -m pytest` (plain `pytest` can't import `src` without the editable install). Tests cover sign conventions (surplus < 0 = shortfall, PV positive), weights summing to 1, and cash-flow timing. Every random draw takes a config seed (`simulation.yaml: seed 2026`, nested seed 20310, sensitivity seed 2026).
 
 ## Conventions
 
@@ -73,7 +98,7 @@ Ported/adapted from the `PairsTradingStrategy` walk-forward engine (`flextradein
 pip install -e ".[dev]"
 
 # run tests / lint
-pytest
+python -m pytest
 ruff check
 
 # CLI, e.g.
@@ -91,6 +116,6 @@ python3 -m venv /tmp/wit-venv && /tmp/wit-venv/bin/pip install -r requirements-l
 
 ## Notes
 
-- `config/` holds all tunable inputs (`portfolio.csv` weights, `strategy.yaml`, `scoring.yaml` incl. `stock_rules`/`pass_fail`, `tickers.csv`, `overrides.yaml`, `verified_fund_data.yaml`, `wins_analytics.yaml`). Changing behavior should usually mean changing config, not hardcoding in `src/`.
+- `config/` holds all tunable inputs (`portfolio.csv` weights, `strategy.yaml`, `scoring.yaml` incl. `stock_rules`/`pass_fail`, `tickers.csv`, `overrides.yaml`, `verified_fund_data.yaml`, `wins_analytics.yaml`, plus the Gao `gates`/`scoring_model`/`liabilities`/`simulation` yamls). Changing behavior should usually mean changing config, not hardcoding in `src/`.
 - `graphify-out/`, `data_cache/`, `reports/` are generated — don't hand-edit; clean up scratch report runs after manual testing.
-- Tests: `tests/test_system.py` (CLI/report/provider), `test_formulas.py`, `test_walk_forward.py`, `test_wins_analytics.py`. All run offline via `--demo` or monkeypatched providers.
+- Tests: `tests/test_system.py` (CLI/report/provider), `test_formulas.py`, `test_walk_forward.py`, `test_wins_analytics.py`, and one `tests/test_gao_*.py`/`test_gates.py`/`test_liabilities.py`/`test_nested_sim.py`/`test_scoring_model.py`/`test_trading_note.py` per Gao module. All run offline via `--demo` or monkeypatched providers.

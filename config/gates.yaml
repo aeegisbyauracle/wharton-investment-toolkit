@@ -1,0 +1,25 @@
+# SINGLE source of truth for ETF hard gates and the WInS order checker.
+# Rates are DECIMALS (0.0025 = 0.25%). Dollar amounts are USD.
+# Gates produce PASS / FAIL / UNKNOWN / NOT_APPLICABLE evidence; they never recommend a trade.
+as_of: '2026-10-17' # date these thresholds were last confirmed by the team
+source: Team instruction 2026-10-17 (gates); WInS limits = team reading of competition guide, re-verify
+
+etf_gates:
+  top10_concentration: {op: lt, limit: 0.45, applies_to: all} # hard gate: must score BELOW 45%
+  expense_ratio: {op: lte, limit: 0.0025, applies_to: all} # <= 0.25%
+  aum: {op: gte, limit: 100000000, applies_to: all} # >= $100M
+  history_years:
+    op: gte
+    limit: 5
+    applies_to_asset_classes: [equity] # equity ETFs ONLY
+    exempt_subtypes: [treasury_target_maturity] # e.g. iShares iBonds Term Treasury series
+
+wins_checker:
+  min_price: 5.0 # price >= $5
+  max_order_to_daily_volume: 2.0 # order size <= 2x daily volume (literal team rule)
+  trade_limit: 200 # 200-trade counter
+  trade_warn_at: 180
+  approved_security_types: [common_stock, etf, adr] # ASSUMPTION: confirm against the official IPS
+  fx_exposure:
+    home_currency: USD
+    foreign_weight_flag: 0.20 # flag (not fail) if >=20% non-USD exposure
