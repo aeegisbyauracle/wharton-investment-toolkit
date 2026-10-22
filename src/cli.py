@@ -689,8 +689,21 @@ def basket_analytics(research, report, tickers, skip_factors):
     an equal-weight basket of the given tickers; returns (title, markdown)."""
     wc = load_wins_config(research.args.root)
     data = {t: research.get(t) for t in tickers}
-    weights = pd.Series(1 / len(tickers), index=tickers)
     warnings, calc = [], {}
+    # One short-history listing would otherwise cap the common window for the whole basket.
+    need_days = (
+        max(wc["risk"]["min_observations"] * 5, wc["factors"]["min_observations"] * 21) + 10
+    )
+    short = [t for t in tickers if len(data[t].prices) < need_days]
+    if short and len(tickers) - len(short) >= 2:
+        warnings.append(
+            f"Excluded from the equal-weight basket (history under {need_days} trading days, too "
+            "short for the covariance/factor windows): "
+            + ", ".join(f"{t} ({len(data[t].prices)}d)" for t in short)
+        )
+        tickers = [t for t in tickers if t not in short]
+        data = {t: data[t] for t in tickers}
+    weights = pd.Series(1 / len(tickers), index=tickers)
     try:
         weekly = weekly_returns(data, tickers, wc["risk"]["lookback_weeks"])
         if len(weekly) < wc["risk"]["min_observations"]:
