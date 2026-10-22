@@ -19,7 +19,9 @@ from . import (
     etf_analysis,
     gao_cli,
     portfolio_analysis,
+    ranking,
     scoring,
+    scoring_model,
     stock_analysis,
     unified,
 )
@@ -968,6 +970,31 @@ def main(argv=None):
                     rows, research.security_sections, correlation, components, meta, all_results
                 )
                 report.document("unified_report", text, unified.to_html(text, report.out))
+                model_cfg = scoring_model.load_model(args.root)
+                rank_cfg = ranking.load_config(args.root)
+                sectors = {
+                    t: d.facts.get("sector") for t, d in research.data.items() if t in good
+                }
+                ranked = ranking.rank_stocks(rows, sectors, model_cfg, rank_cfg)
+                if len(ranked):
+                    report.table("investment_ranking", ranked)
+                    rank_text = ranking.build_markdown(
+                        ranked,
+                        research.security_sections,
+                        components if args.full else [],
+                        {
+                            "demo": args.demo,
+                            "source": meta["source"],
+                            "ranking_as_of": rank_cfg["as_of"],
+                            "category_weights": model_cfg["stock_weights"],
+                            "min_total_score": rank_cfg["eligibility"]["min_total_score"],
+                            "max_names": rank_cfg["eligibility"]["max_names"],
+                            "max_position": rank_cfg["weights"]["max_position"],
+                        },
+                    )
+                    report.document(
+                        "investment_ranking", rank_text, unified.to_html(rank_text, report.out)
+                    )
                 print(
                     f"Unified report: {len(good)} analysed, {len(rows) - len(good)} errors"
                     + (f"; {len(components)} portfolio components" if args.full else "")

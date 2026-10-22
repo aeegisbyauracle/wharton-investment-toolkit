@@ -1,0 +1,19 @@
+# Stock ranking and formula-derived target weights (investment_ranking.{md,html,csv}).
+# Ranking criteria and category weights are NOT set here: they come from config/scoring_model.yaml
+# (stock_weights: risk / quality / valuation / portfolio_fit / technical), so there is one scoring model.
+# Everything below is an ASSUMPTION the team must approve; none of it is a validated return predictor.
+as_of: '2026-10-22'
+
+# Case logic (Gao case study): ten fixed $50k payments from 2033 must be funded "with a high degree of
+# certainty" and outside money cannot cover them, so variance and concentration in the growth sleeve are
+# the dominant risks to the commitment. Hence (1) names need a minimum score to receive any weight,
+# (2) weights are tilted toward high score AND low volatility, (3) no single position may exceed a cap.
+eligibility:
+  min_total_score: 50 # total_score below this (or withheld for low coverage) receives 0% weight
+  max_names: 20 # at most this many top-ranked names receive weight
+
+weights:
+  # raw weight = total_score / volatility ("score per unit of risk"), then capped and renormalised
+  max_position: 0.10 # cap per stock, as a fraction of the stock sleeve
+  # Weights below sum to 100% of the STOCK sleeve. How much of Laura's portfolio is in stocks versus the
+  # Treasury reserve is a TEAM DECISION (see gao-sim / reserve model).
