@@ -988,11 +988,20 @@ def main(argv=None):
                 sectors = {
                     t: d.facts.get("sector") for t, d in research.data.items() if t in good
                 }
-                ranked = ranking.rank_stocks(rows, sectors, model_cfg, rank_cfg)
-                if len(ranked):
-                    report.table("investment_ranking", ranked)
+                groups = {
+                    "stock": ranking.rank_stocks(rows, sectors, model_cfg, rank_cfg),
+                    **ranking.rank_etfs(
+                        rows,
+                        {t: d.facts for t, d in research.data.items() if t in good},
+                        model_cfg,
+                        rank_cfg,
+                    ),
+                }
+                groups = {k: v for k, v in groups.items() if len(v)}
+                if groups:
+                    report.table("investment_ranking", ranking.combined_table(groups))
                     rank_text = ranking.build_markdown(
-                        ranked,
+                        groups,
                         research.security_sections,
                         components if args.full else [],
                         {
@@ -1000,9 +1009,15 @@ def main(argv=None):
                             "source": meta["source"],
                             "ranking_as_of": rank_cfg["as_of"],
                             "category_weights": model_cfg["stock_weights"],
+                            "etf_growth_weights": model_cfg["etf_growth_weights"],
+                            "etf_bond_weights": model_cfg["etf_bond_weights"],
                             "min_total_score": rank_cfg["eligibility"]["min_total_score"],
                             "max_names": rank_cfg["eligibility"]["max_names"],
                             "max_position": rank_cfg["weights"]["max_position"],
+                            "etf_min_score": rank_cfg["etf"]["min_observed_score"],
+                            "etf_min_coverage": rank_cfg["etf"]["min_coverage_for_weight"],
+                            "etf_max_names": rank_cfg["etf"]["max_names"],
+                            "etf_max_position": rank_cfg["etf"]["max_position"],
                         },
                     )
                     report.document(

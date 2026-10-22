@@ -17,3 +17,21 @@ weights:
   max_position: 0.10 # cap per stock, as a fraction of the stock sleeve
   # Weights below sum to 100% of the STOCK sleeve. How much of Laura's portfolio is in stocks versus the
   # Treasury reserve is a TEAM DECISION (see gao-sim / reserve model).
+
+# ETFs are ranked separately inside each sleeve (growth = equity/other ETFs, bond = Treasury/bond ETFs),
+# using the Gao ETF scores (config/scoring_model.yaml: etf_growth_weights / etf_bond_weights).
+# ASSUMPTION: Yahoo supplies no verified fee or bond maturity, so most ETFs have partial score coverage
+# (fee and client-alignment/maturity categories missing). Their observed score is ranked and weighted when
+# coverage >= min_coverage_for_weight; coverage is shown beside every score. Weights sum to 100% of each
+# ETF sleeve; how much of the portfolio goes to each sleeve is a TEAM DECISION.
+etf:
+  min_observed_score: 50
+  min_coverage_for_weight: 0.5
+  max_names: 10 # per sleeve
+  max_position: 0.20 # cap per ETF, as a fraction of its sleeve
+  # Bond ETFs are ranked but only WEIGHTED when their maturity match to 2033-2042 (30% of the bond score) is
+  # known. Yahoo's bond maturity field is not used: it is category-level (e.g. SHY 9.7y, TLT 7.3y), so
+  # verified weighted_avg_maturity values must be added to config/verified_fund_data.yaml by the team.
+  # Bond sleeve = tickers.csv role "bond" OR a fund name matching this pattern (case-insensitive).
+  # Heuristic: check the sleeve_basis column; override by setting role=bond in config/tickers.csv.
+  bond_name_pattern: 'bond|treasur|tips\b|inflation|aggregate|fixed income|corporate|mortgage|t-bill|floating|debt|municipal|mbs'
