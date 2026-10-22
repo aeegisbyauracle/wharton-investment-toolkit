@@ -27,6 +27,10 @@ class SecurityData:
     warnings: list = field(default_factory=list)
 
 
+# Quote units that are a fraction of a major currency (e.g. LSE prices in pence).
+MINOR_UNITS = {"GBp": ("GBP", 0.01), "GBX": ("GBP", 0.01), "ZAc": ("ZAR", 0.01), "ILA": ("ILS", 0.01)}
+
+
 class DataProvider(Protocol):
     def get(self, ticker: str, refresh: bool = False) -> SecurityData: ...
 
@@ -38,6 +42,26 @@ class YahooProvider:
         self.hours = cache_hours
         self.years = years
         self.memory = {}
+        self.fx = {}
+
+    def _usd_rate(self, currency, start):
+        """Daily USD per one unit of `currency` (Yahoo `<CCY>USD=X` close), minor units scaled."""
+        import yfinance as yf
+
+        major, scale = MINOR_UNITS.get(currency, (currency, 1.0))
+        if major not in self.fx:
+            hist = yf.Ticker(f"{major}USD=X").history(
+                start=start, auto_adjust=False, actions=False, raise_errors=True, timeout=20
+            )
+            if hist.empty or "Close" not in hist:
+                raise ValueError(f"FX history unavailable for {major}USD")
+            rate = hist["Close"].copy()
+            rate.index = pd.DatetimeIndex(rate.index).tz_localize(None).normalize()
+            rate = rate[~rate.index.duplicated()].sort_index().dropna()
+            if (rate <= 0).any():
+                raise ValueError(f"Nonpositive FX rate for {major}USD")
+            self.fx[major] = rate
+        return self.fx[major] * scale
 
     def get(self, ticker, refresh=False):
         ticker = ticker_name(ticker)
@@ -52,7 +76,8 @@ class YahooProvider:
             age = (
                 now - datetime.fromisoformat(meta["provenance"]["retrieved_at"])
             ).total_seconds() / 3600
-            if age <= self.hours:
+            # Pre-FX caches hold unconverted local-currency prices; refetch those.
+            if age <= self.hours and meta["facts"].get("currency") in (None, "USD"):
                 prices = pd.read_csv(prices_path, index_col=0, parse_dates=True)
                 data = SecurityData(
                     ticker,
@@ -164,6 +189,36 @@ class YahooProvider:
                 facts["sectors"] = {k: float(v) for k, v in (fund.sector_weightings or {}).items()}
             except Exception as exc:
                 warnings.append("ETF holdings/sector data unavailable: " + str(exc))
+        fx_info = None
+        native = facts.get("currency")
+        if native and native != "USD":
+            rate = self._usd_rate(native, start)
+            aligned = rate.reindex(prices.index.union(rate.index)).ffill().reindex(prices.index)
+            prices = prices.mul(aligned, axis=0).dropna()
+            if prices.empty:
+                raise ValueError(f"{ticker}: no price dates overlap {native}USD FX history")
+            last_rate = float(rate.iloc[-1])
+            for key in ("market_cap", "aum"):
+                if isinstance(facts.get(key), (int, float)):
+                    facts[key] = facts[key] * last_rate
+            fin_ccy = info.get("financialCurrency") or native
+            if isinstance(facts.get("free_cash_flow"), (int, float)) and fin_ccy != "USD":
+                facts["free_cash_flow"] = facts["free_cash_flow"] * float(
+                    self._usd_rate(fin_ccy, start).iloc[-1]
+                )
+            fx_info = {
+                "native_currency": native,
+                "pair": f"{MINOR_UNITS.get(native, (native,))[0]}USD=X",
+                "last_rate": last_rate,
+                "last_rate_date": str(rate.index.max().date()),
+            }
+            facts["native_currency"] = native
+            facts["currency"] = "USD"
+            warnings.append(
+                f"Prices converted {native}->USD at the daily Yahoo FX close (forward-filled "
+                "over non-matching holidays); returns include currency moves. Market cap, AUM "
+                "and free cash flow converted at the latest rate."
+            )
         provenance = {
             "source": "Yahoo Finance via yfinance",
             "retrieved_at": now.isoformat(),
@@ -174,6 +229,9 @@ class YahooProvider:
             "fundamental_as_of": "Provider-specific; retrieval time is not fiscal period",
             "synthetic": False,
         }
+        if fx_info:
+            provenance["fx"] = fx_info
+            provenance["price_basis"] += f"; converted from {fx_info['native_currency']} to USD"
         facts = json.loads(json.dumps(facts, default=str))
         meta = {"facts": facts, "provenance": provenance, "warnings": warnings}
         # Cache only successful data; never silently fall back to expired prices.
